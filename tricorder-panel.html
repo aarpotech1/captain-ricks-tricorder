@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPTAIN RICK'S PERSONAL TRICORDER — SS DOOBER · AARPOTECH</title>
+<style>
+  :root{
+    --hull:#14161c; --hull2:#1d2027; --edge:#3d4350;
+    --brass:#d8a83c; --brass-dim:#8a6d24;
+    --screen:#061208; --phos:#7dff9a; --phos-dim:#2e7d46;
+    --console-blue:#3f7fd9; --console-teal:#2fbfa8; --console-rust:#d96a3f;
+    --console-gold:#d8a83c; --console-violet:#8a6fd9;
+    --amber:#ffc46b; --red:#ff6b5e; --ink:#cfd6cf; --dim:#8b968c;
+    --mono:"Share Tech Mono","Courier New",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#08090c;color:var(--ink);font-family:var(--mono);
+       display:flex;justify-content:center;padding:12px}
+  .unit{width:min(720px,100%);background:linear-gradient(180deg,var(--hull2),var(--hull));
+        border:2px solid var(--edge);border-radius:16px;padding:16px 16px 20px;
+        box-shadow:0 0 0 4px #0b0c0f,0 18px 40px rgba(0,0,0,.65)}
+  .antwrap{display:flex;align-items:flex-end;gap:12px;padding:2px 6px 0}
+  .antenna{position:relative;width:64px;height:56px;flex:none}
+  .antenna .base{position:absolute;bottom:0;left:8px;width:48px;height:10px;background:linear-gradient(180deg,#2c303a,#171a20);
+        border:1px solid var(--edge);border-radius:5px}
+  .antenna .hood{position:absolute;bottom:8px;left:26px;width:12px;height:46px;transform-origin:50% 92%;
+        transform:rotate(72deg);transition:transform .8s ease;
+        background:linear-gradient(90deg,#3a2f14,var(--brass) 55%,#3a2f14);border:1px solid #6e5518;border-radius:6px 6px 3px 3px}
+  .antenna .hood:before{content:"";position:absolute;top:-9px;left:50%;margin-left:-5px;width:10px;height:10px;border-radius:50%;
+        background:radial-gradient(circle at 40% 40%,#ffe9a8,var(--brass) 60%,#7a5c14)}
+  .antenna.up .hood{transform:rotate(0deg)}
+  .antenna .ring{position:absolute;bottom:6px;left:50%;margin-left:-4px;width:8px;height:8px;border-radius:50%;background:#444}
+  .antenna.up .ring{background:var(--phos);box-shadow:0 0 10px var(--phos)}
+  .antlbl{font-size:11px;color:var(--dim);line-height:1.5;padding-bottom:4px}
+  .antlbl b{color:var(--brass);letter-spacing:.2em}
+  .antlbl #antState{color:var(--ink)}
+  .plate{text-align:center;border-bottom:2px solid var(--brass-dim);padding-bottom:10px;margin-bottom:10px}
+  .plate .peace{color:var(--brass);font-size:20px}
+  .plate h1{margin:2px 0 0;font-size:clamp(18px,4.4vw,27px);letter-spacing:.12em;color:var(--brass);
+            text-shadow:0 0 14px rgba(216,168,60,.35)}
+  .plate .sub{font-size:11px;letter-spacing:.28em;color:var(--dim);margin-top:4px}
+  .plate .crew{font-size:12px;color:var(--ink);margin-top:5px}
+  .locbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#0d0f13;
+          border:1px solid var(--edge);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+  .locbar .where{flex:1 1 200px;font-size:13px}
+  .locbar .where b{color:var(--phos)}
+  input[type=text]{font-family:var(--mono);font-size:14px;background:#060807;color:var(--phos);
+        border:1px solid var(--phos-dim);border-radius:6px;padding:7px 9px}
+  .zipin{width:92px}
+  button{font-family:var(--mono);cursor:pointer;border-radius:8px;border:1px solid var(--edge);
+         background:linear-gradient(180deg,#262a33,#191c22);color:var(--ink);
+         font-size:13px;letter-spacing:.08em;padding:9px 10px;text-align:left}
+  button:active{transform:translateY(1px)}
+  button .meaning{display:block;font-size:10px;letter-spacing:.02em;color:var(--dim);margin-top:3px;line-height:1.35}
+  button .pill{float:right;font-size:10px;letter-spacing:.15em;padding:2px 7px;border-radius:8px;
+         border:1px solid var(--edge);color:var(--dim)}
+  button.on{border-color:var(--phos-dim);box-shadow:0 0 10px rgba(125,255,154,.25) inset}
+  button.on .pill{color:#061208;background:var(--phos);border-color:var(--phos)}
+  button.sweeping .pill{color:#061208;background:var(--amber);border-color:var(--amber)}
+  .screen{background:var(--screen);border:1px solid var(--phos-dim);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+  .screen .srow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  #scanName{font-size:13px;letter-spacing:.25em;color:var(--dim)}
+  #modeBadge{font-size:11px;letter-spacing:.2em;padding:2px 8px;border-radius:8px;border:1px solid var(--phos-dim);color:var(--phos)}
+  #modeBadge.sim{border-color:var(--amber);color:var(--amber)}
+  #modeBadge.link{border-color:var(--console-blue);color:var(--console-blue)}
+  #bigRead{font-size:clamp(26px,6vw,40px);color:var(--phos);text-shadow:0 0 12px rgba(125,255,154,.35);line-height:1.15;margin:2px 0}
+  #bigRead small{font-size:15px;color:var(--dim)}
+  #scanStatus{font-size:12.5px;line-height:1.5;color:var(--ink);min-height:18px}
+  #graph{width:100%;height:74px;display:block;margin-top:6px;background:#040805;border:1px solid #17301d;border-radius:6px}
+  .sim-banner{display:none;margin:8px 0;padding:7px;border:2px dashed var(--amber);color:var(--amber);
+        text-align:center;letter-spacing:.25em;font-size:12px}
+  .sim-banner.on{display:block}
+  .group{margin-top:14px}
+  .group h2{font-size:13px;letter-spacing:.3em;margin:0 0 2px;color:var(--brass)}
+  .group .gmean{font-size:11px;color:var(--dim);margin-bottom:7px}
+  .deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+  .deck button.geo{border-top:3px solid var(--console-teal)}
+  .deck button.met{border-top:3px solid var(--console-blue)}
+  .deck button.bio{border-top:3px solid var(--console-rust)}
+  .deck button.comms{border-top:3px solid var(--console-gold)}
+  .deck button.data{border-top:3px solid var(--console-violet)}
+  section.panel{display:none;margin-top:14px;background:#0d0f13;border:1px solid var(--edge);border-radius:10px;padding:12px}
+  section.panel.open{display:block}
+  section.panel h3{margin:0 0 8px;font-size:13px;letter-spacing:.25em;color:var(--brass)}
+  .solarmap{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;padding:10px 6px;background:#05070d;
+        border:1px solid var(--edge);border-radius:8px}
+  .sun{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffe9a8,#f5a623 65%,#c46a00);
+        flex:none;box-shadow:0 0 18px rgba(245,166,35,.6)}
+  .pbtn{border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#061208;font-size:9px;font-weight:bold;
+        display:flex;align-items:center;justify-content:center;text-align:center;padding:0;flex:none}
+  .pbtn span{pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff}
+  .pbtn.lit{box-shadow:0 0 0 3px var(--amber),0 0 16px var(--amber)}
+  .extrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .extrow button{font-size:11px;padding:7px 9px}
+  .card{background:#060807;border:1px solid var(--phos-dim);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.55}
+  .card h4{margin:0 0 4px;color:var(--phos);font-size:17px;letter-spacing:.08em}
+  .card .life{border-left:3px solid var(--brass);padding-left:8px;margin:6px 0}
+  .card a{color:var(--console-blue)}
+  .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 14px}
+  .kv div b{color:var(--dim);font-weight:normal}
+  #radarImg{width:100%;border:1px solid var(--edge);border-radius:8px;background:#000}
+  .logbox{background:#040805;border:1px solid #17301d;border-radius:6px;padding:8px 10px;
+        font-size:11.5px;line-height:1.5;max-height:170px;overflow:auto;white-space:pre-wrap}
+  .logbox .t{color:var(--dim)}
+  .rowflex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .grow{flex:1 1 160px}
+  select{font-family:var(--mono);font-size:13px;background:#060807;color:var(--phos);
+        border:1px solid var(--phos-dim);border-radius:6px;padding:7px}
+  .libres{font-size:13px;line-height:1.6}
+  .libres a{color:var(--console-blue)}
+  .stanans{background:#0a0f0b;border:1px solid var(--phos-dim);border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.55;margin-top:8px}
+  .honest{font-size:11.5px;color:var(--dim);line-height:1.6;margin-top:14px;border-top:1px solid var(--edge);padding-top:10px}
+  .honest b{color:var(--amber)}
+  #weedMsg{display:none;font-size:clamp(22px,5.4vw,34px);color:var(--phos);text-align:center;
+        letter-spacing:.1em;padding:12px 4px;text-shadow:0 0 16px rgba(125,255,154,.6)}
+  #weedMsg.on{display:block}
+  .dirlinks a{display:inline-block;margin:3px 6px 3px 0;color:var(--console-blue);font-size:13px}
+</style>
+</head>
+<body>
+<div class="unit">
+  <div class="antwrap">
+    <div class="antenna" id="antenna"><div class="hood"></div><div class="ring"></div><div class="base"></div></div>
+    <div class="antlbl"><b>SENSOR ANTENNA</b> — the phone's built-in sensor antenna. Every reading and every stream comes in through her: the phone's own sensors and its network reach.<br><span id="antState">Antenna lowered — at rest.</span></div>
+  </div>
+  <div class="plate">
+    <div class="peace">&#9774;</div>
+    <h1>CAPTAIN RICK'S PERSONAL TRICORDER</h1>
+    <div class="sub">SS DOOBER &middot; AARPOTECH</div>
+    <div class="crew">For his team and the ground crew.</div>
+  </div>
+
+  <div class="locbar">
+    <button id="locBtn" style="text-align:center">&#8982; LOCATION</button>
+    <div class="where" id="locText">Location: <b>Home — Holt / Lansing, Michigan</b> (default until you turn location on)</div>
+    <input class="zipin" id="zipIn" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP">
+    <button id="zipBtn" style="text-align:center">SET ZIP</button>
+  </div>
+  <div style="font-size:11.5px;color:var(--dim);margin-bottom:8px">Turn location ON (or enter a ZIP) so the data for where you are can reach you — radar, weather, environment and the scanners all key to your spot.</div>
+
+  <div class="screen">
+    <div class="srow"><div id="scanName">SCAN SCREEN — STANDING BY</div><div id="modeBadge">READY</div></div>
+    <div id="bigRead">—</div>
+    <div id="weedMsg">WE HAVE FOUND WEED.</div>
+    <div id="scanStatus">Every tool has its own ON/OFF button. ON plays the scan sweep first, then the tool engages. OFF sweeps, then stops.</div>
+    <canvas id="graph" width="640" height="74"></canvas>
+  </div>
+  <div class="sim-banner" id="simBanner">&#9888; SIMULATED SCAN — PLAY READINGS, NOT A MEASUREMENT &#9888;</div>
+
+  <div id="deck"></div>
+
+  <section class="panel" id="weatherPanel">
+    <h3>WEATHER — NATIONAL WEATHER SERVICE</h3>
+    <div class="rowflex"><div class="grow" id="wxText">Radar and conditions load for your location when WEATHER RADAR is on.</div></div>
+    <img id="radarImg" alt="Live National Weather Service radar loop" style="display:none">
+    <div id="wxFc" style="font-size:12.5px;line-height:1.6;margin-top:6px"></div>
+  </section>
+
+  <section class="panel" id="dataPanel">
+    <h3>SOLAR MAP &amp; PLANET DATABASE — NASA</h3>
+    <div class="rowflex">
+      <input class="grow" id="planetSearch" type="text" placeholder="Search a planet, a moon, or a feature (try: Olympus Mons)">
+      <button id="planetSearchBtn" style="text-align:center">SEARCH</button>
+      <button id="scanPlanetBtn" style="text-align:center">&#10227; SCAN PLANET</button>
+    </div>
+    <div class="solarmap" id="solarMap"><div class="sun" title="The Sun"></div></div>
+    <div class="extrow" id="extRow"></div>
+    <div class="card" id="planetCard" style="display:none"></div>
+    <div style="font-size:11.5px;color:var(--dim);margin-top:8px">Tap any world on the chart to scan it directly, or press SCAN PLANET and she sweeps the chart and lands on one at random. Attribute data: NASA Planetary Fact Sheets — the full database rides in planet_database.json beside the program; this face holds only the index and the links.</div>
+  </section>
+
+  <section class="panel" id="libraryPanel">
+    <h3>NATIONAL LIBRARY — THE TRICORDER'S BRAIN</h3>
+    <div class="rowflex">
+      <input class="grow" id="libQ" type="text" placeholder="Ask the Library of Congress (live search, nothing stored)">
+      <button id="libBtn" style="text-align:center">SEARCH THE LIBRARY</button>
+    </div>
+    <div class="libres" id="libResults" style="margin-top:8px"></div>
+    <h3 style="margin-top:16px">ASK STANLEY — HER SEARCH, INSIDE THE PROGRAM</h3>
+    <div style="font-size:11.5px;color:var(--dim);margin-bottom:6px">Stanley Do-Right's brain answers first, from his own knowledge bank. What he doesn't know goes out through Captain Rick's Navigational Chart engines — Google is home base.</div>
+    <div class="rowflex">
+      <input class="grow" id="askQ" type="text" placeholder="Ask Stanley anything (try: capital of Michigan)">
+      <button id="askBtn" style="text-align:center">ASK STANLEY</button>
+    </div>
+    <div class="stanans" id="stanAnswer" style="display:none"></div>
+    <div class="rowflex" style="margin-top:10px">
+      <select id="enginePick">
+        <option value="google" selected>Google — HOME BASE</option>
+        <option value="bing">Bing</option>
+        <option value="duckduckgo">DuckDuckGo</option>
+        <option value="yahoo">Yahoo</option>
+        <option value="brave">Brave</option>
+        <option value="startpage">Startpage</option>
+      </select>
+      <input class="grow" id="engQ" type="text" placeholder="Search the web from inside the tricorder">
+      <button id="engBtn" style="text-align:center">SEARCH</button>
+    </div>
+  </section>
+
+  <section class="panel" id="commsPanel">
+    <h3>SCANNER DIRECTORY — YOUR AREA</h3>
+    <div id="dirText" style="font-size:13px;line-height:1.6"></div>
+    <div class="dirlinks" id="dirLinks"></div>
+    <div style="font-size:11.5px;color:var(--dim)">The police and railroad feeds live on Broadcastify and Railroad Radio — their players are theirs, so the tricorder takes you straight to your area's feeds, like a scanner app's directory. It never plays some other city's feed and calls it yours.</div>
+  </section>
+
+  <section class="panel" id="packetPanel">
+    <h3>PACKET LOG — THE TRICORDER'S OWN TRAFFIC</h3>
+    <div class="logbox" id="packetLog"></div>
+    <div style="font-size:11.5px;color:var(--dim);margin-top:6px">This watches the tricorder's OWN packets — its weather fetches, radar loads and stream connections. A web page cannot sniff anyone else's traffic, and this one does not pretend to.</div>
+  </section>
+
+  <section class="panel open" id="logPanel" style="display:block">
+    <h3>SCAN LOG</h3>
+    <div class="logbox" id="scanLog"></div>
+  </section>
+
+  <div class="honest">
+    <b>Honest instruments:</b> EMF, sound, light and motion read the phone's real sensors where the browser exposes them — where it doesn't (iPhone Safari hides the magnetometer), the screen says so plainly.
+    <b>Radiation and oxygen are SIMULATED</b> — no phone carries those sensors; their readings are play readings and are labeled every time.
+    Weather, radar and environment are real, live from the National Weather Service. Weather radio is the real WXK81 broadcast (Onondaga, 162.400 MHz, serving Lansing) on a volunteer relay; maritime radio is a real volunteer marine VHF relay (Puget Sound). The planet data is NASA's published fact-sheet data.
+    Sounds are synthesized by the tricorder herself — styled like the real thing, never recordings lifted from anywhere.
+  </div>
+</div>
+<audio id="radio" preload="none"></audio>
+<script src="planet-data.js"></script>
+<script src="stanley-brain.js"></script>
+<script>
+"use strict";
+/* === CORE (pure logic — exercised headlessly in the benchmark) === */
+var SWEEP_MS = 900;
+function ToggleMachine(sweepMs){
+  this.sweepMs = sweepMs || SWEEP_MS; this.state = "off"; this.elapsed = 0;
+}
+ToggleMachine.prototype.start = function(){
+  if (this.state !== "off") return false;
+  this.state = "starting"; this.elapsed = 0; return true;
+};
+ToggleMachine.prototype.stop = function(){
+  if (this.state !== "on") return false;
+  this.state = "stopping"; this.elapsed = 0; return true;
+};
+ToggleMachine.prototype.tick = function(ms){
+  if (this.state === "starting" || this.state === "stopping"){
+    this.elapsed += ms;
+    if (this.elapsed >= this.sweepMs){
+      this.state = (this.state === "starting") ? "on" : "off"; this.elapsed = 0;
+    }
+  }
+  return this.state;
+};
+function simRadiation(rng){ var r = rng || Math.random; return Math.round((0.08 + r() * 0.09) * 1000) / 1000; }
+function simOxygen(rng){ var r = rng || Math.random; return Math.round((20.9 + (r() - 0.5) * 0.4) * 10) / 10; }
+function emfMagnitude(x, y, z){ return Math.sqrt(x*x + y*y + z*z); }
+/* Captain Rick's Navigational Chart engine patterns (verified with the Chart build) */
+var ENGINES = {
+  google:    function(q){ return "https://www.google.com/search?q=" + encodeURIComponent(q); },
+  bing:      function(q){ return "https://www.bing.com/search?q=" + encodeURIComponent(q); },
+  duckduckgo:function(q){ return "https://duckduckgo.com/?q=" + encodeURIComponent(q); },
+  yahoo:     function(q){ return "https://search.yahoo.com/search?p=" + encodeURIComponent(q); },
+  brave:     function(q){ return "https://search.brave.com/search?q=" + encodeURIComponent(q); },
+  startpage: function(q){ return "https://www.startpage.com/sp/search?query=" + encodeURIComponent(q); }
+};
+function engineURL(engine, q){ return (ENGINES[engine] || ENGINES.google)(q); }
+function radarLoopURL(station){ return "https://radar.weather.gov/ridge/standard/" + station + "_loop.gif"; }
+function validZip(z){ return /^[0-9]{5}$/.test(String(z || "")); }
+/* Stanley's brain: his K-12 bank, checked in order; capitals table after. */
+function stanleyAnswer(rawQ){
+  if (typeof STANLEY_BANK === "undefined") return null;
+  var q = " " + String(rawQ || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ") + " ";
+  for (var i = 0; i < STANLEY_BANK.length; i++){
+    var pats = STANLEY_BANK[i][0];
+    for (var j = 0; j < pats.length; j++){
+      if (q.indexOf(" " + pats[j] + " ") >= 0 || q.indexOf(" " + pats[j]) >= 0) return STANLEY_BANK[i][1];
+    }
+  }
+  var capM = q.match(/capital of ([a-z ]+?)[?. ]*$/);
+  if (capM && typeof STANLEY_CAPITALS !== "undefined"){
+    var st = capM[1].trim();
+    if (STANLEY_CAPITALS[st]) return "The capital of " + st + " is " + STANLEY_CAPITALS[st] + ".";
+  }
+  return null;
+}
+function planetSearch(db, query){
+  var q = String(query || "").trim().toLowerCase(); if (!q) return [];
+  return db.bodies.filter(function(b){
+    var hay = (b.name + " " + b.kind + " " + (b.parent || "") + " " +
+      (b.features || []).map(function(f){ return f.name; }).join(" ")).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+}
+/* === END CORE ===
+/* === SOUND — synthesized by the tricorder herself (WebAudio) === */
+var AC = null, warbleNodes = null;
+function ac(){
+  if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+  if (AC && AC.state === "suspended") AC.resume();
+  return AC;
+}
+function toneAt(freq, t0, dur, type, vol){
+  var c = ac(); if (!c) return;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || 0.05, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur);
+}
+function sweepSound(up){
+  var c = ac(); if (!c) return;
+  var t0 = c.currentTime, o = c.createOscillator(), g = c.createGain();
+  o.type = "sawtooth";
+  o.frequency.setValueAtTime(up ? 300 : 1900, t0);
+  o.frequency.exponentialRampToValueAtTime(up ? 1900 : 300, t0 + 0.85);
+  g.gain.setValueAtTime(0.035, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + 0.9);
+}
+function chirp(){ var c = ac(); if (!c) return; toneAt(1560, c.currentTime, 0.13, "square", 0.04); toneAt(2090, c.currentTime + 0.14, 0.16, "square", 0.04); }
+function beep(){ var c = ac(); if (!c) return; toneAt(1180, c.currentTime, 0.09, "square", 0.045); }
+function sting(){ var c = ac(); if (!c) return; var t = c.currentTime; toneAt(660, t, 0.18, "triangle", 0.07); toneAt(550, t + 0.2, 0.18, "triangle", 0.07); toneAt(880, t + 0.4, 0.3, "triangle", 0.08); }
+function staticBurst(){
+  var c = ac(); if (!c) return;
+  var len = c.sampleRate * 0.5, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+  for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) * 0.25;
+  var s = c.createBufferSource(), g = c.createGain(); s.buffer = buf; g.gain.value = 0.5;
+  s.connect(g); g.connect(c.destination); s.start();
+}
+function warbleStart(){
+  var c = ac(); if (!c || warbleNodes) return;
+  var o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+  o.type = "sine"; o.frequency.value = 840;
+  lfo.frequency.value = 7; lg.gain.value = 300;
+  lfo.connect(lg); lg.connect(o.frequency);
+  g.gain.value = 0.028; o.connect(g); g.connect(c.destination);
+  o.start(); lfo.start(); warbleNodes = { o: o, lfo: lfo };
+}
+function warbleStop(){ if (warbleNodes){ try { warbleNodes.o.stop(); warbleNodes.lfo.stop(); } catch(e){} warbleNodes = null; } }
+function speak(text){
+  try {
+    if ("speechSynthesis" in window){
+      var u = new SpeechSynthesisUtterance(text); u.rate = 0.98;
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+    }
+  } catch(e){}
+}
+
+/* === STATE === */
+var $ = function(id){ return document.getElementById(id); };
+var LOC = { lat: 42.6915, lon: -84.5484, zip: "48842", label: "Home — Holt / Lansing, Michigan", county: "Ingham County", source: "default" };
+var series = [];           // graph series for the foreground scan
+var activeTool = null;     // tool id currently owning the scan screen
+var scanLogEl = null;
+function nowT(){ var d = new Date(); return d.toTimeString().slice(0, 8); }
+function logScan(text){
+  if (!scanLogEl) scanLogEl = $("scanLog");
+  var line = document.createElement("div");
+  line.innerHTML = '<span class="t">' + nowT() + "</span>  " + text;
+  scanLogEl.insertBefore(line, scanLogEl.firstChild);
+}
+/* packet log — records the tricorder's OWN traffic, only while PACKET LOG is on */
+var packetOn = false, packetCount = 0;
+function logPacket(kind, dest, note){
+  if (!packetOn) return;
+  packetCount++;
+  var el = $("packetLog"); if (!el) return;
+  var line = document.createElement("div");
+  line.innerHTML = '<span class="t">' + nowT() + "</span>  " + kind + "  " + dest + "  " + (note || "");
+  el.insertBefore(line, el.firstChild);
+}
+function logFetch(url, opts){
+  var dest = url; try { dest = new URL(url).hostname; } catch(e){}
+  return fetch(url, opts).then(function(r){
+    logPacket("FETCH", dest, r.status + " " + String(url).slice(0, 72));
+    return r;
+  }, function(err){ logPacket("FETCH", dest, "FAILED " + String(url).slice(0, 60)); throw err; });
+}
+if ("PerformanceObserver" in window){
+  try {
+    new PerformanceObserver(function(list){
+      list.getEntries().forEach(function(e){
+        if (packetOn && (e.initiatorType === "img" || e.initiatorType === "audio" || e.initiatorType === "fetch" || e.initiatorType === "xmlhttprequest")){
+          var host = e.name; try { host = new URL(e.name).hostname; } catch(err){}
+          logPacket(e.initiatorType.toUpperCase(), host, Math.round(e.transferSize / 102.4) / 10 + " KB " + e.name.slice(0, 56));
+        }
+      });
+    }).observe({ entryTypes: ["resource"] });
+  } catch(e){}
+}
+
+/* === TOOL REGISTRY === */
+var TOOLS = {};
+function defTool(id, group, label, meaning, badge, onStart, onStop, onTick){
+  TOOLS[id] = { id: id, group: group, label: label, meaning: meaning, badge: badge,
+                machine: new ToggleMachine(), onStart: onStart, onStop: onStop, onTick: onTick, btn: null };
+}
+function setScreen(name, badge, badgeClass, big, status){
+  $("scanName").textContent = name;
+  var b = $("modeBadge"); b.textContent = badge; b.className = badgeClass || "";
+  if (big !== null) $("bigRead").innerHTML = big;
+  if (status !== null) $("scanStatus").textContent = status;
+  $("simBanner").className = "sim-banner" + (badgeClass === "sim" ? " on" : "");
+}
+function pushSeries(v){ series.push(v); if (series.length > 90) series.shift(); drawGraph(); }
+function drawGraph(){
+  var cv = $("graph"); if (!cv) return;
+  var g = cv.getContext("2d"); if (!g) return;
+  var W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = "#17301d"; g.beginPath();
+  for (var x = 0; x < W; x += 32){ g.moveTo(x, 0); g.lineTo(x, H); }
+  g.stroke();
+  if (series.length < 2) return;
+  var max = Math.max.apply(null, series.concat([1])), min = Math.min.apply(null, series.concat([0]));
+  g.strokeStyle = "#7dff9a"; g.lineWidth = 1.6; g.beginPath();
+  series.forEach(function(v, i){
+    var px = i / 89 * W, py = H - 4 - (v - min) / (max - min || 1) * (H - 8);
+    if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+  });
+  g.stroke(); g.lineWidth = 1;
+}
+
+/* --- sensor samplers (browser side) --- */
+var sampler = { cleanup: null, value: null, note: "" };
+function clearSampler(){ if (sampler.cleanup){ try { sampler.cleanup(); } catch(e){} } sampler = { cleanup: null, value: null, note: "" }; }
+function startEMF(){
+  clearSampler();
+  if (!("Magnetometer" in window)){ sampler.note = "This device does not expose a magnetometer to web pages (iPhone Safari never does). The EMF scan cannot run here — that is the honest answer, not a reading."; return; }
+  try {
+    var m = new Magnetometer({ frequency: 15 });
+    m.addEventListener("reading", function(){
+      sampler.value = emfMagnitude(m.x || 0, m.y || 0, m.z || 0);
+    });
+    m.addEventListener("error", function(e){ sampler.note = "Magnetometer error: " + (e.error && e.error.name || "unavailable") + ". No reading invented."; });
+    m.start();
+    sampler.cleanup = function(){ try { m.stop(); } catch(e){} };
+  } catch(e){ sampler.note = "Magnetometer could not start on this device. No reading invented."; }
+}
+function startMic(cb){
+  clearSampler();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ sampler.note = "No microphone access in this browser."; return; }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+    var c = ac(), src = c.createMediaStreamSource(stream), an = c.createAnalyser();
+    an.fftSize = 512; src.connect(an);
+    var buf = new Float32Array(an.fftSize);
+    sampler.cleanup = function(){ stream.getTracks().forEach(function(t){ t.stop(); }); };
+    sampler.read = function(){
+      an.getFloatTimeDomainData(buf);
+      var sum = 0; for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+      var rms = Math.sqrt(sum / buf.length);
+      return rms > 0 ? Math.round(20 * Math.log10(rms) * 10) / 10 : -80;
+    };
+    if (cb) cb();
+  }).catch(function(){ sampler.note = "Microphone permission was not given — the sound scan stays silent until you allow it."; if (cb) cb(); });
+}
+function startLight(){
+  clearSampler();
+  if ("AmbientLightSensor" in window){
+    try {
+      var s = new AmbientLightSensor();
+      s.addEventListener("reading", function(){ sampler.value = s.illuminance; sampler.note = ""; });
+      s.addEventListener("error", function(){ sampler.note = "Light sensor errored on this device."; });
+      s.start(); sampler.cleanup = function(){ try { s.stop(); } catch(e){} };
+      return;
+    } catch(e){}
+  }
+  sampler.note = "No ambient light sensor exposed — the light scan estimates from the camera only if you allow it, and says ESTIMATE when it does.";
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function(stream){
+    var v = document.createElement("video"); v.srcObject = stream; v.play();
+    var cv = document.createElement("canvas"); cv.width = 32; cv.height = 32;
+    sampler.cleanup = function(){ stream.getTracks().forEach(function(t){ t.stop(); }); };
+    sampler.read = function(){
+      var g = cv.getContext("2d"); g.drawImage(v, 0, 0, 32, 32);
+      var d = g.getImageData(0, 0, 32, 32).data, sum = 0;
+      for (var i = 0; i < d.length; i += 4) sum += (d[i] + d[i+1] + d[i+2]) / 3;
+      return Math.round(sum / (d.length / 4) / 2.55); // 0..100 camera estimate
+    };
+    sampler.note = "Camera light ESTIMATE (percent of frame brightness) — not a lux meter.";
+  }).catch(function(){ sampler.note = "Camera not allowed — no light estimate. Nothing invented."; });
+}
+var motionMax = 0;
+function startMotion(){
+  clearSampler(); motionMax = 0;
+  function onM(e){
+    var a = e.accelerationIncludingGravity || {};
+    var mag = emfMagnitude(a.x || 0, a.y || 0, a.z || 0);
+    var dev = Math.abs(mag - 9.8);
+    if (dev > motionMax) motionMax = dev;
+    sampler.value = dev;
+  }
+  function begin(){ window.addEventListener("devicemotion", onM); sampler.cleanup = function(){ window.removeEventListener("devicemotion", onM); }; }
+  if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function"){
+    DeviceMotionEvent.requestPermission().then(function(r){
+      if (r === "granted") begin(); else sampler.note = "Motion permission was not given — the motion scan feels nothing until you allow it.";
+    }).catch(function(){ sampler.note = "Motion permission could not be asked here."; });
+  } else if ("DeviceMotionEvent" in window){ begin(); }
+  else sampler.note = "No motion sensors are exposed to this browser.";
+}
+/* === LOCATION & WEATHER (real, live, through links) === */
+var WX = { station: null, grid: null };
+function applyLocation(){
+  $("locText").innerHTML = "Location: <b>" + LOC.label + "</b> (" + LOC.source + ")";
+  if (TOOLS.radar.machine.state === "on") loadWeather();
+  if (TOOLS.env.machine.state === "on") envFetch();
+}
+function setLocation(lat, lon, label, zip, county, source){
+  LOC = { lat: lat, lon: lon, zip: zip || LOC.zip, label: label, county: county || "", source: source };
+  applyLocation(); logScan("Location set — " + label + " (" + source + ").");
+}
+function detectLocation(){
+  beep();
+  if (!navigator.geolocation){ $("scanStatus").textContent = "This browser cannot share location. Enter a ZIP instead."; return; }
+  $("scanStatus").textContent = "Asking the ship where we are… (the permission prompt is yours to allow)";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat = Math.round(pos.coords.latitude * 10000) / 10000, lon = Math.round(pos.coords.longitude * 10000) / 10000;
+    logFetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + lat + "&lon=" + lon)
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var a = j.address || {};
+        if (!a.state && !a.city && !a.town) throw new Error("no name");
+        var place = a.city || a.town || a.village || a.hamlet || "your position";
+        var label = place + ", " + (a.state || "") + (a.postcode ? " " + a.postcode : "");
+        setLocation(lat, lon, label, a.postcode || LOC.zip, a.county || "", "device location");
+      })
+      .catch(function(){
+        // second free geocoder (client-side API) before falling back to bare coordinates
+        return logFetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat + "&longitude=" + lon + "&localityLanguage=en")
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            var label = (j.city || j.locality || "your position") + ", " + (j.principalSubdivision || "") + (j.postcode ? " " + j.postcode : "");
+            setLocation(lat, lon, label, j.postcode || LOC.zip, "", "device location");
+          })
+          .catch(function(){ setLocation(lat, lon, lat + ", " + lon, LOC.zip, "", "device location (name lookup failed)"); });
+      });
+  }, function(){
+    $("scanStatus").textContent = "Location was not allowed — the home default stands. Enter a ZIP any time.";
+  }, { timeout: 12000 });
+}
+function setZip(){
+  var z = $("zipIn").value.trim();
+  if (!validZip(z)){ $("scanStatus").textContent = "That ZIP doesn't parse — five digits, Captain."; return; }
+  beep();
+  logFetch("https://api.zippopotam.us/us/" + z).then(function(r){
+    if (!r.ok) throw new Error("zip");
+    return r.json();
+  }).then(function(j){
+    var p = j.places[0];
+    setLocation(parseFloat(p.latitude), parseFloat(p.longitude),
+      p["place name"] + ", " + p["state abbreviation"] + " " + z, z, "", "ZIP " + z);
+  }).catch(function(){ $("scanStatus").textContent = "That ZIP didn't answer from the postal geocoder. Try again."; });
+}
+function loadWeather(){
+  var panel = $("weatherPanel"); panel.classList.add("open");
+  $("wxText").textContent = "Fetching the National Weather Service for " + LOC.label + "…";
+  logFetch("https://api.weather.gov/points/" + LOC.lat + "," + LOC.lon)
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var p = j.properties; WX.station = p.radarStation; WX.grid = p;
+      var img = $("radarImg");
+      img.src = radarLoopURL(p.radarStation);
+      img.style.display = "block";
+      logPacket("IMG", "radar.weather.gov", "loop " + p.radarStation);
+      logScan("Radar " + p.radarStation + " on screen for " + LOC.label + ".");
+      return logFetch(p.forecast);
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var per = (j.properties.periods || []).slice(0, 3);
+      $("wxText").innerHTML = "Radar station <b>" + WX.station + "</b> — live NWS loop for <b>" + LOC.label + "</b>.";
+      $("wxFc").innerHTML = per.map(function(x){
+        return "<b>" + x.name + ":</b> " + x.temperature + "°" + x.temperatureUnit + " — " + x.shortForecast + ". Wind " + x.windSpeed + " " + x.windDirection + ".";
+      }).join("<br>");
+    })
+    .catch(function(){ $("wxText").textContent = "The Weather Service link didn't answer just now. The radar stays honest: no picture faked."; });
+}
+var envData = null;
+function envFetch(){
+  logFetch("https://api.weather.gov/points/" + LOC.lat + "," + LOC.lon)
+    .then(function(r){ return r.json(); })
+    .then(function(j){ return logFetch(j.properties.observationStations); })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var st = j.features[0].properties.stationIdentifier;
+      return logFetch("https://api.weather.gov/stations/" + st + "/observations/latest");
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var o = j.properties, tc = (o.temperature || {}).value, hu = (o.relativeHumidity || {}).value, wk = (o.windSpeed || {}).value;
+      envData = { desc: o.textDescription || "",
+        tf: tc === null || tc === undefined ? null : Math.round((tc * 9 / 5 + 32) * 10) / 10,
+        hu: hu === null || hu === undefined ? null : Math.round(hu),
+        wm: wk === null || wk === undefined ? null : Math.round(wk * 0.621371 * 10) / 10 };
+    })
+    .catch(function(){ envData = null; });
+}
+
+/* === PLANETS (index in the face; data in the external file) === */
+var DB = (typeof PLANET_DB !== "undefined") ? PLANET_DB : { bodies: [] };
+var O2_HERE = 20.9; // the tricorder's own (simulated instrument) oxygen figure, for comparison
+function oxygenOf(b){
+  if (b.name === "Earth") return "20.95%";
+  if (b.name === "Mars") return "0.13%";
+  return /oxygen/i.test(b.atmosphere) ? "traces (thin exosphere)" : "none detected";
+}
+function renderCard(b){
+  var card = $("planetCard"); card.style.display = "block";
+  var feats = (b.features || []).map(function(f){ return "<div><b>Feature:</b> " + f.name + " — " + f.coords + "</div>"; }).join("");
+  var maps = (b.maps || []).map(function(m){ return '<div><b>Map:</b> <a href="' + m.url + '" target="_blank" rel="noopener">' + m.label + "</a></div>"; }).join("");
+  card.innerHTML = "<h4>" + b.name.toUpperCase() + "</h4>" +
+    "<div>" + b.kind + " of " + (b.parent || "") + " &middot; Diameter " + b.diameter_km + " km &middot; Mass " + b.mass + "</div>" +
+    '<div class="kv">' +
+    "<div><b>Gravity:</b> " + b.gravity_ms2 + " m/s²</div>" +
+    "<div><b>Mean temp:</b> " + b.mean_temp_c + " °C</div>" +
+    "<div><b>Distance:</b> " + b.distance + "</div>" +
+    "<div><b>Year:</b> " + b.orbital_period + "</div>" +
+    "<div><b>Day:</b> " + b.day_length + " (rotation " + b.rotation + ")</div>" +
+    "<div><b>Moons:</b> " + b.moons + "</div>" +
+    "<div><b>Oxygen there:</b> " + oxygenOf(b) + "</div>" +
+    "<div><b>Oxygen here (tricorder):</b> " + O2_HERE + "% — the air around this ship</div>" +
+    "</div>" +
+    "<div><b>Atmosphere:</b> " + b.atmosphere + "</div>" +
+    '<div class="life"><b>Life forms:</b> ' + b.life + "</div>" +
+    "<div><b>Coordinates:</b> pole RA " + b.coords.pole_ra + ", Dec " + b.coords.pole_dec + "; prime meridian " + b.coords.prime_meridian + "; axial tilt " + b.coords.axial_tilt + "</div>" +
+    feats + maps;
+  logScan("Planet card open — " + b.name + ".");
+}
+function buildSolarMap(){
+  var map = $("solarMap"), ext = $("extRow");
+  DB.bodies.forEach(function(b){
+    var size = Math.max(22, Math.min(52, Math.round(10 * Math.log10(b.diameter_km))));
+    if (b.kind === "planet"){
+      var btn = document.createElement("button");
+      btn.className = "pbtn"; btn.id = "pbtn-" + b.name;
+      btn.style.width = size + "px"; btn.style.height = size + "px";
+      btn.style.background = "radial-gradient(circle at 38% 38%, #ffffff88, " + b.color + " 60%, #00000055)";
+      btn.innerHTML = "<span>" + b.name.slice(0, 2).toUpperCase() + "</span>";
+      btn.title = b.name;
+      btn.addEventListener("click", function(){ scanPlanet(b, true); });
+      map.appendChild(btn);
+    } else {
+      var eb = document.createElement("button");
+      eb.id = "pbtn-" + b.name; eb.textContent = b.name.toUpperCase();
+      eb.addEventListener("click", function(){ scanPlanet(b, true); });
+      ext.appendChild(eb);
+    }
+  });
+}
+var planetSweepTimer = null;
+function scanPlanet(target, directed){
+  if (!DB.bodies.length) return;
+  sweepSound(true); warbleStart();
+  setScreen("PLANET SCAN", "NASA DATA", "", "SCANNING…", directed ? "Directed scan — " + target.name + "." : "Sweeping the solar chart…");
+  var names = DB.bodies.map(function(b){ return b.name; });
+  var i = 0;
+  clearInterval(planetSweepTimer);
+  planetSweepTimer = setInterval(function(){
+    names.forEach(function(n){ var el = $("pbtn-" + n); if (el) el.classList.remove("lit"); });
+    var el = $("pbtn-" + names[i % names.length]); if (el) el.classList.add("lit");
+    i++;
+    if (i > names.length + 2){
+      clearInterval(planetSweepTimer); warbleStop(); chirp();
+      names.forEach(function(n){ var e2 = $("pbtn-" + n); if (e2) e2.classList.remove("lit"); });
+      var landed = $("pbtn-" + target.name); if (landed) landed.classList.add("lit");
+      $("dataPanel").classList.add("open");
+      renderCard(target);
+      setScreen("PLANET SCAN", "NASA DATA", "", target.name.toUpperCase(), "Scan complete — full readout on the card below.");
+    }
+  }, 110);
+}
+function scanPlanetRandom(){
+  if (!DB.bodies.length) return;
+  var pick = DB.bodies[Math.floor(Math.random() * DB.bodies.length)];
+  scanPlanet(pick, false);
+}
+
+/* === LIBRARY (the brain) + STANLEY + INTERNAL ENGINE SEARCH === */
+function libraryGo(){
+  var q = $("libQ").value.trim(); if (!q) return;
+  beep();
+  $("libResults").textContent = "Asking the Library of Congress…";
+  logFetch("https://www.loc.gov/search/?q=" + encodeURIComponent(q) + "&fo=json&c=8")
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var res = (j.results || []);
+      if (!res.length){ $("libResults").textContent = "The Library found nothing under that. Try other words."; return; }
+      $("libResults").innerHTML = res.map(function(it){
+        return '<div>&#128218; <a href="' + it.url + '" target="_blank" rel="noopener">' + (it.title || "Untitled") + "</a>" + (it.date ? ' <span style="color:var(--dim)">' + it.date + "</span>" : "") + "</div>";
+      }).join("");
+      logScan("Library search — " + res.length + " results for “" + q + "”.");
+    })
+    .catch(function(){
+      $("libResults").innerHTML = "The Library's line didn't answer from here. Her own search page always works: " +
+        '<a href="https://www.loc.gov/search/?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">loc.gov search</a>';
+    });
+}
+function askStanley(){
+  var q = $("askQ").value.trim(); if (!q) return;
+  beep();
+  var ans = stanleyAnswer(q), box = $("stanAnswer");
+  box.style.display = "block";
+  if (ans){
+    box.innerHTML = "<b>STANLEY:</b> " + ans;
+    logScan("Stanley answered from his own bank — “" + q + "”.");
+  } else {
+    box.innerHTML = "<b>STANLEY:</b> That one's past my bank — sending it out through the Captain's engines. " +
+      'Google (home base) has it: <a style="color:var(--console-blue)" target="_blank" rel="noopener" href="' + engineURL("google", q) + '">search “' + q + '”</a>';
+    logScan("Stanley passed “" + q + "” to the Chart engines (Google home base).");
+  }
+}
+function engineGo(){
+  var q = $("engQ").value.trim(); if (!q) return;
+  beep();
+  window.open(engineURL($("enginePick").value, q), "_blank");
+  logScan("Internal search through " + $("enginePick").value + " — “" + q + "”.");
+}
+
+/* === RADIOS === */
+var radioEl = null, radioOwner = null;
+function radioPlay(id, src, label){
+  if (!radioEl) radioEl = $("radio");
+  if (radioOwner && radioOwner !== id){ var other = TOOLS[radioOwner]; if (other && other.machine.state === "on") toggleTool(radioOwner, true); }
+  radioOwner = id;
+  staticBurst();
+  radioEl.src = src;
+  var p = radioEl.play();
+  if (p && p.catch) p.catch(function(){ setScreen(label, "LIVE RADIO", "link", "STREAM DIDN'T START", "The stream refused to start here — its own page always works. Nothing faked."); });
+  logPacket("AUDIO", (function(){ try { return new URL(src).hostname; } catch(e){ return src; } })(), label);
+  logScan(label + " playing.");
+}
+function radioStop(){
+  if (radioEl){ radioEl.pause(); radioEl.removeAttribute("src"); radioEl.load(); }
+  radioOwner = null;
+}
+/* === TOOL DEFINITIONS === */
+var WXK81_STREAM = "https://wxr.gwes-cdn.net/WXK81";
+var MARINE_STREAM = "https://seattleboatradio.com/api/live/current.mp3";
+var envLastFetch = 0, lifeLastBlip = 0;
+
+defTool("emf", "geo", "EMF SCAN", "Reads the magnetic field around the ship — the phone's real magnetometer.", "REAL SENSOR",
+  function(){ startEMF(); },
+  function(){ clearSampler(); },
+  function(){
+    if (sampler.value !== null && sampler.value !== undefined){ setScreen("EMF SCAN", "REAL SENSOR", "", sampler.value.toFixed(1) + " <small>µT total field</small>", "Live from the magnetometer. Spikes mean the field changed — wiring, speakers, motors and the Earth all speak on this channel."); pushSeries(sampler.value); }
+    else if (sampler.note) setScreen("EMF SCAN", "REAL SENSOR", "", "NO SENSOR", sampler.note);
+  });
+defTool("radiation", "geo", "RADIATION SCAN", "Background radiation watch. SIMULATED — no phone carries a radiation sensor.", "SIMULATED", null, null,
+  function(){ var v = simRadiation(); setScreen("RADIATION SCAN", "SIMULATED", "sim", v.toFixed(3) + " <small>µSv/h (simulated)</small>", "Play reading in the normal background band. Labeled simulated because it is — no phone can truly measure this."); pushSeries(v * 100); });
+defTool("sound", "geo", "SOUND SCAN", "Listens to the room through the microphone — real levels, relative scale.", "REAL SENSOR",
+  function(){ startMic(); }, function(){ clearSampler(); },
+  function(){
+    if (sampler.read){ var db = sampler.read(); setScreen("SOUND SCAN", "REAL SENSOR", "", db + " <small>dB (relative, microphone)</small>", "Live room sound. 0 dB on this scale is the loudest the mic can take; a quiet room sits near -50."); pushSeries(db + 80); }
+    else if (sampler.note) setScreen("SOUND SCAN", "REAL SENSOR", "", "MIC OFF", sampler.note);
+  });
+defTool("light", "geo", "LIGHT SCAN", "Measures the light where the crew is standing — sensor if fitted, camera estimate if not.", "REAL SENSOR",
+  function(){ startLight(); }, function(){ clearSampler(); },
+  function(){
+    if (sampler.read){ var v = sampler.read(); setScreen("LIGHT SCAN", "CAMERA ESTIMATE", "", v + " <small>% frame brightness (estimate)</small>", sampler.note || "Camera estimate."); pushSeries(v); }
+    else if (sampler.value !== null && sampler.value !== undefined){ setScreen("LIGHT SCAN", "REAL SENSOR", "", Math.round(sampler.value) + " <small>lux</small>", "Live from the ambient light sensor."); pushSeries(Math.min(100, sampler.value / 10)); }
+    else if (sampler.note) setScreen("LIGHT SCAN", "REAL SENSOR", "", "—", sampler.note);
+  });
+defTool("motion", "geo", "MOTION SCAN", "Feels movement and bumps through the phone's motion sensors.", "REAL SENSOR",
+  function(){ startMotion(); }, function(){ clearSampler(); },
+  function(){
+    if (sampler.value !== null && sampler.value !== undefined){ setScreen("MOTION SCAN", "REAL SENSOR", "", sampler.value.toFixed(2) + " <small>m/s² off gravity</small>", "Live. Biggest jolt this watch: " + motionMax.toFixed(2) + " m/s². Set her down gently and she reads near zero."); pushSeries(sampler.value * 10); }
+    else if (sampler.note) setScreen("MOTION SCAN", "REAL SENSOR", "", "—", sampler.note);
+  });
+defTool("wifi", "geo", "WI-FI DETECTOR", "Shows the real link the tricorder is riding on. A page cannot list nearby networks — the sweep below the real data is labeled simulated.", "REAL LINK",
+  null, null,
+  function(){
+    var c = navigator.connection || {};
+    var link = (c.effectiveType || "unknown") + (c.downlink ? " · ~" + c.downlink + " Mb/s down (browser estimate)" : "") + (c.type ? " · " + c.type : "");
+    setScreen("WI-FI DETECTOR", "REAL LINK", "", (navigator.onLine ? "ONLINE" : "OFFLINE"), "Your real connection: " + link + ". SIMULATED SWEEP (play display): SS Doober Bridge — strong · Ground Crew Mess — fair · Docking Bay 3 — weak. Those three are the ship's joke, labeled simulated; the connection line above is real.");
+    pushSeries(40 + Math.random() * 30);
+  });
+defTool("packets", "geo", "PACKET LOG", "Watches the tricorder's OWN data packets — every fetch she makes, logged. It cannot and does not sniff anyone else's traffic.", "OWN TRAFFIC",
+  function(){ packetOn = true; $("packetPanel").classList.add("open"); logPacket("LOG", "tricorder", "packet watch ON"); },
+  function(){ packetOn = false; },
+  function(){ setScreen("PACKET LOG", "OWN TRAFFIC", "", packetCount + " <small>own packets logged</small>", "Her own fetches and loads, in the log below. Nobody else's traffic — a web page can't, and this one doesn't pretend."); });
+defTool("env", "met", "ENVIRONMENT SCAN", "Real local air — temperature, humidity, wind — from the National Weather Service for your location.", "REAL DATA",
+  function(){ envLastFetch = 0; }, null,
+  function(){
+    if (Date.now() - envLastFetch > 60000){ envLastFetch = Date.now(); envFetch(); }
+    if (envData) setScreen("ENVIRONMENT SCAN", "REAL DATA — NWS", "", (envData.tf !== null ? envData.tf + "°F" : "—") + " <small>" + envData.desc + "</small>",
+      "Humidity " + (envData.hu !== null ? envData.hu + "%" : "not reported") + " · Wind " + (envData.wm !== null ? envData.wm + " mph" : "not reported") + " · for " + LOC.label + ", live from the National Weather Service.");
+    else setScreen("ENVIRONMENT SCAN", "REAL DATA — NWS", "", "FETCHING…", "Asking the Weather Service about " + LOC.label + "…");
+    if (envData && envData.tf !== null) pushSeries(envData.tf);
+  });
+defTool("radar", "met", "WEATHER RADAR", "The live National Weather Service radar loop for where you are.", "REAL DATA — NWS",
+  function(){ loadWeather(); }, function(){ $("weatherPanel").classList.remove("open"); },
+  function(){ setScreen("WEATHER RADAR", "REAL DATA — NWS", "", (WX.station || "…"), "Live radar loop on the weather panel below — station " + (WX.station || "…") + " for " + LOC.label + "."); });
+defTool("wxradio", "met", "WEATHER RADIO", "NOAA Weather Radio, live and free — WXK81 Onondaga 162.400 MHz for home waters, on a volunteer relay.", "LIVE RADIO",
+  function(){ radioPlay("wxradio", WXK81_STREAM, "WEATHER RADIO — WXK81"); setScreen("WEATHER RADIO", "LIVE RADIO", "link", "WXK81 LIVE", "NOAA Weather Radio for the Lansing area, through the GWES volunteer relay. Other areas: weather.gov/nwr carries every transmitter."); },
+  function(){ radioStop(); }, null);
+defTool("oxygen", "bio", "OXYGEN SCAN", "Air check — oxygen share of the air. SIMULATED — no phone carries an oxygen sensor.", "SIMULATED", null, null,
+  function(){ var v = simOxygen(); O2_HERE = v; setScreen("OXYGEN SCAN", "SIMULATED", "sim", v.toFixed(1) + " <small>% O2 (simulated)</small>", "Play reading at Earth's normal 20.9%. Compare any planet on the solar chart against this number on its card."); pushSeries(v); });
+defTool("lifesigns", "bio", "LIFE SIGNS", "Presence watch — hears sound and feels motion in this room through the phone's own sensors. It does not see through walls.", "PRESENCE",
+  function(){ startMic(); startMotion(); }, function(){ clearSampler(); },
+  function(){
+    var db = sampler.read ? sampler.read() : -80;
+    var mv = sampler.value || 0;
+    var blip = (db > -38 || mv > 1.1);
+    setScreen("LIFE SIGNS", "PRESENCE — THIS ROOM", "", blip ? "PRESENCE BLIP" : "ALL QUIET",
+      "Sound " + db + " dB · motion " + mv.toFixed(2) + " m/s². A blip means something in THIS room made a sound or moved — the Captain judges the rest.");
+    if (blip && Date.now() - lifeLastBlip > 4000){ lifeLastBlip = Date.now(); chirp(); logScan("Life signs blip — sound " + db + " dB, motion " + mv.toFixed(2) + "."); }
+    pushSeries(blip ? 90 : 15);
+  });
+defTool("weed", "bio", "WEED SCAN", "The Captain's scan. One button — it says we have found weed.", "CAPTAIN'S SCAN",
+  function(){
+    $("weedMsg").classList.add("on"); sting(); speak("We have found weed.");
+    setScreen("WEED SCAN", "CAPTAIN'S SCAN", "", "SCAN COMPLETE", "The Captain's own scan, run on his own ship. (Cannabis is the Captain's legal medication in Michigan.)");
+    logScan("Weed scan — WE HAVE FOUND WEED.");
+  },
+  function(){ $("weedMsg").classList.remove("on"); try { speechSynthesis.cancel(); } catch(e){} }, null);
+defTool("maritime", "comms", "MARITIME RADIO", "Live marine VHF — ships, harbors and the Coast Guard, on a volunteer relay (Puget Sound traffic).", "LIVE RADIO",
+  function(){ radioPlay("maritime", MARINE_STREAM, "MARITIME RADIO"); setScreen("MARITIME RADIO", "LIVE RADIO", "link", "MARINE VHF LIVE", "Elliott Bay / Seattle Traffic marine VHF (volunteer relay, verified live). Great Lakes feeds ride in Broadcastify's own player — links on the directory panel below."); showDirectory(); },
+  function(){ radioStop(); }, null);
+defTool("police", "comms", "POLICE SCANNER", "Public safety feeds for YOUR county — the directory takes you to them, like a scanner app.", "DIRECTORY",
+  function(){ showDirectory(); setScreen("POLICE SCANNER", "DIRECTORY", "link", LOC.county || "YOUR AREA", "Feeds for where you are, on the directory panel below. Broadcastify keeps its audio in its own player (direct pulls answer 401) — the tricorder links you straight to your county's feeds instead of playing some other city's."); },
+  function(){}, null);
+defTool("railroad", "comms", "RAILROAD SCANNER", "Railroad radio for your area — Michigan rail traffic through the public feed directories.", "DIRECTORY",
+  function(){ showDirectory(); setScreen("RAILROAD SCANNER", "DIRECTORY", "link", "RAIL FEEDS", "Michigan rail feeds ride on Railroad Radio and Broadcastify — links on the directory panel below. No direct Michigan rail stream could be verified for in-panel play, so she links rather than fakes it."); },
+  function(){}, null);
+defTool("planets", "data", "PLANET DATABASE", "NASA's planets, moons, maps and coordinates — searchable. The solar chart and the cards.", "NASA DATA",
+  function(){ $("dataPanel").classList.add("open"); }, function(){ $("dataPanel").classList.remove("open"); }, null);
+defTool("library", "data", "NATIONAL LIBRARY", "Her brain — the Library of Congress, live through links. Nothing stored; ask and she fetches.", "LIVE — LOC.GOV",
+  function(){ $("libraryPanel").classList.add("open"); }, function(){ $("libraryPanel").classList.remove("open"); }, null);
+
+function showDirectory(){
+  $("commsPanel").classList.add("open");
+  var home = /ingham/i.test(LOC.county) || LOC.zip === "48842";
+  $("dirText").innerHTML = "Feeds for <b>" + LOC.label + "</b>" + (LOC.county ? " (" + LOC.county + ")" : "") + ":";
+  var links = [];
+  if (home) links.push('<a target="_blank" rel="noopener" href="https://www.broadcastify.com/listen/ctid/1259">Ingham County feeds — Broadcastify</a>');
+  links.push('<a target="_blank" rel="noopener" href="https://www.broadcastify.com/listen/feed/7160">Ingham Out-County Fire &amp; EMS — feed page</a>');
+  links.push('<a target="_blank" rel="noopener" href="https://www.broadcastify.com/listen/feed/37404">Duluth-Superior Harbor Marine — Great Lakes</a>');
+  links.push('<a target="_blank" rel="noopener" href="https://www.broadcastify.com/listen/feed/37640">Lake Erie Marine — Great Lakes</a>');
+  links.push('<a target="_blank" rel="noopener" href="http://www.railroadradio.net/">Railroad Radio — stream directory</a>');
+  links.push('<a target="_blank" rel="noopener" href="https://www.broadcastify.com/listen/">Broadcastify — all feed directory</a>');
+  if (!home) links.unshift('<span style="font-size:12px;color:var(--amber)">No verified in-panel feed for this area — the directories below carry ' + LOC.label + ' feeds in their own players.</span>');
+  $("dirLinks").innerHTML = links.join("");
+}
+
+/* === DECK === */
+var GROUPS = [
+  ["geo", "GEO", "The ground and the field — what the ship can feel."],
+  ["met", "MET", "The sky — weather for the crew."],
+  ["bio", "BIO", "The crew and the air — life aboard."],
+  ["comms", "COMMS", "Voices on the air — the ship's radios and scanners."],
+  ["data", "DATA", "What the ship knows — her brain and her charts."]
+];
+function buildDeck(){
+  var deck = $("deck");
+  GROUPS.forEach(function(g){
+    var wrap = document.createElement("div"); wrap.className = "group";
+    wrap.innerHTML = "<h2>" + g[1] + "</h2><div class='gmean'>" + g[2] + "</div>";
+    var grid = document.createElement("div"); grid.className = "deck";
+    Object.keys(TOOLS).forEach(function(id){
+      var t = TOOLS[id]; if (t.group !== g[0]) return;
+      var b = document.createElement("button");
+      b.className = g[0]; b.id = "btn-" + id;
+      b.innerHTML = '<span class="pill">OFF</span>' + t.label + '<span class="meaning">' + t.meaning + "</span>";
+      b.addEventListener("click", function(){ toggleTool(id, false); });
+      t.btn = b; grid.appendChild(b);
+    });
+    if (g[0] === "data"){
+      var sb = document.createElement("button");
+      sb.className = "data"; sb.id = "btn-scanplanet";
+      sb.innerHTML = '<span class="pill">SCAN</span>SCAN PLANET<span class="meaning">Sweeps the solar chart, lands on a world at random, reads out everything NASA knows about it.</span>';
+      sb.addEventListener("click", function(){
+        if (TOOLS.planets.machine.state !== "on") toggleTool("planets", false);
+        scanPlanetRandom();
+      });
+      grid.appendChild(sb);
+    }
+    wrap.appendChild(grid); deck.appendChild(wrap);
+  });
+}
+function toggleTool(id, forceOff){
+  var t = TOOLS[id]; if (!t) return;
+  var m = t.machine;
+  if (!forceOff && m.state === "off"){
+    if (m.start()){ sweepSound(true); paintBtn(t); logScan(t.label + " — sweep, then on…"); }
+  } else if (m.state === "on"){
+    if (m.stop()){ sweepSound(false); paintBtn(t); logScan(t.label + " — sweep, then off…"); }
+  }
+}
+function paintBtn(t){
+  if (!t.btn) return;
+  var pill = t.btn.querySelector(".pill");
+  if (t.machine.state === "on"){ t.btn.classList.add("on"); t.btn.classList.remove("sweeping"); pill.textContent = "ON"; }
+  else if (t.machine.state === "off"){ t.btn.classList.remove("on"); t.btn.classList.remove("sweeping"); pill.textContent = "OFF"; }
+  else { t.btn.classList.add("sweeping"); pill.textContent = "SWEEP"; }
+}
+/* driver: 100 ms — sweeps complete here; ON tools tick here */
+setInterval(function(){
+  var anyScan = false;
+  Object.keys(TOOLS).forEach(function(id){
+    var t = TOOLS[id], before = t.machine.state;
+    var after = t.machine.tick(100);
+    if (before !== after){
+      paintBtn(t);
+      if (after === "on"){ activeTool = id; if (t.onStart) t.onStart(); chirp(); logScan(t.label + " — ON."); }
+      if (after === "off"){ if (t.onStop) t.onStop(); if (activeTool === id) activeTool = null; logScan(t.label + " — OFF."); }
+    }
+    if (after === "on" && t.onTick){ anyScan = true; if (activeTool === id) t.onTick(); }
+    if (after === "starting") anyScan = true;
+  });
+  if (anyScan) warbleStart(); else warbleStop();
+  var ant = $("antenna");
+  if (ant){
+    var anyActive = false;
+    Object.keys(TOOLS).forEach(function(id){
+      var s = TOOLS[id].machine.state;
+      if (s === "on" || s === "starting") anyActive = true;
+    });
+    var raised = ant.classList.contains("up");
+    if (anyActive && !raised){ ant.classList.add("up"); $("antState").textContent = "Antenna RAISED — receiving. Every reading and stream comes in through her."; }
+    if (!anyActive && raised){ ant.classList.remove("up"); $("antState").textContent = "Antenna lowered — at rest."; }
+  }
+}, 100);
+
+/* === WIRING === */
+$("locBtn").addEventListener("click", detectLocation);
+$("zipBtn").addEventListener("click", setZip);
+$("planetSearchBtn").addEventListener("click", function(){
+  var hits = planetSearch(DB, $("planetSearch").value);
+  if (hits.length) scanPlanet(hits[0], true);
+  else { beep(); $("scanStatus").textContent = "No world in the database answers to that — try a planet, a moon, or a feature like Olympus Mons."; }
+});
+$("scanPlanetBtn").addEventListener("click", scanPlanetRandom);
+$("libBtn").addEventListener("click", libraryGo);
+$("askBtn").addEventListener("click", askStanley);
+$("engBtn").addEventListener("click", engineGo);
+buildDeck();
+buildSolarMap();
+applyLocation();
+logScan("Captain Rick's Personal Tricorder on watch — SS Doober. Every tool sweeps, then engages.");
+</script>
+</body>
+</html>

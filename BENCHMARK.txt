@@ -1,0 +1,98 @@
+CAPTAIN RICK'S PERSONAL TRICORDER — FULL BENCHMARK
+AARPOTECH · 2026-12-23 · every button, every scan, every radio
+
+PANEL BENCHMARK (jsdom harness, real panel, timers accelerated)
+33 of 33 checks passed:
+- Core logic x4: toggle machine (off -> sweep -> on -> sweep -> off),
+  simulated bands in range over 500 samples (radiation 0.08-0.17 uSv/h,
+  oxygen 20.7-21.1%), EMF magnitude math, weed message constant.
+- Internal search engine patterns x6 exact (Google home base, Bing,
+  DuckDuckGo, Yahoo ?p=, Brave, Startpage ?query=) against the hard
+  test string "rock & roll 100%? café #1 +more".
+- EVERY BUTTON on->off cycle x18: emf, radiation, sound, light, motion,
+  wifi, packets, env, radar, wxradio, oxygen, lifesigns, weed, maritime,
+  police, railroad, planets, library — each swept, engaged, swept, stopped.
+- Weed scan: screen shows WE HAVE FOUND WEED. (speech fires in browser).
+- EMF honest path: with no magnetometer the screen says so and invents
+  nothing.
+- Solar map: 19 of 19 planet/moon buttons open the right full card
+  (attributes + life line + maps + coordinates all present).
+- SCAN PLANET: random sweep landed JUPITER with a complete card
+  (earlier run: TITAN).
+- Planet search by feature: "Olympus Mons" -> MARS card.
+- Stanley's brain: "capital of Michigan" answered in-program (Lansing);
+  an out-of-bank question was passed to the Chart engines (Google).
+- National Library: live loc.gov search returned 8 result links
+  (loc.gov measured slow from here — ~33 s — the panel waits for it).
+- Location: detection flow with a stubbed Holt position resolved to
+  "Lansing, Michigan 48910"; ZIP fallback live: 90210 -> Beverly Hills.
+  (Nominatim itself was verified live by direct call — it answered
+  "Lansing, Ingham County, Michigan" for the home coordinates; the
+  sandbox's scripted fetch was served an XML error page, so the harness
+  stubbed that one response with the verified real answer.)
+
+PYTHON PROGRAM (tricorder.py, stdlib server) — run headless, 6 of 6:
+- GET / serves the panel (200, 56,182 bytes).
+- GET /api/planets/Mars returns the full NASA card.
+- GET /api/search?q=Olympus Mons -> ["Mars"].
+- GET /api/simscan?kind=oxygen -> value in band, labeled simulated:true.
+- GET /api/weather (home) -> LIVE NWS: station KLAN, radar KGRR,
+  "Cloudy", 46.4 F, humidity 93%, wind 17.3 mph.
+- GET /api/library?q=apollo -> live loc.gov results with links.
+
+RADIOS — AUDIO VERIFIED BY CAPTURE + DECODE (ffprobe)
+- WEATHER RADIO (WXK81, GWES relay): PASS — 112,000 bytes pulled,
+  MP3 44.1 kHz mono 64 kb/s decodes. NOAA broadcast audio flowing.
+- MARITIME RADIO (Seattle Boat Radio, Elliott Bay marine VHF):
+  PASS — 67,584 bytes pulled, MP3 8 kHz mono decodes. Live marine
+  VHF audio flowing.
+- POLICE SCANNER: DIRECTORY MODE — Broadcastify direct audio answers
+  HTTP 401 even with a session (their player holds the keys). The
+  button opens the tricorder's directory for the user's county
+  (Ingham County page verified live). In-panel audio: NOT available
+  from this source. Reported plainly, per orders.
+- RAILROAD SCANNER: DIRECTORY MODE — no direct Michigan rail stream
+  could be verified for in-panel play (Railroad Radio's directory
+  verified live, HTTP 200). The button links the directories.
+  In-panel audio: NOT available. Reported plainly.
+
+LIVE DATA CHAINS (verified end to end)
+- ZIP -> place (zippopotam.us): 48842 -> Holt, MI; 90210 -> Beverly Hills, CA.
+- Place -> NWS radar station: Holt -> KGRR; Beverly Hills -> KSOX.
+- Radar loops (radar.weather.gov): KGRR 200 image/gif 668,140 bytes;
+  KSOX 200 image/gif 213,731 bytes; KVTX 200 image/gif 151,534 bytes.
+- NASA map links: Photojournal target pages 16 of 16 HTTP 200;
+  science.nasa.gov planet pages 11 of 11 HTTP 200. USGS Astrogeology
+  answered 403 to the build server and its links were LEFT OUT rather
+  than shipped unverified.
+- NASA fact-sheet spot check: the database's diameter/mass/gravity/
+  temperature/distance/orbit/rotation/moon-count values were read off
+  the live NSSDCA Planetary Fact Sheet during the build (Saturn's 274
+  moons and Jupiter's 95 included).
+
+CODE CHECKS
+- node --check: panel script, planet-data.js, stanley-brain.js — all pass.
+- python3 -m py_compile: tricorder.py, tricorder_scans.py,
+  planet_database.py, make_sounds.py, build_data.py — all pass.
+- Module self-checks: planet_database.py (19 bodies, life line on every
+  card) and tricorder_scans.py (toggle, sim bands, EMF math) — pass.
+- Sound files: 8 WAVs rendered by make_sounds.py (sweep on/off, scan
+  warble, chirp, beep, lid whir, radio static, weed sting).
+
+NOT EXERCISED HERE (no hardware in the sandbox)
+- Real magnetometer/microphone/camera/motion streams on a phone —
+  those code paths are written to the standard browser APIs with
+  honest unavailable/denied branches, and the first true run is on
+  the Captain's device, same as the Ghost Detector before it.
+
+ANTENNA (added on Rick's design note, delta benchmark after the
+full run, all other results unchanged) — 4 of 4:
+- lowered at rest; raised while a scan is on; stays raised with a
+  radio on; lowers when everything is off. The first pass caught a
+  real bug — tools without a per-tick readout (weed, radios) didn't
+  hold the antenna up; the driver now keys the antenna to any tool
+  starting/on, and the re-run passes 4/4.
+
+TOTAL: panel 33/33 · antenna 4/4 · server 6/6 · radios 2
+audio-verified live, 2 directory-mode by source limitation
+(stated, not softened) · data chains all verified live.
