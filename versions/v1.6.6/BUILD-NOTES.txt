@@ -1,0 +1,193 @@
+CAPTAIN RICK'S PERSONAL TRICORDER — BUILD NOTES
+AARPOTECH · built 2026-12-23, through Rick's orders of that day
+
+WHAT SHE IS
+-----------
+A working model of the Captain's hand scanner, for his team and
+the ground crew of the SS Doober. Starship-console manner — dark
+hull, brass name plate, colored console buttons, bridge readouts —
+done entirely as Captain Rick's own: his name plate, his ship,
+his peace-sign insignia, AARPOTECH branding. No other show's
+names or marks appear anywhere in the product (verified by sweep).
+
+THE ANTENNA (Rick's design note)
+--------------------------------
+She has one, named on her face: the flip-up SENSOR ANTENNA above
+the name plate — the phone's built-in sensor antenna, labeled
+plainly as exactly that. Raised and lit while any scan or radio
+is on (every reading and every stream comes in through her:
+the phone's own sensors and its network reach), lowered at rest.
+Its state is driven by the same toggle machines as the tools.
+The delta benchmark caught and fixed a real bug on the first
+pass (see BENCHMARK.txt).
+
+CONTROLS (Rick's spec, twice refined)
+-------------------------------------
+Every scan and tool has its OWN separate ON/OFF button with a
+visible state pill (OFF / SWEEP / ON). Pressing ON plays that
+tool's startup scan noise FIRST, then the tool engages. Pressing
+OFF plays the scan sweep, then it stops — the radio behavior Rick
+named ("it scans and then the radio turns on, and when you shut
+it off it scans and stops") applied throughout. The toggle state
+machine lives once in the core (panel JS + tricorder_scans.py)
+and was exercised headlessly: off -> starting -> on -> stopping
+-> off, 900 ms sweeps.
+
+MISSION DECK
+------------
+GEO (EMF, radiation, sound, light, motion, Wi-Fi, packet log),
+MET (environment, weather radar, weather radio), BIO (oxygen,
+life signs, weed scan), COMMS (maritime radio, police scanner,
+railroad scanner), DATA (planet database, scan planet, National
+Library, internal search). Every button carries its mission
+meaning on the panel. Life Signs is a presence watch over the
+phone's own mic + motion, labeled as this-room only.
+
+ARCHITECTURE (Rick's order)
+---------------------------
+"All the data is through links — there's no data on the program."
+The panel program file embeds only a minimal index (the planet
+names the solar chart is drawn from). Everything else is fetched
+live at switch-on: NWS weather/radar, radio streams, loc.gov,
+and the planet cards from the external database file
+(planet_database.json / planet-data.js) that rides beside her.
+The Python program follows the same rule — its API endpoints
+fetch through the links as needed. The full database file still
+ships in Rick's code package because he ordered the download and
+the code in his hands; the PROGRAM doesn't carry it inside.
+
+HER BRAIN + HER SEARCH
+----------------------
+The National Library tool searches the Library of Congress's
+free public API (loc.gov, no key) live — verified from the build
+machine (real JSON results; note loc.gov is slow, ~33 s, and
+answers browser user agents while refusing some scripted ones;
+the panel also links her own search page if the line fails).
+Internal search: Stanley Do-Right's brain first — his K-12 bank
+(extracted by script from the Stanley panel into stanley-brain.js,
+~137 pattern entries + 68 capitals) — and what he doesn't know
+goes out through Captain Rick's Navigational Chart engines
+(Google home base; Bing, DuckDuckGo, Yahoo ?p=, Brave, Startpage
+?query= — the Chart's verified URL patterns, re-verified here
+against the hard test string).
+
+SENSORS — REAL WHERE THE PHONE HAS THEM
+---------------------------------------
+EMF: Generic Sensor Magnetometer (real µT + sweep graph). Sound:
+microphone via getUserMedia + AnalyserNode (relative dB). Light:
+AmbientLightSensor where exposed, else a camera-brightness
+estimate labeled ESTIMATE. Motion: DeviceMotion (iOS permission
+requested on the Captain's tap). Where a browser exposes none of
+it (iPhone Safari's magnetometer), the screen says so plainly.
+RADIATION and OXYGEN have no phone sensors: SIMULATED scans,
+banner-labeled on the screen itself, play readings in the normal
+background band / at Earth's 20.9%.
+
+WI-FI + PACKET LOG (the honest versions)
+----------------------------------------
+Wi-Fi detector shows the real connection (navigator.connection:
+effective type, downlink estimate, online state). A web page
+cannot list nearby networks — the "nearby networks" sweep is
+three invented ship networks labeled SIMULATED on screen.
+Packet log records the tricorder's OWN traffic only (her fetches
+via a logging wrapper + PerformanceObserver resource entries),
+while the tool is on, labeled in plain words.
+
+LOCATION (Rick's rule: turn it on)
+----------------------------------
+One location system for the whole ship: the LOCATION button asks
+the device's location (the permission prompt is the user's tap);
+reverse-geocoded free (OpenStreetMap Nominatim, with BigDataCloud's
+client API as fallback). The ZIP box is the manual override.
+Default: home, Holt/Lansing MI (48842, Ingham County). Radar,
+environment, weather and the scanner directory all key to it.
+Benchmark covered the detection flow (stubbed Holt position ->
+"Lansing, Michigan 48910") and the live ZIP fallback (90210 ->
+Beverly Hills). Nominatim was also verified by direct call from
+the build machine ("Lansing, Ingham County, Michigan" for the
+home coordinates); its scripted-fetch error page in the harness
+is noted in BENCHMARK.txt.
+
+WEATHER (real end to end)
+--------------------------
+ZIP -> api.zippopotam.us (no key) -> api.weather.gov/points
+(radarStation + grid) -> live ridge radar loop GIF at
+radar.weather.gov + conditions + forecast. Verified live for
+48842 (KGRR) and 90210 (KSOX — the station the NWS itself assigns
+that point; KVTX also verified loading). Environment scan reads
+the nearest station's latest observation.
+
+RADIOS — VERIFY OR LINK, NEVER FAKE
+------------------------------------
+Weather radio: WXK81 (Onondaga, 162.400 MHz, Lansing) via the
+GWES volunteer relay — verified by capture: 112,000 bytes pulled,
+ffprobe decodes MP3. (The Deck Clock build verified the same
+stream the same way.)
+Maritime radio: no direct Great Lakes stream could be verified —
+Broadcastify's Great Lakes marine feeds (Duluth-Superior 37404,
+Lake Erie 37640) sit behind its player (direct audio = HTTP 401,
+tested with and without a session). The in-panel play source is
+the Elliott Bay Marine VHF Monitor (seattleboatradio.com, a
+volunteer SDR relay of Puget Sound VTS traffic) — verified by
+capture: 67,584 bytes, MP3 decodes. The Great Lakes feeds are
+linked on the directory panel and labeled.
+Police scanner: Ingham County feeds are real and busy on
+Broadcastify (Greater Lansing Area Public Safety, Ingham County
+Fire and EMS, feed 7160 among them) but direct audio is 401 —
+so the tool is a location-keyed DIRECTORY, and says so.
+Railroad scanner: same honest shape — Railroad Radio's directory
+verified live; no direct Michigan rail stream verified, none shipped.
+
+PLANET SYSTEM (NASA)
+--------------------
+Database: NASA Planetary Fact Sheets (NSSDCA) — values read off
+the live fact sheet during the build and spot-checked line by
+line (diameter, mass, gravity, mean temperature, distance,
+orbital period, rotation, day length, moon counts — Saturn 274,
+Jupiter 95 as the sheet now stands). Atmospheres: NASA published
+compositions with percentages. Coordinates: IAU pole RA/Dec,
+prime meridian, axial tilt as published by NASA; the far dwarf
+planets' poles are marked "published values vary by study"
+rather than dressed up. LIFE FORMS: Earth is the only body with
+confirmed life — every card says so; Europa/Enceladus/Titan/Mars
+carry their unconfirmed-candidate notes labeled unconfirmed.
+Maps: per-body links verified live — NASA Science planet pages
+(11/11 HTTP 200) and NASA/JPL Photojournal target pages (16/16
+HTTP 200). USGS Astrogeology answered 403 to this machine; its
+links were left out instead of shipped unverified.
+Solar map + database are one system: search box on top, chart
+below (Sun + 8 planets in order, extended row of dwarfs and the
+six named moons), every world a button. Tap a world = directed
+scan of that world; SCAN PLANET = random sweep that highlights
+the chart and lands on a world — both paths run the scan
+sequence and land on the same complete card. A selected planet's
+oxygen figure sits beside the tricorder's own oxygen readout
+on its card.
+
+PYTHON BUILD (Rick: "write it all in Python")
+---------------------------------------------
+tricorder.py — stdlib-only server (http.server) + live APIs
+(/api/planets, /api/search, /api/simscan, /api/weather,
+/api/library); tricorder_scans.py — deck, toggle machine, sim
+generators, EMF math; planet_database.py — the NASA module;
+make_sounds.py — renders the 8-WAV sound set (synthesized in
+code: sweep on/off, scan warble, chirp, beep, lid whir, radio
+static, weed sting — styled like the real thing, no recordings
+lifted from anywhere); build_data.py — JSON -> planet-data.js.
+Every Python file passes py_compile; the server was run headless
+and all six endpoints exercised live (see BENCHMARK.txt).
+
+FULL BENCHMARK: BENCHMARK.txt — 33/33 panel checks, 6/6 server
+endpoints, 2 radios audio-verified, 2 directory-mode (stated).
+
+================================================================
+THE 1.6.3 LINE (2026-12-23) — see RELEASE-NOTES-163.txt for the full
+record. Ladder: 1.6.3 fleet/weapons/orbit/earth → 1.6.3.1 interface
+(augmented-ui pattern base, BSD-2) → 1.6.5 Christmas (the .5 marks
+the Christmas edition; automatic Dec 20–25 window) → 1.6.6 year-round
+NORAD radar. Stan merged FROM the Stan 1000 master (stanley-brain.js
+byte-identical, MD5 05e369c72807de3466b830bd1c510277; serial 001 in
+his identity lines). Stability system aboard: per-program batch
+files, the SHIP'S DIAGNOSTIC, AUTO/MANUAL update choice on the
+version road (version.json), RESTORE LAST GOOD STATE. Packages
+rebuilt by build_package_163.py (package-163.sh).

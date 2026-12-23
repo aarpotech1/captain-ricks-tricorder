@@ -1,0 +1,6 @@
+VERSION 1.6.3 — the fleet / weapons / orbit / earth build
+Captain Rick's Personal Tricorder, saved on GitHub 2026-12-23 so every
+version stands. Panel: tricorder-panel-v163.html. Release and benchmark
+record: RELEASE-NOTES-163.txt (the 1.6.3 line notes) — benchmark for
+this rung: 159 passed, 0 failed. Harness: benchmark-harness-v163.js.
+The root of this repo stays the v1.6.2 stable release, untouched.

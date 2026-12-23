@@ -1,0 +1,263 @@
+RELEASE NOTES — Captain Rick's Personal Tricorder, the 1.6.3 line
+AARPOTECH · built 2026-12-23 · price unchanged: FULL $19.99 (regularly $49.99)
+Rick's name for the whole thing: "the smartest tricorder in the world —
+the only working tricorder ever invented." And his summary of the build:
+"we will have an advanced tricorder."
+
+THE LADDER (Rick's numbering, in his words)
+  1.6.2 stable → 1.6.3 → 1.6.3.1 → 1.6.5 Christmas → 1.6.6
+  1.6.3   the fleet / weapons / orbit / earth build
+  1.6.3.1 the new-interface build (same ship, new working interface)
+  1.6.5   the Christmas version — "the 0.5 is only the Christmas
+          version" (the .5 marks the Christmas edition in his numbering)
+  1.6.6   the year-round radar update (the rung after Christmas)
+  Every rung is a stamped panel aboard the full package as readable
+  source: tricorder-panel-v163.html, -v1631.html, -v165.html,
+  -v166.html. The shipped panel (tricorder-panel.html) is 1.6.6.
+  The DEMO rides beside the full version: partial use (the weapons
+  station, the warp button and the fleet picker ride the full version),
+  a 3-day trial, then she stops and points to the full version at
+  $19.99. Demo panel: tricorder-panel-v166-demo.html, packaged as
+  captain-ricks-tricorder-demo.zip.
+
+WHAT 1.6.3 BUILT
+  SPACE DECK (new) — the deep-space radar: circular phosphor sweep
+  (~4 s/turn, a ping per painted contact, peak meter on return
+  strength, AUTO/MANUAL tuning), face-labeled SHIP'S SIMULATION.
+  THE GALAXY — our own seeded generator in the panel's code (the
+  UniverseGenerator pattern, MIT — studied, our implementation), seed
+  "SS DOOBER": 300 systems, 385+ hyperlanes in one connected web,
+  10 regions, 3 factions plus unclaimed water, danger 1–10. The same
+  galaxy on every machine, generated at first run; nothing heavy is
+  stored — only her position, course and orbit ride her store.
+  CONTACTS / IFF — the fleet's icon stack (credits in
+  ICON-CREDITS.txt): CR Doober-class Command Cruiser, CR Wasp
+  Interceptor, CR Pike Patrol, CR Sparrow Scout, CR Comet Courier,
+  CR Mule Shuttle, Bogey Saucer, STARE-class Raider. Friendlies
+  gold/blue, hostiles red with closing alerts, unknowns amber until a
+  full beam pass identifies them. Contacts drift along the chart's
+  lanes, so scanner and chart agree.
+  SPACE CHARTS — the whole-galaxy map, faction-tinted. Tap a system
+  (or ask Stan) and she plots the course: lane route drawn, legs and
+  light-years counted, danger and chokepoints read aloud by Stan, a
+  safer alternate offered when the direct road runs hot.
+  WEAPONS (SPACE deck, simulation, labeled) — LASER BANKS (charge →
+  beam at the tracked contact, Stan calls it) and BALLISTIC MISSILE
+  tubes. Rick's ruling: ballistic missiles throughout — "Missile
+  away" — no torpedoes anywhere in the build (the benchmark greps for
+  the words and finds none). The firing order: ACTIVATE → ARM (the
+  station verifies and reports ARMED, plainly, before any firing
+  order can run) → TEST (tube diagnostic, reports, no launch) →
+  TRACK (feeds off the scanner's identified contacts; hostiles track
+  best) → FIRE. Inventory counted (6), tubes reload on a timer,
+  peak meters on the tracker and the laser charge, sounds for
+  arm/lock/launch. Friendly-fire refusal in Stan's voice: "That's
+  one of ours, Captain."
+  HULL INTEGRITY — HULL / SHIP INTEGRITY readout (overall %) with
+  damage reporting by level; sim hostiles shoot back and the hull
+  takes it; REPAIR stands the weapons down and mends her.
+  FULL SHIP SCAN — every level by name (Bridge, Observation Deck,
+  Living Quarters, Mess & Galley, Medical Bay, Science Lab, Cargo
+  Bays, Transporter Room, Docking Bays, Engineering, Engine Deck,
+  Engine Room — 420 Interstellar), each with its own peak meter and
+  integrity line, swept in order with sounds; Stan reads the summary
+  and counts them ("twelve levels swept"). The seven systems of
+  1.6.2 stand untouched beside her — plus one: the WARP DRIVE is now
+  a real, scannable line in her systems (coils, output, field
+  strength, peak meter), so the systems sweep counts eight.
+  THE FLEET OF TEN — flagship SS DOOBER (the SS Doober 420) and nine
+  sister ships, the build's proposed names (Rick renames at his word):
+    SS Doober Dawn · SS Doober Star · SS Doober Rose ·
+    SS Doober Verdant · SS Doober Violet · SS Doober Ember ·
+    SS Doober Frost · SS Doober Harvest · SS Doober Night
+  Each is a pickable package in SETTINGS: icon + insignia + name
+  change together and persist; the picked ship's name follows
+  everywhere (faceplate, bridge plaque, Stan's references, systems
+  headers). Original designs and names only — no franchise ships,
+  names, registries or marks. A full stat card per ship: engine
+  specs in the flagship's format (the flagship carries the Captain's
+  420 Interstellar: rating 420 IU, core Ø 4.20 m, length 12.6 m,
+  throat 2.1 m, deuterium cells, SS Doober stern keel), crew, decks,
+  and her warp line. Logos only as customization — no ship renaming
+  by users, no captain changes.
+  WARP BUTTON — our own synthesized warp swell (never the franchise
+  effect); on the flagship it plays her warp film in the ship view.
+  ORBIT — one button, the DATA deck's 19 bodies (Mercury, Venus,
+  Earth, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Ceres, Eris,
+  Haumea, Makemake, Moon, Titan, Europa, Enceladus, Ganymede,
+  Triton). One press puts the ship in orbit; Stan announces; the
+  scanner and charts register the new position. The report is "just
+  like NASA": the full picture — type in plain words, the atmosphere
+  broken down (gases + shares), what the body is made of, size,
+  gravity, temperature, day, year, moons, inhabitable or not, and
+  life (Earth the only confirmed life; everywhere else "no life
+  known," said plainly). All through the planet database's own link
+  roads — NO new stored dataset for this feature.
+  SEISMIC WATCH (GEO deck, labeled LIVE) — a direct signal: the USGS
+  real-time GeoJSON feed straight, no middleman, fetched at run
+  time. Miniature world map with quake pins, a magnitude-over-time
+  graph, peak meter on the biggest magnitude, Stan reports the
+  biggest current quake. Falls back to the USGS week feed if the day
+  feed does not answer, and says so.
+  VOLCANO WATCH (GEO deck, labeled LIVE) — the same treatment:
+  miniature world map, volcanoes pinned with their alert state
+  (erupting in the modern record / continuing), from the Smithsonian
+  Global Volcanism Program's own GeoServer (WFS). The quake feed
+  rides beside it — eruptions announce in the seismic sensors first.
+  GOOGLE EARTH STATION (DATA deck) — Google Earth gets its own icon,
+  its own little map (the Google embed road), and its own button.
+  Every quake pin and volcano pin hands its coordinates to Google:
+  "open in Google Earth" and "open in Google Maps" roads on every
+  pin, plus an EARTH STATION button that loads the place into her
+  own little map. On a phone carrying the Google Maps/Earth apps,
+  those links open right in the apps — the install road a web panel
+  can honestly offer, and the face says so plainly. Through links —
+  nothing stored.
+
+WHAT 1.6.3.1 BUILT — THE NEW WORKING INTERFACE
+  One interface base, named: AUGMENTED-UI (BSD-2-Clause) — CSS-only,
+  framework-free, attribute-driven cut-corner console shapes; the
+  only candidate on either shelf that fits a single-file vanilla
+  panel whole. Her faces are our own CSS written in its pattern
+  language. Online console/panel templates were first-class
+  candidates and were weighed the same way: Cosmic UI (MIT) and
+  ScifiUI (MIT) are React/Tailwind toolchains and do not fit a
+  shipped single file. SourceForge's shelf for UI kits came up thin
+  (game-engine and paid kits; its mission-control app is React) —
+  said plainly rather than forced, per the Captain's order.
+  Tiles and buttons are outsourced in variety, not one tile stamped
+  everywhere: each deck wears the face that fits its job (cut-corner
+  SPACE tiles, rounded GEO faces, stat-card patterns, a circular
+  phosphor frame for the scope). Benchmarked with interface routing
+  checks: every button live, every sound wired, every tile in place.
+
+WHAT 1.6.5 BUILT — THE CHRISTMAS VERSION
+  A removable seasonal skin: red-and-green Christmas lights strung
+  around the panel's edge, Christmas dressing on the face, and the
+  Christmas sale skin (his numbers only: $19.99 against the regular
+  $49.99). DATE-DRIVEN, annual and automatic: ON December 20, OFF
+  December 26, every year — no manual step, nothing left behind.
+  (It is scheduled to come off after Christmas at his word; the
+  window does it by itself.) A SANTA RADAR rides with it: a real
+  micro radar screen, her own playful sweep hunting the sleigh, with
+  the real NORAD Tracks Santa one tap away (noradsanta.org —
+  verified live; it goes fully live on Christmas Eve and the face
+  says so plainly until then).
+
+WHAT 1.6.6 BUILT — THE YEAR-ROUND RADAR
+  The micro radar + NORAD station stays aboard PERMANENTLY. After
+  the holidays only the seasonal name comes off the NORAD face —
+  the station returns to its plain NORAD WATCH branding for the rest
+  of the year, and the name returns with the Christmas window. The
+  lights and dressing still follow the Dec 20–25 window as ruled.
+
+STAN — MERGED FROM THE MASTER (Rick's recompile order)
+  The Tricorder's Stan 1000 merges FROM the master copy at
+  ~/workspace/Stan 1000 (snapshot 2026-12-23) — his brain, heart and
+  identity in the ship's computer come from Stan 1000, per the
+  one-way rule: his learning never flows out; builds draw from the
+  master. Verified at build time: the package's stanley-brain.js is
+  byte-identical to the master's (MD5 05e369c72807de3466b830bd1c510277,
+  12,906 B). His identity in the panel carries his serial per the
+  master's HEART: 001 — the first of his line, and 001 wherever he
+  serves; ask Stan his serial and he answers 001.
+
+THE STABILITY SYSTEM (batch file + diagnostic + update choice)
+  Built for stability — "in case you download or do something wrong":
+  · Every program in this package carries its own batch/build file,
+    named and present in the folder: build-all.sh / build-all.bat,
+    build-data.sh, build-sounds.sh, build-sale.sh, package-163.sh,
+    benchmark.sh, run-tricorder.sh / run-tricorder.bat — and the
+    Python builders they drive (build_data.py, make_sounds.py,
+    build_sale.py, build_package_163.py, tricorder.py).
+  · Every program carries its own in-house diagnostic aboard. The
+    Tricorder's is SHIP'S DIAGNOSTIC on the SHIP deck: she checks her
+    own tools, links, sensors and state and reports plainly.
+  · The owner chooses the update mode in SETTINGS: AUTO (she checks
+    the version road — version.json, aboard — and announces a new
+    build herself) or MANUAL (she waits for the owner's word).
+    Updates flow the ladder way, free to buyers. She says plainly
+    what a web panel can and cannot do: she announces and points;
+    the swap is one download.
+  · Together they are the stability system: the diagnostic watches
+    her state; a bad download or a bad update gets caught by the
+    diagnostic, and RESTORE LAST GOOD STATE puts her back to the
+    last state the diagnostic certified good — Stanley's doctrine:
+    a rogue thing gets stopped, the drive checked, and put back to
+    its original state.
+
+LINK VERIFICATION — every road checked live at build time (Dec 23)
+  ANSWERED: USGS earthquake GeoJSON (2.5_day, 4.5_week,
+  significant_month — 200); Smithsonian GVP GeoServer WFS
+  (capabilities 200; GVP-VOTW layers incl. Holocene Volcanoes and
+  Eruptions1960 — JSON features served); Google Maps search road
+  (200); Google Earth web (200); Google Maps embed road (301 → the
+  embed); NORAD Tracks Santa, noradsanta.org (200); RainViewer and
+  the NWS roads (carried from 1.6.2, still answering in her
+  diagnostic).
+  DID NOT ANSWER from the build bench (403): the USGS Volcano
+  Hazards HANS API and the Smithsonian GVP web pages. No face in
+  this build depends on them; the volcano face rides the GVP
+  GeoServer, which answered, and the USGS Volcano Hazards Program
+  rides as a plain link-out on the Earth station. A link that
+  doesn't answer doesn't go in — these are named here instead.
+
+VIDEOS — SHRUNK FOR THE PACKAGE (Rick's rule: all of them)
+  The package carries compressed phone-panel cuts under the panels'
+  own filenames; the full masters stay in the folder, outside the
+  sale zip. Durations hold exactly.
+    teleport-captain.mp4   9,822,707 B →   285,987 B  (8.0 s)
+    teleport-crew.mp4     11,220,493 B →   277,046 B  (10.0 s)
+    bridge-captain-15s.mp4 4,736,039 B →   967,693 B  (15.0 s)
+    warp-out-10s.mp4         738,583 B →   129,358 B  (10.0 s)
+  Package size: 28,309,696 B (1.6.2, 51 entries) → 4,598,990 B
+  (this build, 70 entries — more aboard, a sixth of the weight),
+  verified from inside the zip. The demo package: 66 entries,
+  4,271,544 B.
+
+BENCHMARKS (the release gate — "we benchmark it and put the kinks
+out of it — we will have a working program")
+  Full benchmark per rung: every new section plus the whole 1.6.2
+  regression (A–M), the new-deck sections (N–S), interface routing
+  (T, 1.6.3.1 up), the Christmas window at faked dates (X, 1.6.5 up),
+  the demo trial (Y, demo). Final counts, plainly:
+    1.6.3          159 passed, 0 failed
+    1.6.3.1        165 passed, 0 failed
+    1.6.5          172 passed, 0 failed
+    1.6.6          172 passed, 0 failed
+    DEMO (1.6.6)   174 passed, 0 failed
+  Kinks found and fixed on the way, named not hidden:
+  · The seeded galaxy's lane web had unreachable islands — a course
+    to some systems had no road. The generator now bridges every
+    island to the mainland; every system is reachable.
+  · The Google embed loaded at boot whether or not the Captain
+    opened the station — it now loads only when the station opens
+    or is handed a place (his data is not spent on an unopened face).
+  · Tool/button counts in the harness were re-based per rung (the
+    NORAD station makes 32 tools from 1.6.5 up).
+  · The NORAD face's out-of-window prose named the season in two
+    spots; reworded so the name truly comes off the face outside
+    the window (the tracker site's own URL is the one exception —
+    it is the real road's address).
+  · One harness-environment note: this bench's jsdom has no
+    matchMedia and no canvas package, so check L5 skips with a note
+    and her canvas faces guard their contexts (they already did).
+    jsdom lays out no pixels — the first true visual pass is the
+    Captain's own look, as with 1.6.2.
+
+HOUSE RULES KEPT
+  Sounds on the sweep and every control; Stan's voice for course
+  reads, contact alerts and the earth watch; honest labels (LIVE
+  only where it is live, SHIP'S SIMULATION on the sim faces);
+  Safari / desktop / Windows 10–11 roads kept — the 1.6.2
+  compatibility sections re-run green on every rung. Nothing
+  stored, nothing paid, nothing behind a sign-in: every live face
+  draws from its real, verified, free public source at run time.
+  No Space edits, no GitHub push in this build — the parent routes
+  the showing.
+
+A NOTE FOR THE NEXT BUILD
+  No Fly Zone 2027 (the drone detector, building separately) will
+  also come as a Tricorder ADD-ON edition — a plug-in piece from
+  her own build, not a deck in this one. Nothing for it is built
+  into this package; the slot is hers when she is compiled.

@@ -1,0 +1,91 @@
+CAPTAIN RICK'S PERSONAL TRICORDER — REMERGE TEST BUILD
+======================================================
+"1.6.6 ON 1.6.2 INTERFACE — TEST" · Built 2026-12-23 at Rick's order:
+remerge the 1.6.6 with the 1.6.2 and see what happens, because he
+likes the 1.6.2 interface better. THIS IS A TEST BUILD, not a release.
+The shipped 1.6.6 package is untouched; neither Space was touched.
+Rick looks first and rules.
+
+HOW SHE WAS BUILT (build_remerge_test.py, aboard in this package)
+-----------------------------------------------------------------
+Face: tricorder-panel-v162.html, whole — her style sheet, her layout,
+her deck dressing, exactly as 1.6.2 shipped. A selector-by-selector
+diff proved the 1.6.6 style sheet only ADDED rules and modified none
+of hers, so her face carries over intact by construction.
+Guts: everything 1.6.6, grafted onto that face —
+  - both inline scripts, wholesale (all 1.6.6 logic, Stan Serial 001,
+    the stability system, the version road);
+  - the seven new sections (SPACE, WEAPONS, SEISMIC, VOLCANO, GOOGLE
+    EARTH STATION, SHIP'S DIAGNOSTIC, NORAD WATCH) at the same place
+    in the page where 1.6.6 wears them;
+  - the settings fleet picker + ship stat card + update choice;
+  - hull integrity, the full ship scan's twelve levels, the warp
+    station in the SHIP panel; the plate insignia/ship-name hooks;
+  - the 1.6.3 feature CSS and the 1.6.5 Christmas CSS, which are
+    written in her own design language (her variables, her radii);
+  - the extended honesty paragraph; the shrunken films (the package
+    carries the small cuts under the panels' own filenames, masters
+    stay ashore, same as the shipped package).
+Stamps: TRICORDER_VERSION stays "1.6.6" (her guts ARE 1.6.6); the
+faceplate reads VERSION 1.6.6 ON 1.6.2 INTERFACE — TEST; the settings
+button and heading say the same, plainly.
+
+WHAT HAPPENS — THE BENCHMARK (benchmark-harness-remerge.js, aboard)
+-------------------------------------------------------------------
+The 1.6.6 suite (the v163 harness) adapted: section T no longer tests
+the 1.6.3.1 interface — it tests the remerge (no clip-path or
+tile-shape dressing in her style; the new panels compute no cut
+corners; SPACE / WEAPONS / ORBIT controls route live under the old
+face). Run with VER=1.6.6, NTOOLS=32, FACE=1, XMAS=1.
+
+  Run 3 (the settled run): 173 passed, 0 failed.
+  Control: the shipped 1.6.6 panel under its own harness, same
+  flags: 172 passed, 0 failed.
+
+Every 1.6.6 capability rode under the 1.6.2 face and passed:
+32 tools in seven deck groups · SPACE deck + Space Charts + courses
+· laser banks + ballistic missiles through the full firing order
+(zero torpedoes, as built) · hull integrity + the twelve-level full
+ship scan · the fleet of ten in Settings · WARP (film on the
+flagship, drawn streaks on her sisters) · ORBIT for the nineteen
+bodies · SEISMIC (USGS) · VOLCANO (Smithsonian GVP) · the Google
+Earth station · the year-round NORAD station with Santa's name on
+the Dec 20–25 window only (verified at faked dates 19/20/24/25/26/27)
+· Stan 1000 · the diagnostic, the AUTO/MANUAL update choice, and
+RESTORE LAST GOOD STATE · Safari and desktop/Windows passes ·
+all of 1.6.2's own sections (transporter, bridge station, local
+radar, comms array, deck scanner, settings + persistence) unharmed.
+
+Run history, honest: run 1 failed 3 checks, all in the new section T
+and all three were wrong check premises, corrected in the harness —
+(1) my regex banned "button.geo", but .deck button.geo{border-top…}
+is 1.6.2's OWN per-group color rule; (2) jsdom reports an unset
+clip-path as "" rather than "none"; (3) the deck buttons' group
+class names (geo/met/space/…) are 1.6.2's own hooks — buildDeck()
+stamped them in 1.6.2, verbatim; the 1.6.3.1 pass only styled them.
+Run 2 failed 2 checks — "contact list renders the fleet's classes"
+and "a simulated hit drops hull integrity" — both sample the page in
+the same instant the simulation's own timers move (hostile return
+fire is setTimeout-scheduled in her code; the contact list paints on
+the sweep tick). Both passed in runs 1 and 3 and in the 1.6.6
+control. Timing weather in the harness, not damage from the remerge.
+
+WHAT DID NOT RIDE — NAMED PLAINLY
+---------------------------------
+1. The 1.6.3.1 interface dressing, by design — that was the point of
+   the experiment. The cut-corner clip-paths on the new panels and
+   readouts, and the per-deck tile shapes (button.space/.geo/.data/
+   .ship/.met/.bio/.comms border-radius families), are NOT in this
+   build: zero clip-path rules in her style sheet. The one cosmetic
+   rule from that block with no 1.6.2 counterpart, .card .kv div's
+   brass left border on stat-card rows, is likewise not carried —
+   the fleet stat card renders in her plain 1.6.2 card dress.
+2. Nothing else. No tool, deck, feed, film, or system was lost or
+   degraded in the code. The deck buttons keep their group class
+   hooks (hers since 1.6.2) with no tile rules attached — they wear
+   her plain button face with her own per-group border-top colors,
+   exactly as 1.6.2 shipped them.
+
+Bench note, as always: jsdom lays out no pixels and plays no real
+media — the first true visual pass is Rick's own look on a real
+phone or desktop.

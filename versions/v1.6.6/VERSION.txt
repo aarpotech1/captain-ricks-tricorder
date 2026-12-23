@@ -1,0 +1,10 @@
+VERSION 1.6.6 — the year-round radar update (the rung after Christmas)
+Captain Rick's Personal Tricorder, saved on GitHub 2026-12-23 so every
+version stands. Panels: tricorder-panel-v166.html (full) and
+tricorder-panel-v166-demo.html (demo). Packages: captain-ricks-
+tricorder.zip (FULL, panel = 1.6.6; every ladder panel rides inside as
+readable source per the CODE RULE) and captain-ricks-tricorder-demo.zip
+(DEMO, panel = 1.6.6 DEMO). Release and benchmark record:
+RELEASE-NOTES-163.txt — benchmarks: 1.6.6 full 172 passed, 0 failed;
+DEMO 174 passed, 0 failed. Harness: benchmark-harness-v163.js.
+The root of this repo stays the v1.6.2 stable release, untouched.
