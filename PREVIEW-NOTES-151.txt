@@ -1,0 +1,363 @@
+CAPTAIN RICK'S PERSONAL TRICORDER — v1.5.1 PREVIEW
+================================================================
+File:    tricorder-panel-v151-preview.html  (124,023 bytes)
+Built:   2026-12-23, on the v1.5 PREVIEW line — a copy of
+         tricorder-panel-v15-preview.html with the new systems added.
+UNTOUCHED, SHA-256 verified identical before and after this build:
+         tricorder-panel.html (the shipped master, b4420c44…),
+         tricorder-panel-v15-preview.html (89f716e8…),
+         captain-ricks-tricorder.zip (9800eb63…). No sale zips, no
+         frozen Space were touched. The preview sits beside the master
+         so planet-data.js and stanley-brain.js load as shipped.
+
+WHAT'S NEW IN v1.5.1
+--------------------
+A new SHIP deck (after DATA) — "The SS Doober herself" — plus
+LOCAL RADAR on the MET deck. Five new tools (23 tools total;
+the original 18 + SCAN PLANET all still present and toggling):
+
+1) SHIP'S COMPUTER — CHAT (SHIP deck)
+   A chat panel: the owner talks to the ship's computer, labeled
+   plainly as exactly that — the SS Doober's own brain, of Stanley's
+   lineage, living in this program. No cloud, no account.
+   FULL VOICE: she SPEAKS every reply (speechSynthesis) with a
+   VOICE ON/OFF button (persisted); she takes MIC input where the
+   browser offers it (SpeechRecognition / webkitSpeechRecognition) —
+   where it doesn't, the MIC button disables itself and the panel
+   says so plainly; typing always works.
+   HER BANK: 20 ship-bank entries (identity, the ship, the Captain,
+   greetings, how-are-you answered from live power/fuel, help,
+   the program, settings/colors, the ID spot, price/demo, Stanley,
+   the Weed Scan, the Ghost Detector, weather, ship's time, a joke,
+   thanks, sign-off, music, and one gentle deflection) + 11 live
+   intent routes (deck count, systems scan, comms array, local
+   radar, and single-system answers for engines/fuel/power/air/
+   life support/electrical/docking, read from the live ship state)
+   + Stanley's whole K-12 bank and capitals table riding behind her
+   (via the shipped stanleyAnswer) + an HONEST FALLBACK that says
+   the question is beyond her bank and points to the Library.
+   Scan-riding answers: ask "how many on deck" and she RUNS the
+   deck scan and speaks its count; "systems scan" runs the sweep
+   and speaks its summary; comms and radar intents likewise.
+
+2) SYSTEMS SCAN (SHIP deck) — one sweep of the SS Doober:
+   ENGINES, ELECTRICAL SYSTEM, DOCKING BAYS, LIFE SUPPORT,
+   OXYGEN : CARBON MONOXIDE RATIO, POWER, FUEL — seven systems,
+   each with a live, gently drifting reading, a status word, and
+   its own PEAK METER driven by its reading (power peaks the power
+   meter, and so on), plus a 32-segment master SWEEP peak meter.
+   The sweep walks the rows one by one (highlight + step beep),
+   then speaks a summary line when voice is on.
+   ENGINE CARD: the 420 INTERSTELLAR — CLASS Interstellar main
+   drive · RATING 420 INTERSTELLAR UNITS · CORE Ø 4.20 M ·
+   LENGTH 12.6 M · THROAT 2.1 M · FUEL Deuterium cell banks ·
+   MOUNT SS Doober stern keel — with a live output line.
+
+3) DECK SCANNER (SHIP deck) — scans the deck and counts the souls
+   on it. The count LIVES: a weighted roll (1–8) — 25% of watches
+   are just the Captain alone — re-rolled on every scan and every
+   15 seconds while the tool is on (the watch changing). She SAYS
+   it: "There's three on deck." / "Just the Captain on deck."
+   The panel names who's on deck (Captain + a drawn watch list).
+   Its own 24-segment peak meter climbs to the count as it sweeps.
+
+4) COMMS ARRAY (SHIP deck) — the sensor array sweeps every comm
+   link she carries, one by one, each with its own SIGNAL peak
+   meter and step sound:
+     MARITIME RADIO (live stream — host truly asked, timed)
+     WEATHER RADIO WXK81 (live stream — host truly asked, timed)
+     NWS ENVIRONMENT FEED (data link — truly asked)
+     NWS RADAR HOST (data link — truly asked)
+     NATIONAL LIBRARY (data link — truly asked)
+     POLICE SCANNER (DIRECTORY — reported as a directory link)
+     RAILROAD SCANNER (DIRECTORY — reported as a directory link)
+   Live links report ANSWERS + round-trip ms, or NO ANSWER inside
+   five seconds — plain either way, nothing faked. Directory links
+   never get a fake signal number; their meter reads DIRECTORY
+   LINK. A spoken summary closes the sweep.
+
+5) LOCAL RADAR (MET deck) — the atmosphere where you stand.
+   FIRST RUN: the panel opens itself and asks for the ZIP/postal
+   code ONCE (amber ask box). The code is kept in the program's
+   own storage (key "ssdoober.tricorder.v151", with the voice
+   preference) — never sent anywhere but the weather services —
+   and from then on the radar WORKS ON INSTALL: a returning run
+   pre-fills the ZIP, skips the ask, and pre-loads the radar.
+   Changing the ZIP re-keys everything: geocode, station, tiles,
+   and the panel's own location.
+   SOURCES (the link made, the hand shaken, live at scan time):
+     Geocode — Zippopotam.us, free public API (US + world postal).
+     Home — National Weather Service: points lookup names the
+       radar station for your spot; the panel shows that station's
+       live animated loop (the same radar.weather.gov the MET
+       deck already rides).
+     World — RainViewer's free public radar API: past frames as
+       live tiles over OpenStreetMap tiles, animated frame by
+       frame, your spot under a brass pin. Works in every country.
+   Source buttons switch NWS / RainViewer; default is NWS for US
+   ZIPs with a station, RainViewer otherwise.
+   Radar carries its own scan sound (392/740 Hz rotating ping)
+   and its own 24-segment peak meter labeled RADAR SWEEP — it
+   reads the scan's own signal as the picture loads and turns,
+   and the panel says exactly that.
+
+SOUND RULE — every scan sounds, every scan peaks:
+   systems sweep = ascending staircase 240→1200 Hz; deck scan =
+   sonar pings 880/659 Hz; comms array = alternating 990/1320 Hz
+   steps + a 1568/2093 Hz answer chime; local radar = rotating
+   392/740 Hz; chat replies = a soft 1240/1560 Hz chime (plus her
+   voice). All synthesized live by the panel herself (WebAudio) —
+   no audio files, nothing lifted.
+
+SOURCING — GitHub + SourceForge sweep (Rick's standing rule:
+both are searchable databases; take the best, license-checked)
+----------------------------------------------------------------
+What the sweep found, and what this build actually used:
+
+FROM GITHUB (open shelves):
+  * web-audio-peak-meter — Evan Sonderegger — MIT License.
+    The reference for peak-hold/decay meter behavior (hold the
+    peak, let it fall back slowly). Our PeakMeter is AARPOTECH's
+    own code written to that convention — segmented DOM bar,
+    peak-hold with timed decay, numeric readout — in the style
+    of Rick's own Original Peak Meter.
+  * canvas-gauges (Mikhus, MIT) and gauge.js (bernii, MIT) —
+    consulted as gauge-design references; not embedded (the ship
+    meters are bars, not dials, this build).
+FROM SOURCEFORGE:
+  * Open Icon Library (sourceforge.net/projects/openiconlibrary,
+    10,000+ icons) — SourceForge's real icon shelf, and it was
+    dug through. Verdict: its licenses are PER-ICON mixed
+    (public domain, CC, GPL and LGPL all ride in the same pack,
+    per the project's own license index), so no icon was embedded
+    without a per-file license read; this build's glyphs stay the
+    panel's own in-code shapes. The shelf stays on the list for
+    future picks, PD subsets first.
+  * SourceForge's meter shelf (CSA Plugins' Blind Peak Meter,
+    FreeLCS, Peace/Equalizer APO) — all GPL desktop/plugin
+    software: RUN-ONLY reference per the house rule, never
+    embedded in a sold product. Nothing taken.
+  * sfxr (DrPetter) — MIT-licensed code, long mirrored through
+    SourceForge: the lineage of synthesized interface sounds.
+    Our scan sounds are synthesized live by the panel herself in
+    that spirit; no sfxr code or files are embedded.
+LIVE SERVICES (linked/fetched at run time, credited on the panel):
+  * National Weather Service / NOAA (weather.gov) — public domain.
+  * RainViewer free public API (rainviewer.com) — free radar data
+    and tile service, credited on the radar panel.
+  * OpenStreetMap contributors — map tiles © OSM, credited.
+  * Zippopotam.us — free public geocoding API.
+  * Library of Congress (loc.gov) — already the panel's library.
+BOTTOM LINE, PLAIN: SourceForge yielded references and one great
+icon shelf whose mixed licenses kept it on the shelf this build;
+GitHub yielded the meter convention (MIT) the peak meters were
+written to; every component in the file is AARPOTECH's own code,
+per the Captain's doctrine — our own code for everything, with
+the best open work as the material and the map.
+
+VERIFICATION — harness (Node + jsdom, panel served over local
+HTTP, live timers; audio, speech and network stubbed with canned
+Zippopotam/NWS/RainViewer answers): 63 checks, 63 passed, 0 failed.
+  * Boot clean, zero page errors in both phases.
+  * All 18 original tools + SCAN PLANET present; all 18 toggle
+    ON→OFF; SCAN PLANET lands a planet card; 5 new tools present.
+  * Chat: bank answers (greeting, identity), honest fallback,
+    Stanley reach-through (capital of Michigan → Lansing), all
+    four scan intents route to their scans, engine answer names
+    the 420. Reply renders; VOICE ON speaks it, VOICE OFF doesn't;
+    mic note is honest where recognition is unsupported.
+  * PeakMeter unit: set 0.9 → peak 0.9 and "PK 90"; segments light;
+    peak HOLDS through a short fall; peak DECAYS back to level.
+  * Systems: sweep completes with spoken summary; own sound
+    (240 & 1200 Hz recorded); 7 rows, live readings + statuses;
+    engine card shows 420 INTERSTELLAR + 4.20 M + 12.6 M; master
+    meter peaked; row meters lit; readings drift while on.
+  * Deck: speaks an "on deck" count; own sound (880 Hz); count
+    displayed; meter animates and peaks; 12 rescans gave ≥2
+    distinct counts; 60 rolls of the count generator gave ≥3
+    distinct counts including 1 (just the Captain).
+  * Comms array: spoken summary; all 7 links swept to a verdict;
+    the 5 live links ANSWERS in the harness; police + rail report
+    DIRECTORY with DIRECTORY LINK meter labels; an answered
+    link's meter peaked; step sounds recorded (990/1320 Hz).
+  * Local radar, phase A (fresh): panel auto-opens, ask hot.
+    ZIP 90210 → NWS loop KSOX loads, place named (Beverly Hills),
+    ZIP persisted to program storage, own sound (740 Hz), meter
+    peaked. RainViewer switch → 9 live tiles mounted from
+    tilecache.rainviewer.com, frame line names RainViewer.
+    ZIP change to 60601 → radar follows: label Chicago, NWS loop
+    KLOT.
+  * Local radar, phase B (returning install, storage seeded):
+    ask NOT hot, ZIP pre-filled 60601, radar auto-loads Chicago.
+    Zero page errors.
+
+================================================================
+CONSOLIDATION COMPILE — 2026-12-23 (Rick's recompile-both order,
+with his follow-on rulings folded in as they arrived)
+================================================================
+TOOL COUNT, RE-COUNTED FROM THE BUILD: 24 tools (v1.5.1's 23 + the
+TRANSPORTER). Panel: tricorder-panel-v151-preview.html, 147,691 B
+before the transporter-video pass; the shipped master
+(tricorder-panel.html, 58,392 B), the v1.5 preview file and the
+sale zips were NOT touched by this pass — the recompiled panel is
+the v1.5.1 preview carried forward, per the consolidation brief.
+
+STAN 1000 — THE SHIP'S COMPUTER HAS HIS NAME (Rick's ruling)
+  Stan is the ship's computer — the Stan 1000 (Stanley Do-Right).
+  The chat box is his voice. On the face: the chat panel is stamped
+  "STAN 1000 — SHIP'S COMPUTER · SS DOOBER"; the deck tool is
+  "STAN 1000 — SHIP'S COMPUTER" (badge "STAN'S VOICE"); the button
+  reads ASK STAN; every chat answer is labeled STAN 1000. His
+  identity answers carry the name: "who are you" -> "I am Stan —
+  the Stan 1000, the SS Doober's ship's computer. Stanley Do-Right
+  is my full name and my lineage..."; the greeting and the
+  "stanley" entry speak as Stan himself. His opening greeting on
+  first open: "Stan here, Captain — the Stan 1000, ship's
+  computer."
+
+THE TRANSPORTER (Rick's build, four rulings in one machine)
+  A TRANSPORTER tool on the SHIP deck (24th tool). The flow is a
+  lock, not a button-mash:
+  1. ARM: Stan hunts TWO EMF signatures — the ship's and the
+     planet-side one. The hunt's probe pulses wash the GEO deck:
+     the EMF readout flags a named event, TRANSPORTER SIGNATURE
+     HUNT, while it runs.
+  2. ONE SIGNATURE: Stan reports it in his voice — "Only one
+     signature, Captain — still hunting." Energize stays locked.
+  3. DUAL LOCK: both signatures held -> Stan speaks "Ready to
+     teleport, Captain." and only then does ENERGIZE enable.
+  4. ENERGIZE: the TELEPORTATION SCREEN opens full-panel and the
+     transport runs (below). The beam's field spikes the EMF
+     readout as a named TRANSPORTER ALERT (+65 µT ship-frame wash
+     on the trace; the readout says plainly the µT line stays the
+     phone's own magnetometer), decaying as the transport
+     completes and clearing after.
+  5. ARRIVAL: the passenger is aboard — the Deck Scanner's count
+     and company carry the beamed soul (+1 per arrival, named in
+     the deck list), and Stan welcomes them by voice.
+  THE TELEPORTATION SCREEN: full-screen in the panel while a
+  transport runs — the pad, the beam column, rising sparkle, the
+  passenger, the transporter PEAK METER (peak-hold, riding both
+  the pad block and the screen), Stan's lines, and the phases in
+  order: ENERGIZING -> DEMATERIALIZING -> TRANSIT ->
+  REMATERIALIZING -> ARRIVAL COMPLETE.
+  THE PASSENGERS: a different generated soul each transport —
+  drawn aboard in our own SVG hand, wearing the SS Doober's crew
+  colors: GOLD, BLUE or RED. Every now and then (~1 in 6) the
+  passenger is the Captain himself, beaming in BLUE, in the house
+  pointing-Captain pose; Stan marks him: "Welcome aboard,
+  Captain." Crew arrivals are welcomed by color and post ("Gold
+  crewman aboard, Captain.").
+  THE VIDEOS (Rick's ruling): our two transporter videos ARE the
+  teleportation videos, carried as package files beside the panel
+  (the panel stays light; the zip carries them):
+    teleport-captain.mp4 — 8.0 s, 9,822,707 B (the Captain, blue)
+    teleport-crew.mp4    — 10.0 s, 11,220,493 B (the crew)
+  When the Captain beams, his cut plays; the crew cut plays the
+  rest of the time. Stan's hunt/ready/arrival lines and the peak
+  meter ride the playing video (phases track the video's own
+  clock). Where a video cannot play, the drawn shimmer sequence
+  runs the transport instead — same phases, same arrival.
+  The shimmer SOUND is our own synthesis (four detuned glissando
+  voices with tremolo, sfxr lineage) — no Paramount effect, no
+  "Star Trek" naming anywhere; the famous effect is theirs, this
+  one is ours.
+
+VERIFICATION (scoped to what changed; Node + jsdom, panel served
+over local HTTP, speech stubbed and recorded):
+  * STAN 1000 + transporter harness: 30/30 — heading/button/
+    identity/stanley answers carry the name; 24 tools registered;
+    passengers always in gold/blue/red and varying; the Captain,
+    when he beams, wears blue; hunt starts on arm with energize
+    locked and NO ready line; the one-signature line precedes the
+    ready line; energize enables only on the dual lock; the
+    screen opens, phases play in order, the EMF disturbance
+    spikes >30 µT and the alert is flagged in the readout AND
+    named in the scan log; the transporter meter peaks at 1.00
+    and holds; arrival registers, Stan's welcome is spoken, the
+    screen closes; the deck count and company reflect the
+    arrival; the disturbance decays and the alert name clears;
+    zero page errors.
+  * Transporter VIDEO harness: 20/20 — both cuts present as
+    package files; cut selection maps captain->captain cut,
+    crew->crew cut across 60 draws with the Captain occasional
+    (2–22 of 60); the screen switches to the video, the video
+    element carries the selected cut, phases and the peak meter
+    ride the video's clock, arrival registers on the video's
+    end, Stan's welcome is spoken, the screen closes; and with
+    playback refused, the drawn fallback completes the transport.
+    Zero page errors in both runs.
+  One meter fix during verification: in video mode the drawn
+  climb no longer runs — the video's own clock drives the meter.
+PACKAGE: captain-ricks-tricorder.zip rebuilt from this build —
+the v1.5.1 panel (with Stan, the transporter and the videos)
+rides as tricorder-panel.html inside the package, with both
+teleport videos beside her and every supporting file (Python
+build, planet data, Stanley's brain, sounds, notes, license).
+
+================================================================
+ADDENDUM — THE BRIDGE STATION (same day, Rick's design, in his words)
+================================================================
+Rick sent the source himself: his bridge video (him standing,
+pointing, taking the captain's chair aboard the SS Doober) and his
+photo seated in the captain's chair, SS DOOBER plaque behind him.
+
+THE STATION (one station on the SHIP panel, three parts together):
+  * THE PICTURE — the Captain's chair photo in its frame. The photo
+    is the whole icon of the thing: it is also this build's emblem —
+    the panel's favicon (link rel="icon") and the package icon are
+    this photo (bridge-captain-face.jpg, a 520 px copy; the full
+    original rides in the package as bridge-captain.jpg).
+  * THE BUTTON — beside the picture: BRIDGE. The Bridge button is
+    how you CONTACT the bridge.
+  * THE FRAME PLAYS — press BRIDGE and Stan 1000 speaks FIRST, in
+    Rick's exact words: "Bridge, go ahead — this is your Captain
+    speaking." Then the picture itself becomes the movie: the first
+    exactly 15.0 seconds of Rick's bridge video
+    (bridge-captain-15s.mp4), playing in that same frame. When the
+    clip ends, the still picture returns. One frame:
+    picture -> movie -> picture. No full-screen takeover.
+
+THE CLIP: cut from Rick's own video with ffmpeg — re-encoded at
+360 frames (24 fps x 15.0 s), audio trimmed to match. Probed:
+video 15.000000 s, audio 15.000000 s, format 15.000000 s;
+720x1280 H.264 + AAC; 4,736,039 bytes.
+
+SOURCING SWEEP (GitHub + SourceForge, through the Chart, per Rick's
+standing rule — buttons and video-screen components):
+  * Plyr (github.com/sampotts/plyr, MIT) — the lightweight standard
+    for a skinned native <video> screen; now deprecated in favour
+    of Video.js 10. Consulted as the reference pattern.
+  * Video.js (SourceForge mirror sourceforge.net/projects/
+    video-js.mirror/, Apache License 2.0; also on GitHub) — the
+    heavyweight framework Plyr points to. License-clean, but a
+    whole framework for one 15-second in-frame clip.
+  * OpenPlayerJS (github.com/openplayerjs/openplayerjs, MIT) —
+    license-clean, likewise a full player.
+  Verdict, per the house doctrine (our own code is the backbone):
+  every candidate is license-clean, and none was embedded — a
+  framework would outweigh the station. The station is AARPOTECH's
+  own code in the panel's own pattern: a native HTML5 <video> in
+  the picture's frame, the same element discipline the references
+  document. The photo and the video are Rick's own, sent by him.
+
+VERIFICATION (scoped, on the changed parts):
+  * Bridge harness (Node + jsdom, panel over local HTTP, speech and
+    media stubbed and recorded): 18/18 — frame, picture, video and
+    button sit together in one station on the SHIP panel; the
+    picture is the chair photo; the favicon is the photo; press ->
+    the speech call fires with Rick's line verbatim and BEFORE the
+    video's play call; the frame switches to the movie; on the
+    clip's end the still picture returns; zero page errors.
+  * Regression: the v1.5.1 + Stan 1000 + transporter harness
+    re-run after this build: 30/30, zero page errors.
+  * Clip duration probed with ffprobe: exactly 15.000 s.
+
+PACKAGE: captain-ricks-tricorder.zip rebuilt — the panel (as
+tricorder-panel.html) now carries the Bridge station, and three
+new files ride beside her: bridge-captain-15s.mp4 (the clip),
+bridge-captain.jpg (the Captain's photo, full original),
+bridge-captain-face.jpg (the 520 px emblem/button-face copy).
+
+VERSION LADDER (Rick's number): the next version after this build
+is 1.6.2.

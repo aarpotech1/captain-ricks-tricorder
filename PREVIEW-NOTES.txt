@@ -1,0 +1,87 @@
+CAPTAIN RICK'S PERSONAL TRICORDER — v1.5 PERSONALIZATION PREVIEW
+================================================================
+File:    tricorder-panel-v15-preview.html  (75,992 bytes)
+Built:   2026-12-23, from the shipped master tricorder-panel.html
+         (58,392 bytes, unmodified — SHA-256 verified identical
+         before and after the build). The sale zips and the frozen
+         Space were not touched. This preview sits beside the master
+         in the same folder so her data files (planet-data.js,
+         stanley-brain.js) load exactly as they do for the master.
+
+WHAT'S NEW IN THE PREVIEW
+-------------------------
+SETTINGS button (under the location bar) opens a settings panel:
+
+1) COLOR SCHEMES — everything color-changeable.
+   Seven role/outfit presets restyle the whole panel live — hull,
+   page background, panels, buttons, inputs, accent, screen glow:
+     CAPTAIN — BRASS            (ship's standard, the shipped look)
+     SECOND IN COMMAND — BLUE   (blue for the number two)
+     OPERATIONS — RED
+     SCIENCE — GREEN
+     ENGINEERING — GOLD
+     TACTICAL — VIOLET
+     STEEL — GUNMETAL
+   Plus CUSTOM COLORS: three pickers — BACKGROUND, ACCENT, SCREEN
+   GLOW — mixed live into a full scheme of your own.
+
+2) ID SPOT — whose instrument is this.
+   The owner's picture + name ride in the top-right corner of the
+   panel. The owner can:
+     - upload their own photo (read on the device only, downscaled
+       to 256px, never sent anywhere), and/or type their name; or
+     - pick one of the 10 built-in avatars.
+   A RESET PERSONALIZATION button restores the ship's standard.
+
+   Everything persists in the program's own local storage on the
+   owner's device (key "ssdoober.tricorder.v15") — colors, name,
+   photo/avatar all come back after a reload.
+
+AVATAR GALLERY — HOW IT WAS SOURCED
+-----------------------------------
+The staged set (v1.5-staging/avatars/) was EMPTY at build time, so
+the gallery ships as 10 tiles drawn in code (inline SVG, generated
+by the AVATARS table in the preview's personalization script):
+Captain's Helmet, Command Star, Ship's Robot, Visitor, Rocket,
+Ringed World, Comet, EVA Visor, Relay Satellite, Doober Peace
+Orbit. The feature is fully demonstrable as built.
+
+SWAP-IN POINT: in tricorder-panel-v15-preview.html, search for
+"AVATAR GALLERY — SWAP-IN POINT". When the staged avatar files
+land, replace each AVATARS[i].svg payload with an <img> pointing at
+v1.5-staging/avatars/avatar-NN.* — applyID() renders either markup
+unchanged, and persistence stores the pick the same way.
+
+VERIFICATION (Node + jsdom harness, panel served over local HTTP,
+fetch stubbed offline; the program's own driver/timers ran live)
+-----------------------------------------------------------------
+29/29 checks passed:
+
+  Boot & chrome ............ 6/6
+    deck built (19 buttons), SETTINGS button present, panel closed
+    at boot, ID spot shows default name CAPTAIN RICK, avatar grid
+    holds 10 tiles, avatar showing in the corner at boot
+  Settings open/close ...... 2/2
+  Presets .................. 6/6
+    default background rgb(8,9,12); SECOND IN COMMAND blue moves
+    body to rgb(6,10,20) and the hull gradient to rgb(24,38,66);
+    red/green/gold/violet/steel each change the background again;
+    CAPTAIN restores the standard exactly
+  Custom colors ............ 3/3
+    background picker #402060 -> hull gradient carries
+    rgb(64,32,96) and page shade rgb(35,18,53); accent #ff8800 ->
+    name plate rgb(255,136,0); glow #00e5ff -> scan readout
+    rgb(0,229,255)
+  ID spot .................. 4/4
+    typed name renders; avatar pick swaps the corner and marks
+    itself selected; uploaded photo (data URL) shows in the corner
+  Persistence .............. 4/4
+    settings written to local storage; after a true reload the
+    custom background, the name, and the photo are all still there
+  Tools .................... 3/3
+    19 deck buttons (18 toggle tools + SCAN PLANET); all 18 tools
+    sweep ON then OFF; SCAN PLANET sweeps and lands a planet card
+  Page errors .............. 1/1  (none uncaught)
+
+Harness + build script live in the build record (this session);
+re-run any time the preview changes.

@@ -1,98 +1,140 @@
-CAPTAIN RICK'S PERSONAL TRICORDER — FULL BENCHMARK
-AARPOTECH · 2026-12-23 · every button, every scan, every radio
+CAPTAIN RICK'S PERSONAL TRICORDER — V1.6.2 STABLE RELEASE BENCHMARK
+====================================================================
+Run 2026-12-23, at Rick's order: compile her, benchmark her, double-
+check her end to end. Harness: Node + jsdom, the release panel served
+over local HTTP from the build folder, live timers, network answered
+with canned NWS / Zippopotam / RainViewer / Library of Congress
+responses, speech and media stubbed and recorded. The harness itself
+rides in the package (benchmark-harness-v162.js) — readable, re-runnable.
 
-PANEL BENCHMARK (jsdom harness, real panel, timers accelerated)
-33 of 33 checks passed:
-- Core logic x4: toggle machine (off -> sweep -> on -> sweep -> off),
-  simulated bands in range over 500 samples (radiation 0.08-0.17 uSv/h,
-  oxygen 20.7-21.1%), EMF magnitude math, weed message constant.
-- Internal search engine patterns x6 exact (Google home base, Bing,
-  DuckDuckGo, Yahoo ?p=, Brave, Startpage ?query=) against the hard
-  test string "rock & roll 100%? café #1 +more".
-- EVERY BUTTON on->off cycle x18: emf, radiation, sound, light, motion,
-  wifi, packets, env, radar, wxradio, oxygen, lifesigns, weed, maritime,
-  police, railroad, planets, library — each swept, engaged, swept, stopped.
-- Weed scan: screen shows WE HAVE FOUND WEED. (speech fires in browser).
-- EMF honest path: with no magnetometer the screen says so and invents
-  nothing.
-- Solar map: 19 of 19 planet/moon buttons open the right full card
-  (attributes + life line + maps + coordinates all present).
-- SCAN PLANET: random sweep landed JUPITER with a complete card
-  (earlier run: TITAN).
-- Planet search by feature: "Olympus Mons" -> MARS card.
-- Stanley's brain: "capital of Michigan" answered in-program (Lansing);
-  an out-of-bank question was passed to the Chart engines (Google).
-- National Library: live loc.gov search returned 8 result links
-  (loc.gov measured slow from here — ~33 s — the panel waits for it).
-- Location: detection flow with a stubbed Holt position resolved to
-  "Lansing, Michigan 48910"; ZIP fallback live: 90210 -> Beverly Hills.
-  (Nominatim itself was verified live by direct call — it answered
-  "Lansing, Ingham County, Michigan" for the home coordinates; the
-  sandbox's scripted fetch was served an XML error page, so the harness
-  stubbed that one response with the verified real answer.)
+RESULT: 99 checks passed, 0 failed.
 
-PYTHON PROGRAM (tricorder.py, stdlib server) — run headless, 6 of 6:
-- GET / serves the panel (200, 56,182 bytes).
-- GET /api/planets/Mars returns the full NASA card.
-- GET /api/search?q=Olympus Mons -> ["Mars"].
-- GET /api/simscan?kind=oxygen -> value in band, labeled simulated:true.
-- GET /api/weather (home) -> LIVE NWS: station KLAN, radar KGRR,
-  "Cloudy", 46.4 F, humidity 93%, wind 17.3 mph.
-- GET /api/library?q=apollo -> live loc.gov results with links.
+A — BOOT & STAMPS (6/6)
+  Boots with zero page errors. TRICORDER_VERSION reads "1.6.2" in her
+  code; the faceplate carries VERSION 1.6.2 — STABLE; the SETTINGS
+  button and the SETTINGS heading carry the stamp too.
 
-RADIOS — AUDIO VERIFIED BY CAPTURE + DECODE (ffprobe)
-- WEATHER RADIO (WXK81, GWES relay): PASS — 112,000 bytes pulled,
-  MP3 44.1 kHz mono 64 kb/s decodes. NOAA broadcast audio flowing.
-- MARITIME RADIO (Seattle Boat Radio, Elliott Bay marine VHF):
-  PASS — 67,584 bytes pulled, MP3 8 kHz mono decodes. Live marine
-  VHF audio flowing.
-- POLICE SCANNER: DIRECTORY MODE — Broadcastify direct audio answers
-  HTTP 401 even with a session (their player holds the keys). The
-  button opens the tricorder's directory for the user's county
-  (Ingham County page verified live). In-panel audio: NOT available
-  from this source. Reported plainly, per orders.
-- RAILROAD SCANNER: DIRECTORY MODE — no direct Michigan rail stream
-  could be verified for in-panel play (Railroad Radio's directory
-  verified live, HTTP 200). The button links the directories.
-  In-panel audio: NOT available. Reported plainly.
+B — TOOLS, COUNTED AND EXERCISED (5/5)
+  24 tools aboard, counted from her own registry: GEO 7 (EMF,
+  Radiation, Sound, Light, Motion, Wi-Fi, Packet Log) · MET 4
+  (Environment, Weather Radar, Weather Radio, Local Radar) · BIO 3
+  (Oxygen, Life Signs, Weed Scan) · COMMS 3 (Maritime, Police,
+  Railroad) · DATA 2 (Planet Database, National Library) · SHIP 5
+  (Stan 1000 chat, Systems Scan, Deck Scanner, Comms Array,
+  Transporter). Six deck groups, 25 deck buttons (24 + SCAN PLANET).
+  Every deck tool was swept ON and OFF clean (22 in the mass run;
+  Local Radar and the Transporter have their own sections below).
+  Zero page errors across the whole run.
 
-LIVE DATA CHAINS (verified end to end)
-- ZIP -> place (zippopotam.us): 48842 -> Holt, MI; 90210 -> Beverly Hills, CA.
-- Place -> NWS radar station: Holt -> KGRR; Beverly Hills -> KSOX.
-- Radar loops (radar.weather.gov): KGRR 200 image/gif 668,140 bytes;
-  KSOX 200 image/gif 213,731 bytes; KVTX 200 image/gif 151,534 bytes.
-- NASA map links: Photojournal target pages 16 of 16 HTTP 200;
-  science.nasa.gov planet pages 11 of 11 HTTP 200. USGS Astrogeology
-  answered 403 to the build server and its links were LEFT OUT rather
-  than shipped unverified.
-- NASA fact-sheet spot check: the database's diameter/mass/gravity/
-  temperature/distance/orbit/rotation/moon-count values were read off
-  the live NSSDCA Planetary Fact Sheet during the build (Saturn's 274
-  moons and Jupiter's 95 included).
+C — STAN 1000, SHIP'S COMPUTER (6/6)
+  Answers identity and a capital from his bank; reports the
+  transporter's live lock state when asked; his answers are spoken;
+  the VOICE switch turns off and on and persists.
 
-CODE CHECKS
-- node --check: panel script, planet-data.js, stanley-brain.js — all pass.
-- python3 -m py_compile: tricorder.py, tricorder_scans.py,
-  planet_database.py, make_sounds.py, build_data.py — all pass.
-- Module self-checks: planet_database.py (19 bodies, life line on every
-  card) and tricorder_scans.py (toggle, sim bands, EMF math) — pass.
-- Sound files: 8 WAVs rendered by make_sounds.py (sweep on/off, scan
-  warble, chirp, beep, lid whir, radio static, weed sting).
+D — SYSTEMS SCANNER (2/2)
+  All seven systems swept with live status — Engines, Electrical,
+  Docking Bays, Life Support, Oxygen:CO, Power, Fuel — each with its
+  peak meter. The engine card reads 420 INTERSTELLAR with the
+  Captain's dimensions (core 4.20 M, length 12.6 M).
 
-NOT EXERCISED HERE (no hardware in the sandbox)
-- Real magnetometer/microphone/camera/motion streams on a phone —
-  those code paths are written to the standard browser APIs with
-  honest unavailable/denied branches, and the first true run is on
-  the Captain's device, same as the Ghost Detector before it.
+E — COMMS ARRAY (3/3)
+  The sweep completes over all seven links; every link carries a
+  verdict; the two directory links (police, railroad) are labeled
+  DIRECTORY — no signal numbers invented for them.
 
-ANTENNA (added on Rick's design note, delta benchmark after the
-full run, all other results unchanged) — 4 of 4:
-- lowered at rest; raised while a scan is on; stays raised with a
-  radio on; lowers when everything is off. The first pass caught a
-  real bug — tools without a per-tick readout (weed, radios) didn't
-  hold the antenna up; the driver now keys the antenna to any tool
-  starting/on, and the re-run passes 4/4.
+F — DECK SCANNER (2/2)
+  She counts the watch, names who is on deck, and says the count
+  aloud ("There's three on deck" — the number she rolled).
 
-TOTAL: panel 33/33 · antenna 4/4 · server 6/6 · radios 2
-audio-verified live, 2 directory-mode by source limitation
-(stated, not softened) · data chains all verified live.
+G — LOCAL RADAR (4/4)
+  First run asks for the ZIP once; 90210 lands Beverly Hills as the
+  radar home; the ZIP persists in her store; changing to 60601
+  re-keys everything to Chicago. Works on install, as ordered.
+
+H — TRANSPORTER (24/24)
+  Three full transports, every lock step checked each time: energize
+  locked while hunting; one signature earns Stan's "Only one
+  signature, Captain — still hunting" and the switch stays locked;
+  both signatures earn his spoken "Ready to teleport, Captain" and
+  unlock the switch. Energizing opens the Teleportation Screen with
+  one of our two cuts, spikes the named TRANSPORTER ALERT on the EMF
+  readout, and the arrival registers aboard (deck company +1, named).
+  Both cuts proven: the crew's revolving door, and — with the roll
+  forced for the check — the Captain's own beam-up in blue, the
+  every-now-and-then treat. Transport 1 ran the full drawn-shimmer
+  timeline end to end (the no-video road); transports 2–3 completed
+  through the video's own ended event.
+
+I — BRIDGE STATION (8/8)
+  BRIDGE press: Stan speaks Rick's line first, verbatim — "Bridge,
+  go ahead — this is your Captain speaking." — and only then does
+  the clip play; the picture becomes the movie in its own frame;
+  the clip's end returns the still portrait. Enter on the portrait
+  (keyboard) and clicking the portrait itself both contact the
+  bridge. The portrait is focusable (tabindex, button role) and is
+  the build's icon.
+
+J — SETTINGS & PERSISTENCE (11/11)
+  Settings opens; all seven color presets apply live; Second in
+  Command Blue re-skins her; custom colors apply; the ID spot takes
+  the owner's name and an avatar pick; personalization persists to
+  her store — and a true second load wakes wearing it, zero errors.
+
+K — SAFARI PASS (16/16) — each item checked by name
+  K1  Audio: the engine takes webkitAudioContext; she sounds with
+      ONLY the webkit context aboard.
+  K2  Voices: a voiceschanged listener is registered the safe way
+      (addEventListener); cold list first (Stan speaks unvoiced,
+      honestly), and once the list lands he speaks IN a named voice
+      — never a null voice.
+  K3  Speech warms inside the first user gesture (the silent prime),
+      the road iOS demands.
+  K4  Mic: webkitSpeechRecognition alone opens voice input; with no
+      recognition aboard, the mic button disables itself with a
+      plain note and typing stays live.
+  K5  Motion: the iOS tap-to-allow road runs — granted, the sensor
+      goes live; refused, she answers honestly and invents nothing.
+  K6  Video: both clips carry playsinline + webkit-playsinline; the
+      transporter clip carries muted — they play inline on iPhone,
+      no full-screen jump, no refusal.
+  K7  Storage: with localStorage blocked outright (Safari private
+      mode), she boots clean and settings still apply from memory
+      for the session.
+  K8  Magnetometer: where Apple offers no API (iPhone Safari), the
+      EMF tool gives the honest labeled answer, read live.
+  K9  Recognition wired under both names (standard + webkit).
+  K10 Legacy getUserMedia fallback shim aboard for older browsers.
+
+L — DESKTOP & WINDOWS 10/11 PASS (8/8)
+  Desktop layout block aboard (min-width 1024px): wide unit,
+  two-column systems/comms grids, larger tool grid. Hover states
+  aboard; keyboard focus rings aboard; reduced-motion respected.
+  Render check: at jsdom's 1024px desktop width the desktop rules
+  take her — the unit computes wider than the phone measure
+  (993px against the 720px phone cap). Every control is a real
+  button or input — the whole instrument is keyboard-walkable.
+  Syntax floor: her code is plain ES5-style (no arrow functions, no
+  template literals, no const/let) — nothing a Windows 10-era
+  browser chokes on; every modern API is feature-detected with a
+  labeled fallback (zero boot errors prove the guards).
+
+M — HER PICTURES & FILMS, PROBED (4/4)
+  teleport-captain.mp4 = 8.0s · teleport-crew.mp4 = 10.0s ·
+  bridge-captain-15s.mp4 = exactly 15.0s (ffprobe) · both bridge
+  stills aboard.
+
+PYTHON SIDE
+  All six Python files compile clean (py_compile). The server was
+  started and answered: /api/planets returns the NASA database,
+  the panel serves HTTP 200. Standard library only; no platform-
+  specific paths anywhere in the code (grep-verified).
+
+WHAT THE HARNESS CANNOT SEE — SAID PLAIN
+  jsdom is not a phone and not a desktop browser: it runs her code
+  and her stylesheet rules, but it does not lay out pixels or play
+  real media, and its "Safari" is the webkit-shaped surface
+  (webkit-prefixed APIs, async voices, blocked storage) simulated
+  at the API boundary — the same boundaries her fallbacks are
+  written against. The desktop check proves her desktop rules
+  apply at desktop width; the first full visual pass at a real
+  desktop and a real iPhone is the Captain's own look, as always.

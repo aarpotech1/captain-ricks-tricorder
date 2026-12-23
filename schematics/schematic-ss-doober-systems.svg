@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1420" viewBox="0 0 1200 1420" font-family="monospace">
+  <rect width="1200" height="1420" fill="#0a0c10"/>
+  <rect x="10" y="10" width="1180" height="1400" fill="none" stroke="#c9a227" stroke-width="3"/>
+  <text x="600" y="52" fill="#e8c85a" font-size="30" text-anchor="middle" letter-spacing="3">SS DOOBER — SHIP SYSTEMS</text>
+  <text x="600" y="84" fill="#9fb4c8" font-size="18" text-anchor="middle">SCHEMATIC 2 — THE SEVEN SYSTEMS THE SYSTEMS SCAN SWEEPS · AARPOTECH</text>
+  <line x1="40" y1="104" x2="1160" y2="104" stroke="#c9a227" stroke-width="1"/>
+
+  <!-- SHIP OUTLINE -->
+  <path d="M 120 300 L 300 210 L 900 210 L 1080 300 L 1020 420 L 180 420 Z" fill="#10141c" stroke="#5a6a7a" stroke-width="2"/>
+  <text x="600" y="200" fill="#9fb4c8" font-size="15" text-anchor="middle">— the ship, bow to the right —</text>
+  <!-- bridge -->
+  <rect x="880" y="240" width="120" height="60" fill="#1a2432" stroke="#c9a227"/>
+  <text x="940" y="266" fill="#e8c85a" font-size="14" text-anchor="middle">BRIDGE</text>
+  <text x="940" y="288" fill="#9fb4c8" font-size="12" text-anchor="middle">the Captain</text>
+  <!-- docking -->
+  <rect x="700" y="330" width="150" height="56" fill="#141a24" stroke="#5a6a7a"/>
+  <text x="775" y="356" fill="#dfe8f0" font-size="13" text-anchor="middle">DOCKING BAYS</text>
+  <text x="775" y="376" fill="#9fb4c8" font-size="12" text-anchor="middle">port + starboard</text>
+  <!-- life support -->
+  <rect x="470" y="330" width="170" height="56" fill="#141a24" stroke="#5a6a7a"/>
+  <text x="555" y="356" fill="#dfe8f0" font-size="13" text-anchor="middle">LIFE SUPPORT</text>
+  <text x="555" y="376" fill="#9fb4c8" font-size="12" text-anchor="middle">O₂ : CO watched</text>
+  <!-- electrical -->
+  <rect x="240" y="330" width="170" height="56" fill="#141a24" stroke="#5a6a7a"/>
+  <text x="325" y="356" fill="#dfe8f0" font-size="13" text-anchor="middle">ELECTRICAL</text>
+  <text x="325" y="376" fill="#9fb4c8" font-size="12" text-anchor="middle">bus + batteries</text>
+  <!-- engine at stern -->
+  <rect x="120" y="240" width="90" height="120" fill="#1a1408" stroke="#c9a227" stroke-width="2"/>
+  <text x="165" y="290" fill="#e8c85a" font-size="13" text-anchor="middle">420</text>
+  <text x="165" y="312" fill="#e8c85a" font-size="11" text-anchor="middle">ENGINE</text>
+  <text x="165" y="332" fill="#9fb4c8" font-size="11" text-anchor="middle">stern keel</text>
+  <path d="M 120 270 L 60 285 L 120 300 Z" fill="#c9a227" opacity="0.5"/>
+  <text x="600" y="470" fill="#9fb4c8" font-size="14" text-anchor="middle">TRANSPORTER PAD + DECK — amidships (Schematic 3) · STAN 1000 — the ship's computer, wired to every system</text>
+
+  <!-- ENGINE CARD -->
+  <rect x="40" y="500" width="700" height="330" fill="#10141c" stroke="#c9a227" stroke-width="2"/>
+  <text x="60" y="536" fill="#e8c85a" font-size="21">THE ENGINE — 420 INTERSTELLAR (Rick's spec)</text>
+  <!-- engine side profile with dimensions -->
+  <rect x="90" y="600" width="420" height="120" fill="#1a2432" stroke="#5a6a7a"/>
+  <rect x="90" y="630" width="60" height="60" fill="#c9a227" opacity="0.65"/>
+  <text x="120" y="668" fill="#0a0c10" font-size="13" text-anchor="middle">CORE</text>
+  <path d="M 510 615 L 580 660 L 510 705 Z" fill="#233246" stroke="#5a6a7a"/>
+  <text x="520" y="590" fill="#9fb4c8" font-size="13">throat 2.1 M</text>
+  <!-- length dimension -->
+  <line x1="90" y1="745" x2="580" y2="745" stroke="#e8c85a"/>
+  <line x1="90" y1="735" x2="90" y2="755" stroke="#e8c85a"/>
+  <line x1="580" y1="735" x2="580" y2="755" stroke="#e8c85a"/>
+  <text x="335" y="772" fill="#e8c85a" font-size="15" text-anchor="middle">LENGTH 12.6 M — 42.0 FT overall</text>
+  <!-- diameter dimension -->
+  <line x1="620" y1="600" x2="620" y2="720" stroke="#e8c85a"/>
+  <line x1="610" y1="600" x2="630" y2="600" stroke="#e8c85a"/>
+  <line x1="610" y1="720" x2="630" y2="720" stroke="#e8c85a"/>
+  <text x="605" y="655" fill="#e8c85a" font-size="14" text-anchor="end">CASE Ø 14.0 FT</text>
+  <text x="605" y="679" fill="#9fb4c8" font-size="13" text-anchor="end">core Ø 4.20 M</text>
+  <text x="60" y="806" fill="#dfe8f0" font-size="15">CLASS Interstellar main drive · RATING 420 Interstellar Units</text>
+  <text x="60" y="824" fill="#dfe8f0" font-size="15">FUEL Deuterium cell banks · MOUNT SS Doober stern keel</text>
+
+  <!-- FUEL / POWER -->
+  <rect x="770" y="500" width="390" height="150" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="790" y="532" fill="#e8c85a" font-size="18">FUEL</text>
+  <text x="790" y="562" fill="#dfe8f0" font-size="15">Deuterium cell banks, stern tanks.</text>
+  <text x="790" y="588" fill="#dfe8f0" font-size="15">The scan reads the reserve as a level</text>
+  <text x="790" y="614" fill="#dfe8f0" font-size="15">with its own peak meter.</text>
+  <rect x="770" y="666" width="390" height="164" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="790" y="698" fill="#e8c85a" font-size="18">POWER + ELECTRICAL</text>
+  <text x="790" y="728" fill="#dfe8f0" font-size="15">Engine output feeds the ship's bus;</text>
+  <text x="790" y="754" fill="#dfe8f0" font-size="15">batteries carry the quiet watches.</text>
+  <text x="790" y="780" fill="#dfe8f0" font-size="15">Two scan rows: POWER and ELECTRICAL,</text>
+  <text x="790" y="806" fill="#dfe8f0" font-size="15">each with a live reading + status word.</text>
+
+  <!-- AIR -->
+  <rect x="40" y="850" width="700" height="150" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="60" y="882" fill="#e8c85a" font-size="18">LIFE SUPPORT — THE AIR LINE</text>
+  <text x="60" y="912" fill="#dfe8f0" font-size="15">OXYGEN : CARBON MONOXIDE RATIO — read outright on the scan:</text>
+  <text x="60" y="940" fill="#a8e6b0" font-size="16">O₂ 20.9% · CO 2 PPM · RATIO 104,500 : 1 · SAFE</text>
+  <text x="60" y="968" fill="#9fb4c8" font-size="14">Earth-normal air is the ship's standard; the ratio is the number that matters.</text>
+
+  <!-- DOCKING -->
+  <rect x="770" y="850" width="390" height="150" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="790" y="882" fill="#e8c85a" font-size="18">DOCKING BAYS</text>
+  <text x="790" y="912" fill="#dfe8f0" font-size="15">Port + starboard bays: doors, clamps,</text>
+  <text x="790" y="938" fill="#dfe8f0" font-size="15">and who's alongside — one scan row,</text>
+  <text x="790" y="964" fill="#dfe8f0" font-size="15">status word + peak meter.</text>
+
+  <!-- THE SWEEP -->
+  <rect x="40" y="1020" width="1120" height="210" fill="#0d1420" stroke="#c9a227"/>
+  <text x="60" y="1054" fill="#e8c85a" font-size="19">THE SYSTEMS SCAN — ONE SWEEP, SEVEN ROWS</text>
+  <text x="60" y="1086" fill="#dfe8f0" font-size="15">ENGINES → ELECTRICAL → DOCKING BAYS → LIFE SUPPORT → O₂:CO RATIO → POWER → FUEL</text>
+  <text x="60" y="1114" fill="#dfe8f0" font-size="15">The sweep walks the rows one by one (highlight + step beep, staircase sound 240→1200 Hz).</text>
+  <text x="60" y="1142" fill="#dfe8f0" font-size="15">Every row: a live drifting reading, a status word, its own peak-hold meter — plus a 32-segment</text>
+  <text x="60" y="1170" fill="#dfe8f0" font-size="15">master SWEEP meter. Stan 1000 speaks the summary when his voice is on, and answers</text>
+  <text x="60" y="1198" fill="#dfe8f0" font-size="15">single-system questions from the same live state ("how's the engine?" reads the engine row).</text>
+
+  <text x="600" y="1280" fill="#9fb4c8" font-size="14" text-anchor="middle">Ship telemetry is the program's own played state, presented as the ship's — stated plainly in DATA-BACKGROUND.txt §6.</text>
+  <text x="600" y="1310" fill="#9fb4c8" font-size="15" text-anchor="middle">Drawn in-house by AARPOTECH · the Captain's dimensions, the Captain's ship · no borrowed marks</text>
+  <text x="600" y="1352" fill="#e8c85a" font-size="16" text-anchor="middle">☮ SS DOOBER ☮</text>
+</svg>

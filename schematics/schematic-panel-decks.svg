@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1560" viewBox="0 0 1200 1560" font-family="monospace">
+  <rect width="1200" height="1560" fill="#0a0c10"/>
+  <rect x="10" y="10" width="1180" height="1540" fill="none" stroke="#c9a227" stroke-width="3"/>
+  <text x="600" y="52" fill="#e8c85a" font-size="30" text-anchor="middle" letter-spacing="3">CAPTAIN RICK'S PERSONAL TRICORDER</text>
+  <text x="600" y="84" fill="#9fb4c8" font-size="18" text-anchor="middle">SCHEMATIC 1 — PANEL &amp; DECK LAYOUT MAP · v1.6.2 · AARPOTECH</text>
+  <line x1="40" y1="104" x2="1160" y2="104" stroke="#c9a227" stroke-width="1"/>
+
+  <!-- FACEPLATE -->
+  <text x="40" y="140" fill="#e8c85a" font-size="20">THE FACEPLATE</text>
+  <rect x="40" y="156" width="1120" height="300" fill="#10141c" stroke="#5a6a7a"/>
+  <!-- antenna -->
+  <rect x="70" y="176" width="14" height="90" fill="#c9a227"/>
+  <circle cx="77" cy="170" r="8" fill="#e8c85a"/>
+  <text x="100" y="200" fill="#dfe8f0" font-size="16">SENSOR ANTENNA — the phone's built-in sensor antenna;</text>
+  <text x="100" y="224" fill="#dfe8f0" font-size="16">rises + lights during any scan or radio, lowers at rest</text>
+  <!-- name plate -->
+  <rect x="70" y="286" width="430" height="56" fill="#1a1408" stroke="#c9a227"/>
+  <text x="285" y="322" fill="#e8c85a" font-size="19" text-anchor="middle">CAPTAIN RICK · SS DOOBER ☮</text>
+  <!-- id spot -->
+  <rect x="880" y="176" width="250" height="120" fill="#141a24" stroke="#5a6a7a"/>
+  <circle cx="935" cy="222" r="28" fill="#233246" stroke="#c9a227"/>
+  <text x="975" y="216" fill="#dfe8f0" font-size="15">ID SPOT — owner's</text>
+  <text x="975" y="240" fill="#dfe8f0" font-size="15">photo/avatar + name</text>
+  <text x="880" y="322" fill="#9fb4c8" font-size="14">(set in SETTINGS; stays on the device)</text>
+  <!-- location + screen -->
+  <rect x="70" y="362" width="500" height="40" fill="#141a24" stroke="#5a6a7a"/>
+  <text x="84" y="389" fill="#dfe8f0" font-size="15">LOCATION bar — GPS or ZIP (default home: 48842)</text>
+  <rect x="600" y="362" width="530" height="40" fill="#0d1a12" stroke="#3f7a4d"/>
+  <text x="614" y="389" fill="#a8e6b0" font-size="15">MAIN SCREEN — readouts, cards, meters, logs</text>
+  <text x="70" y="436" fill="#9fb4c8" font-size="15">Every tool has its own ON/OFF: ON = sweep sound first, then engages · OFF = sweep, then stops</text>
+
+  <!-- DECKS -->
+  <text x="40" y="506" fill="#e8c85a" font-size="20">THE SIX DECKS — 24 TOOLS</text>
+
+  <!-- GEO -->
+  <rect x="40" y="522" width="550" height="196" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="56" y="552" fill="#e8c85a" font-size="18">GEO — the ground and the field (7)</text>
+  <text x="56" y="582" fill="#dfe8f0" font-size="15">EMF SCAN — real magnetometer (µT)</text>
+  <text x="56" y="608" fill="#dfe8f0" font-size="15">RADIATION SCAN — SIMULATED, labeled</text>
+  <text x="56" y="634" fill="#dfe8f0" font-size="15">SOUND SCAN — real microphone levels</text>
+  <text x="56" y="660" fill="#dfe8f0" font-size="15">LIGHT SCAN — sensor / camera ESTIMATE</text>
+  <text x="56" y="686" fill="#dfe8f0" font-size="15">MOTION SCAN — real motion sensors</text>
+  <text x="330" y="582" fill="#dfe8f0" font-size="15">WI-FI DETECTOR — real link</text>
+  <text x="330" y="608" fill="#dfe8f0" font-size="15">PACKET LOG — her OWN traffic</text>
+
+  <!-- MET -->
+  <rect x="610" y="522" width="550" height="196" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="626" y="552" fill="#e8c85a" font-size="18">MET — the sky (4)</text>
+  <text x="626" y="582" fill="#dfe8f0" font-size="15">ENVIRONMENT SCAN — live NWS station</text>
+  <text x="626" y="608" fill="#dfe8f0" font-size="15">WEATHER RADAR — live NWS loop by ZIP</text>
+  <text x="626" y="634" fill="#dfe8f0" font-size="15">WEATHER RADIO — WXK81, 162.400 MHz, live</text>
+  <text x="626" y="660" fill="#dfe8f0" font-size="15">LOCAL RADAR — NWS at home, RainViewer worldwide;</text>
+  <text x="626" y="686" fill="#dfe8f0" font-size="15">ZIP asked once, then works on install</text>
+
+  <!-- BIO -->
+  <rect x="40" y="734" width="550" height="150" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="56" y="764" fill="#e8c85a" font-size="18">BIO — the crew and the air (3)</text>
+  <text x="56" y="794" fill="#dfe8f0" font-size="15">OXYGEN SCAN — SIMULATED, labeled (20.9%)</text>
+  <text x="56" y="820" fill="#dfe8f0" font-size="15">LIFE SIGNS — presence in this room (mic + motion)</text>
+  <text x="56" y="846" fill="#dfe8f0" font-size="15">WEED SCAN — "We have found weed." (screen + voice)</text>
+
+  <!-- COMMS -->
+  <rect x="610" y="734" width="550" height="150" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="626" y="764" fill="#e8c85a" font-size="18">COMMS — voices on the air (3)</text>
+  <text x="626" y="794" fill="#dfe8f0" font-size="15">MARITIME RADIO — live marine VHF relay</text>
+  <text x="626" y="820" fill="#dfe8f0" font-size="15">POLICE SCANNER — DIRECTORY (Broadcastify 401)</text>
+  <text x="626" y="846" fill="#dfe8f0" font-size="15">RAILROAD SCANNER — DIRECTORY</text>
+
+  <!-- DATA -->
+  <rect x="40" y="900" width="550" height="176" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="56" y="930" fill="#e8c85a" font-size="18">DATA — what the ship knows (2 + SCAN PLANET + search)</text>
+  <text x="56" y="960" fill="#dfe8f0" font-size="15">PLANET DATABASE + SOLAR MAP — NASA, 19 bodies</text>
+  <text x="56" y="986" fill="#dfe8f0" font-size="15">SCAN PLANET — random sweep to a full world card</text>
+  <text x="56" y="1012" fill="#dfe8f0" font-size="15">NATIONAL LIBRARY — Library of Congress, live API</text>
+  <text x="56" y="1038" fill="#dfe8f0" font-size="15">ASK STANLEY — his bank first, then the Chart's six</text>
+  <text x="56" y="1062" fill="#9fb4c8" font-size="14">Google home base · Bing · DDG · Yahoo · Brave · Startpage</text>
+
+  <!-- SHIP -->
+  <rect x="610" y="900" width="550" height="176" fill="#10141c" stroke="#c9a227"/>
+  <text x="626" y="930" fill="#e8c85a" font-size="18">SHIP — the SS Doober herself (4 + stations)</text>
+  <text x="626" y="960" fill="#dfe8f0" font-size="15">STAN 1000 — SHIP'S COMPUTER (chat + full voice)</text>
+  <text x="626" y="986" fill="#dfe8f0" font-size="15">SYSTEMS SCAN — 7 systems, one sweep (Schematic 2)</text>
+  <text x="626" y="1012" fill="#dfe8f0" font-size="15">DECK SCANNER — counts the souls on deck, aloud</text>
+  <text x="626" y="1038" fill="#dfe8f0" font-size="15">COMMS ARRAY — sweeps all 7 comm links</text>
+  <text x="626" y="1062" fill="#9fb4c8" font-size="14">Stations: TRANSPORTER (Sch. 3) · BRIDGE (Captain's picture)</text>
+
+  <!-- SETTINGS -->
+  <rect x="40" y="1092" width="1120" height="120" fill="#141a24" stroke="#5a6a7a"/>
+  <text x="56" y="1122" fill="#e8c85a" font-size="18">SETTINGS — all personalization lives here</text>
+  <text x="56" y="1152" fill="#dfe8f0" font-size="15">7 color schemes (Captain brass · Second in Command blue · Operations red · Science green ·</text>
+  <text x="56" y="1178" fill="#dfe8f0" font-size="15">Engineering gold · Tactical violet · Steel gunmetal) + custom pickers · ID SPOT (own photo or 10 avatars)</text>
+
+  <!-- ARCHITECTURE -->
+  <rect x="40" y="1228" width="1120" height="180" fill="#0d1420" stroke="#5a6a7a"/>
+  <text x="56" y="1258" fill="#e8c85a" font-size="18">HOW SHE'S BUILT — LIGHT PROGRAM, GIANT REACH</text>
+  <text x="56" y="1288" fill="#dfe8f0" font-size="15">The program holds links and logic, not bulk data. Each tool fetches live at switch-on:</text>
+  <text x="56" y="1314" fill="#dfe8f0" font-size="15">NWS weather/radar · radio streams · loc.gov · the NASA file beside her. Python build:</text>
+  <text x="56" y="1340" fill="#dfe8f0" font-size="15">tricorder.py (stdlib server + /api) · tricorder_scans.py · planet_database.py · make_sounds.py</text>
+  <text x="56" y="1366" fill="#dfe8f0" font-size="15">Runs on: all phones (iPhone Safari, Android Chrome), Windows 10/11, Linux desktops.</text>
+  <text x="56" y="1392" fill="#9fb4c8" font-size="14">Honest where a sensor isn't exposed — labeled, never faked, never a dead button.</text>
+
+  <text x="600" y="1452" fill="#9fb4c8" font-size="15" text-anchor="middle">Drawn in-house by AARPOTECH · no borrowed marks · data background: DATA-BACKGROUND.txt</text>
+  <text x="600" y="1482" fill="#9fb4c8" font-size="15" text-anchor="middle">Full readable code ships in the package (house code rule)</text>
+  <text x="600" y="1524" fill="#e8c85a" font-size="16" text-anchor="middle">☮ SS DOOBER ☮</text>
+</svg>

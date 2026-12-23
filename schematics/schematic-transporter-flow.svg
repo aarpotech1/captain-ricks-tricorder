@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1460" viewBox="0 0 1200 1460" font-family="monospace">
+  <rect width="1200" height="1460" fill="#0a0c10"/>
+  <rect x="10" y="10" width="1180" height="1440" fill="none" stroke="#c9a227" stroke-width="3"/>
+  <text x="600" y="52" fill="#e8c85a" font-size="30" text-anchor="middle" letter-spacing="3">THE TRANSPORTER</text>
+  <text x="600" y="84" fill="#9fb4c8" font-size="18" text-anchor="middle">SCHEMATIC 3 — THE LOCK, THE SCREEN, THE ARRIVAL · AARPOTECH</text>
+  <line x1="40" y1="104" x2="1160" y2="104" stroke="#c9a227" stroke-width="1"/>
+  <text x="600" y="136" fill="#dfe8f0" font-size="17" text-anchor="middle">A lock, not a button-mash: both signatures, or no beam.</text>
+
+  <!-- STEP 1 ARM -->
+  <rect x="300" y="170" width="600" height="92" fill="#10141c" stroke="#c9a227" stroke-width="2"/>
+  <text x="600" y="206" fill="#e8c85a" font-size="19" text-anchor="middle">1 · ARM TRANSPORTER</text>
+  <text x="600" y="234" fill="#dfe8f0" font-size="15" text-anchor="middle">Stan 1000 starts the hunt. ENERGIZE stays locked.</text>
+  <line x1="600" y1="262" x2="600" y2="296" stroke="#c9a227" stroke-width="2"/>
+  <path d="M 592 296 L 608 296 L 600 310 Z" fill="#c9a227"/>
+
+  <!-- STEP 2 HUNT -->
+  <rect x="200" y="310" width="800" height="120" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="600" y="344" fill="#e8c85a" font-size="19" text-anchor="middle">2 · THE HUNT — TWO EMF SIGNATURES</text>
+  <text x="600" y="374" fill="#dfe8f0" font-size="15" text-anchor="middle">Stan hunts the SHIP's signature and the PLANET-side signature.</text>
+  <text x="600" y="400" fill="#9fb4c8" font-size="14" text-anchor="middle">The hunt's probe pulses flag a named event on the GEO deck: TRANSPORTER SIGNATURE HUNT</text>
+  <line x1="600" y1="430" x2="600" y2="458" stroke="#c9a227" stroke-width="2"/>
+
+  <!-- branch: one signature -->
+  <rect x="60" y="458" width="480" height="110" fill="#1a1210" stroke="#a85a2a"/>
+  <text x="300" y="490" fill="#e8a85a" font-size="16" text-anchor="middle">ONE SIGNATURE ONLY</text>
+  <text x="300" y="518" fill="#dfe8f0" font-size="14" text-anchor="middle">Stan, in his voice:</text>
+  <text x="300" y="544" fill="#dfe8f0" font-size="14" text-anchor="middle">"Only one signature, Captain — still hunting."</text>
+  <text x="300" y="562" fill="#9fb4c8" font-size="12" text-anchor="middle">— the hunt continues; the beam stays locked —</text>
+  <!-- branch: dual lock -->
+  <rect x="660" y="458" width="480" height="110" fill="#0d1a12" stroke="#3f7a4d" stroke-width="2"/>
+  <text x="900" y="490" fill="#a8e6b0" font-size="16" text-anchor="middle">BOTH SIGNATURES HELD — DUAL LOCK</text>
+  <text x="900" y="518" fill="#dfe8f0" font-size="14" text-anchor="middle">Stan, in his voice:</text>
+  <text x="900" y="544" fill="#a8e6b0" font-size="15" text-anchor="middle">"Ready to teleport, Captain."</text>
+  <line x1="900" y1="568" x2="900" y2="610" stroke="#3f7a4d" stroke-width="2"/>
+  <path d="M 892 610 L 908 610 L 900 624 Z" fill="#3f7a4d"/>
+
+  <!-- STEP 3 ENERGIZE -->
+  <rect x="660" y="624" width="480" height="92" fill="#10141c" stroke="#c9a227" stroke-width="2"/>
+  <text x="900" y="660" fill="#e8c85a" font-size="19" text-anchor="middle">3 · ENERGIZE LIGHTS</text>
+  <text x="900" y="688" fill="#dfe8f0" font-size="14" text-anchor="middle">Only the dual lock lights the switch.</text>
+
+  <!-- STEP 4 SCREEN -->
+  <rect x="140" y="750" width="920" height="300" fill="#0d1420" stroke="#c9a227" stroke-width="2"/>
+  <text x="600" y="786" fill="#e8c85a" font-size="20" text-anchor="middle">4 · THE TELEPORTATION SCREEN — FULL PANEL</text>
+  <text x="600" y="818" fill="#dfe8f0" font-size="15" text-anchor="middle">PHASES, IN ORDER:</text>
+  <text x="600" y="850" fill="#e8c85a" font-size="16" text-anchor="middle">ENERGIZING → DEMATERIALIZING → TRANSIT → REMATERIALIZING → ARRIVAL</text>
+  <text x="600" y="884" fill="#dfe8f0" font-size="15" text-anchor="middle">ON THE SCREEN: the pad · the beam column · rising sparkle · the passenger ·</text>
+  <text x="600" y="910" fill="#dfe8f0" font-size="15" text-anchor="middle">the transporter PEAK METER (peak-hold, riding the run) · Stan's phase calls</text>
+  <text x="600" y="944" fill="#dfe8f0" font-size="15" text-anchor="middle">THE PICTURE IS OUR OWN VIDEO: the Captain's cut when the Captain beams,</text>
+  <text x="600" y="970" fill="#dfe8f0" font-size="15" text-anchor="middle">the crew's cut the rest of the time — phases and meter ride the video's clock.</text>
+  <text x="600" y="1004" fill="#9fb4c8" font-size="14" text-anchor="middle">Where a video cannot play, the drawn shimmer runs the transport — same phases, same arrival.</text>
+  <text x="600" y="1030" fill="#9fb4c8" font-size="14" text-anchor="middle">The shimmer SOUND is our own synthesis — no borrowed effect.</text>
+
+  <!-- EMF side effect -->
+  <rect x="140" y="1070" width="440" height="120" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="360" y="1102" fill="#e8c85a" font-size="16" text-anchor="middle">THE FIELD FEELS IT</text>
+  <text x="360" y="1130" fill="#dfe8f0" font-size="14" text-anchor="middle">The beam spikes a named TRANSPORTER ALERT</text>
+  <text x="360" y="1154" fill="#dfe8f0" font-size="14" text-anchor="middle">on the GEO EMF readout, decaying as the</text>
+  <text x="360" y="1178" fill="#dfe8f0" font-size="14" text-anchor="middle">transport completes. (The µT line itself stays</text>
+  <text x="360" y="1196" fill="#9fb4c8" font-size="12" text-anchor="middle">the phone's own magnetometer — stated on the face.)</text>
+
+  <!-- passenger -->
+  <rect x="620" y="1070" width="440" height="120" fill="#10141c" stroke="#5a6a7a"/>
+  <text x="840" y="1102" fill="#e8c85a" font-size="16" text-anchor="middle">THE PASSENGER</text>
+  <text x="840" y="1130" fill="#dfe8f0" font-size="14" text-anchor="middle">A different generated soul each transport,</text>
+  <text x="840" y="1154" fill="#dfe8f0" font-size="14" text-anchor="middle">in the Doober's colors: GOLD · BLUE · RED.</text>
+  <text x="840" y="1178" fill="#dfe8f0" font-size="14" text-anchor="middle">Every now and then: the Captain, in BLUE.</text>
+
+  <!-- STEP 5 ARRIVAL -->
+  <line x1="600" y1="1190" x2="600" y2="1224" stroke="#c9a227" stroke-width="2"/>
+  <path d="M 592 1224 L 608 1224 L 600 1238 Z" fill="#c9a227"/>
+  <rect x="200" y="1238" width="800" height="110" fill="#10141c" stroke="#c9a227" stroke-width="2"/>
+  <text x="600" y="1272" fill="#e8c85a" font-size="19" text-anchor="middle">5 · ARRIVAL</text>
+  <text x="600" y="1300" fill="#dfe8f0" font-size="15" text-anchor="middle">The passenger is aboard: the Deck Scanner's count and company carry the</text>
+  <text x="600" y="1326" fill="#dfe8f0" font-size="15" text-anchor="middle">new soul (+1, named) — and Stan welcomes them by voice.</text>
+
+  <text x="600" y="1396" fill="#9fb4c8" font-size="14" text-anchor="middle">Verified end to end: transporter harness 30/30 · video harness 20/20 · zero page errors</text>
+  <text x="600" y="1426" fill="#e8c85a" font-size="16" text-anchor="middle">☮ SS DOOBER ☮</text>
+</svg>

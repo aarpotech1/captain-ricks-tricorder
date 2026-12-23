@@ -1,0 +1,78 @@
+CAPTAIN RICK'S TRICORDER — ID SPOT BUILT-IN AVATARS (v1.5 staging)
+Gathered Dec 23, 2026 through Captain Rick's Navigational Chart (Brave engine)
+per Rick's search rule. License gate: CC0 / public domain / free-for-commercial-use
+only. No Star Trek / Paramount designs or marks; no copyrighted characters.
+NOT yet in the shipped build — staging for the v1.5 update.
+
+avatar-01.jpg — "Moonwalker (Gold Visor)"
+  Depicts: Apollo 11 astronaut Buzz Aldrin on the Moon, gold visor down
+  (NASA photo AS11-40-5903, photographed by Neil A. Armstrong); cropped to the helmet.
+  Source: Wikimedia Commons — File:Aldrin Apollo 11.jpg
+  https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11.jpg
+  License: Public Domain (PD-USGov-NASA)
+
+avatar-02.jpg — "Robot Crew (Robonaut 2)"
+  Depicts: Robonaut 2 (R2), the NASA / General Motors humanoid robot,
+  photographed by Robert Markowitz (NASA, JSC2009-E-155300).
+  Source: Wikimedia Commons — File:Robonaut 2.jpg
+  https://commons.wikimedia.org/wiki/File:Robonaut_2.jpg
+  License: Public Domain (PD-USGov-NASA)
+
+avatar-03.png — "Alien Portrait"
+  Depicts: Hand-drawn alien head portrait (colored version), by pauliuw.
+  Source: OpenGameArt.org — "Alien Portrait"
+  https://opengameart.org/content/alien-portrait
+  License: CC0
+
+avatar-04.png — "Reticulan (Grey Alien)"
+  Depicts: Assembled grey-alien portrait, from "Modular Reticulan Portraits" by surt;
+  cropped from the parts sheet and upscaled (nearest-neighbor).
+  Source: OpenGameArt.org — "Modular Reticulan Portraits"
+  https://opengameart.org/content/modular-reticulan-portraits
+  License: CC0
+
+avatar-05.png — "Spacewalk Helmet (Color)"
+  Depicts: Color illustration of an astronaut's spacewalk helmet. FreeSVG ID #16016.
+  Source: FreeSVG.org — "Astronaut helmet vector illustration"
+  https://freesvg.org/astronaut-helmet-vector-illustration
+  License: Public Domain (CC0)
+
+avatar-06.png — "Spaceboy Helmet"
+  Depicts: Color cartoon astronaut helmet (game logo art). FreeSVG ID #148363.
+  Source: FreeSVG.org — "spaceboy"
+  https://freesvg.org/spaceboy
+  License: Public Domain (CC0)
+
+avatar-07.png — "Space Armor Astronaut"
+  Depicts: Cartoon astronaut in a spacewalk suit / space armor. FreeSVG ID #16021.
+  Source: FreeSVG.org — "Astronaut in space armor vector image"
+  https://freesvg.org/astronaut-in-space-armor-vector-image
+  License: Public Domain (CC0)
+
+avatar-08.png — "Astronaut (Line Art)"
+  Depicts: Line-art spaceman. FreeSVG ID #68659.
+  Source: FreeSVG.org — "American astronaut"
+  https://freesvg.org/american-astronaut
+  License: Public Domain (CC0)
+
+avatar-09.jpg — "Sci-Fi Soldier"
+  Depicts: Blue-armored sci-fi soldier (head and shoulders, cropped from the
+  pack's preview render: 3 skins / 3 head types, made with Blender and Surforge,
+  rendered in Unity).
+  Source: OpenGameArt.org — "Sci-fi soldier"
+  https://opengameart.org/content/sci-fi-soldier
+  License: CC0 (per the item's OpenGameArt listing)
+
+avatar-10.png — "Pixel Astronaut"
+  Depicts: Tiny pixel-art astronaut sprite by Nathan_4312; upscaled
+  (nearest-neighbor) for display.
+  Source: OpenGameArt.org — "Astronaut"
+  https://opengameart.org/content/astronaut-3
+  License: CC0 (the item is offered under CC-BY 3.0 / CC-BY-SA 3.0 / CC0;
+  used here under its CC0 option)
+
+Checked and REJECTED under the license gate:
+- Justin Nichol's sci-fi portrait series (Starship Pilot / Space Captain /
+  Starship Security Officer, OpenGameArt) — CC-BY-SA 3.0 / GPL 3.0. Out.
+- "Pixel Art Alien Portrait" (OpenGameArt) — carries an author attribution
+  notice with no clear CC0 grant on its page. Unclear = out.

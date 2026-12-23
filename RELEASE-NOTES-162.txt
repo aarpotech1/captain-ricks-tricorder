@@ -1,0 +1,87 @@
+CAPTAIN RICK'S PERSONAL TRICORDER — RELEASE NOTES, VERSION 1.6.2
+================================================================
+STABLE. Released 2026-12-23 at Captain Rick's word.
+
+THE LADDER (Rick's ruling)
+  1.5 → 1.5.1 → 1.6.2. The number is his: after the 1.5.1 build
+  (ship's computer, systems/deck/comms scanners, local radar), the
+  consolidation (Stan 1000 named and stamped, the Transporter, the
+  Teleportation Screen with our own two beam-up cuts), and the
+  Bridge Station, Rick declared this run 1.6.2 and stable. The
+  stamp is on her faceplate, in her code (TRICORDER_VERSION), in
+  SETTINGS, in the README, and in this package.
+
+WHAT 1.6.2 CARRIES (over the 1.5.1 consolidation build)
+  · DESKTOP — she lays out for the big screen now: at 1024px and
+    wider the unit opens to 1180px, the systems and comms grids run
+    two columns, the tool grid breathes. Hover states on every
+    control, brass on the Bridge portrait. The keyboard works
+    everything: all controls are real buttons/inputs with visible
+    focus rings, and the Bridge portrait itself takes a click,
+    Enter, or Space. Reduced-motion preferences are respected.
+  · SAFARI, END TO END — every feature given the best road Safari
+    allows, Stan included:
+      - audio through webkitAudioContext where that's the name;
+      - Stan's voices loaded the async way (voiceschanged, cached,
+        re-read on a timer): once the list lands he speaks in a
+        real named voice, never a null one; the speech engine is
+        warmed inside the first tap, the road iOS demands;
+      - voice input through webkitSpeechRecognition where offered,
+        typed input always live;
+      - motion through the iOS tap-to-allow permission flow;
+      - both films carry playsinline (+ the legacy webkit
+        attribute) and the transporter film is muted, so they play
+        inline on iPhone instead of jumping full-screen;
+      - where Safari private mode blocks storage, her settings
+        live in memory for the session instead of breaking;
+      - the magnetometer: Apple offers no door, so the EMF tool
+        says so on her face. Honest, labeled, never faked.
+  · WINDOWS 10 BACKWARDS COMPATIBILITY — her code's syntax floor
+    is plain ES5-style; every modern API is feature-detected with
+    a fallback or a labeled note (a legacy getUserMedia shim
+    rides aboard for older browsers). The Python side is
+    standard-library only with no platform-specific paths.
+    Windows 10 and 11, Linux, iPhone Safari, Android Chrome —
+    the README's compatibility section states it in full.
+  · SAFE STORAGE — all of her settings (colors, ID, voice, radar
+    home) now ride one probed storage door with the memory
+    fallback above.
+
+THE IMPROVEMENT SWEEP (GitHub + SourceForge, through the Chart)
+  Swept for sensor handling, audio, gauges, radar/weather, video,
+  and voice before this compile. What the sweep settled:
+  · The Safari voice pattern (async getVoices + voiceschanged via
+    addEventListener, gesture prime, never-null voice chain) is
+    documented across MDN Web Docs and multiple GitHub projects'
+    write-ups of the Safari gotchas — implemented here in our own
+    code, in Stan's voice module.
+  · web-audio-peak-meter (Evan Sonderegger, MIT) remains the
+    reference convention for her peak meters' peak-hold/decay —
+    already the pattern from the v1.5.1 build; her meters stay
+    our own code, no new dependency taken.
+  · BBC peaks.js (LGPL-3.0) was looked at and left alone —
+    copyleft, and a waveform editor besides; not her shape.
+  · Video.js (Apache-2.0, SourceForge mirror) and Plyr (MIT) were
+    already weighed for the Bridge Station and left on the shelf:
+    full frameworks outweighing two short clips; her native
+    player + fallbacks carry them.
+  Nothing GPL was embedded; nothing AGPL was touched. Everything
+  folded in is AARPOTECH's own code, with the open shelves as
+  material and map — the house doctrine.
+
+VERIFICATION
+  Full release benchmark: 99 checks, 0 failed — every tool, Stan,
+  the transporter, the bridge, settings, the Safari pass item by
+  item, the desktop/Windows pass, and her films probed to the
+  frame. The record is BENCHMARK.txt; the harness rides in the
+  package. What a harness cannot see is said plain at the end of
+  that record.
+
+PACKAGE
+  captain-ricks-tricorder.zip — the v1.6.2 panel rides as
+  tricorder-panel.html, with both transporter cuts, the bridge
+  film and both portraits, the full readable code, sounds, the
+  planet database, Stanley's brain, README, LICENSE, BENCHMARK,
+  and these notes aboard.
+
+AARPOTECH — built at Captain Rick's word.

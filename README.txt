@@ -1,5 +1,10 @@
 CAPTAIN RICK'S PERSONAL TRICORDER — by AARPOTECH
 
+VERSION 1.6.2 — STABLE (2026-12-23). Rick's ladder: 1.5, 1.5.1,
+then 1.6.2 — his number. Benchmarked end to end before release:
+99 checks, 0 failed (see BENCHMARK.txt; the harness that ran them
+rides in this package as benchmark-harness-v162.js).
+
 Captain Rick's own hand scanner, built for his team and the ground
 crew of the SS Doober. A working model: mission buttons, real
 sensors where the ship has them, real data through live links, and
@@ -87,6 +92,30 @@ keeps its audio in its own player (direct pulls answer 401), so
 the tricorder takes you to your area's feeds instead of playing
 some other city's and calling it yours.
 
+COMPATIBILITY — WHERE SHE RUNS
+------------------------------
+Desktop: Windows 10 and Windows 11, and Linux — in a current
+browser (Edge, Chrome, Firefox, Safari). At desktop widths she
+lays out for the big screen, wide and two-column where it helps;
+the mouse works everything, hover states show what's live, and
+the keyboard works everything too — every control is a real
+button, and the Bridge portrait itself takes Enter or Space.
+Phones: iPhone Safari and Android Chrome. Where a sensor is not
+exposed she degrades honestly — a labeled answer, never a dead
+button.
+Safari gets her own roads, all aboard in 1.6.2: webkit audio
+(webkitAudioContext), speech voices that load asynchronously —
+she listens for voiceschanged, so Stan speaks in a real voice
+once the list lands — speech recognition through
+webkitSpeechRecognition where offered (typing always works),
+the iOS tap-to-allow motion permission, inline video
+(playsinline) for the transporter and bridge clips, and a
+memory fallback where Safari private mode blocks storage.
+The one wall Apple builds — no magnetometer API on iPhone —
+is labeled on her face. Never faked.
+The Python program is standard-library only, with no
+platform-specific paths: Windows 10/11 and Linux alike.
+
 FILES IN THE PACKAGE
 --------------------
   tricorder.py            the program (stdlib Python server + APIs)
@@ -98,14 +127,29 @@ FILES IN THE PACKAGE
   build_data.py           rebuilds planet-data.js from the JSON
   make_sounds.py          renders the sound set (sounds/)
   sounds/                 8 synthesized WAVs — her voice, packaged
-  tricorder-panel.html    her face
+  tricorder-panel.html    her face (the v1.6.2 panel)
+  teleport-captain.mp4    the Captain's beam-up cut (8s)
+  teleport-crew.mp4       the crew's revolving-door cut (10s)
+  bridge-captain-15s.mp4  the Captain on his bridge (exactly 15s)
+  bridge-captain.jpg      his portrait in the chair (full)
+  bridge-captain-face.jpg the portrait, button-sized — her icon
+  RELEASE-NOTES-162.txt   what 1.6.2 carries, and how she was checked
+  benchmark-harness-v162.js  the release benchmark, readable and re-runnable
   BENCHMARK.txt           the full every-button benchmark
   BUILD-NOTES.txt         how she was built and verified
   LICENSE.txt             AARPOTECH Attribution License
 
 PRICE
 -----
-No price has been set for Captain Rick's Personal Tricorder.
+FULL VERSION: $19.99 (regularly $49.99).
+
+The DEMO is partial use — the GEO and MET decks live, the BIO,
+COMMS and DATA decks locked — on a 3-day trial from first launch;
+when the trial ends the demo locks and points here. The full
+version carries all five decks, Stanley's full brain, the planet
+database and the National Library, with no trial clock. Sold
+through the AARPOTECH storefront on Gumroad (Captain Rick's
+Personal Tricorder, $19.99), delivered as a zip file.
 
 Built at Captain Rick's word, 2026-12-23: "Give me a working
 Captain Rick's tricorder... make it workable, and give it sounds

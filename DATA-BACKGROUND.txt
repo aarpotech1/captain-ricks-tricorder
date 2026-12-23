@@ -1,0 +1,407 @@
+CAPTAIN RICK'S PERSONAL TRICORDER — COMPLETE DATA BACKGROUND
+AARPOTECH · Version 1.6.2 (stable) · compiled 2026-12-23
+
+This document is the full background on every dataset, feed,
+bank and file the instrument uses: what it is, where it came
+from, how much of it there is, and the license or credit it
+rides under. Rick's architecture rules the whole list: the
+program stays light — data comes through LINKS, fetched live
+at switch-on — and the few files that ride in the package are
+named here, one by one. Honest labels throughout: what is real
+says so, what is simulated says so, what is a directory says so.
+
+
+================================================================
+1. THE PLANET DATABASE — NASA
+================================================================
+FILE: planet_database.json (19,070 B) + planet-data.js
+      (20,254 B, the same database rendered for the panel)
+MODULE: planet_database.py · BUILDER: build_data.py
+COUNT: 19 bodies — Mercury, Venus, Earth, Mars, Jupiter,
+  Saturn, Uranus, Neptune, Pluto, Ceres, Eris, Haumea,
+  Makemake, Moon, Titan, Europa, Enceladus, Ganymede, Triton.
+SOURCE: NASA Planetary Fact Sheets (NSSDCA,
+  nssdc.gsfc.nasa.gov/planetary/factsheet/) — values read off
+  the live fact sheets during the build and spot-checked line
+  by line: diameter, mass, gravity, mean temperature,
+  distance, orbital period, rotation, day length, moon counts
+  (Saturn 274, Jupiter 95, as the sheets now stand).
+  Atmospheres: NASA published compositions, with percentages.
+  Coordinates: IAU Working Group on Cartographic Coordinates
+  pole RA/Dec, prime meridian and axial tilt as published by
+  NASA; the far dwarf planets' poles are marked "published
+  values vary by study" rather than dressed up.
+  Per-body map/photo links verified live at build time:
+  NASA Science planet pages 11/11 HTTP 200; NASA/JPL
+  Photojournal target pages 16/16 HTTP 200. (USGS
+  Astrogeology answered 403 to the build machine; its links
+  were left out instead of shipped unverified.)
+LICENSE/CREDIT: NASA factual data — public domain in
+  practice; credited on every card. NASA Science and NASA/JPL
+  Photojournal linked, not copied.
+LIFE LINE (on every card, plainly): Earth is the only body
+  with confirmed life. Europa, Enceladus, Titan and Mars
+  carry unconfirmed-candidate notes, labeled unconfirmed.
+
+
+================================================================
+2. THE WEATHER ROADS — NWS / NOAA
+================================================================
+ROADS (no key, fetched live at switch-on):
+  * ZIP/postal geocode — api.zippopotam.us (free public API).
+  * Location point — api.weather.gov/points/{lat,lon} returns
+    the grid + radar station for the spot (verified live:
+    48842 -> KGRR Grand Rapids; 90210 -> KSOX, the station the
+    NWS itself assigns that point).
+  * ENVIRONMENT scan — the nearest NWS station's latest
+    observation (temperature, humidity, wind, pressure).
+  * WEATHER RADAR — the live ridge radar loop GIF at
+    radar.weather.gov for the assigned station.
+  * LOCAL RADAR (v1.5.1) — same NWS road at home; worldwide,
+    RainViewer's free public radar API (past frames as live
+    tiles over OpenStreetMap tiles, animated frame by frame).
+LICENSE/CREDIT: National Weather Service / NOAA data is
+  public domain (U.S. federal work). RainViewer is a free
+  public tile service, credited on the radar panel.
+  OpenStreetMap tiles © OpenStreetMap contributors, credited
+  on the panel. Zippopotam.us is a free public API.
+
+
+================================================================
+3. THE RADIOS — LIVE STREAMS AND DIRECTORIES
+================================================================
+WEATHER RADIO — WXK81 (Onondaga, 162.400 MHz, Lansing MI)
+  via the GWES volunteer relay. Verified by capture at build
+  time: 112,000 bytes pulled, ffprobe decodes MP3.
+MARITIME RADIO — the Elliott Bay Marine VHF Monitor
+  (seattleboatradio.com), a volunteer SDR relay of Puget Sound
+  VTS traffic. Verified by capture: 67,584 bytes, MP3 decodes.
+  No direct Great Lakes marine stream could be verified —
+  Broadcastify's Great Lakes feeds (Duluth-Superior 37404,
+  Lake Erie 37640) sit behind its player (direct audio
+  answers HTTP 401, tested with and without a session) — so
+  the Great Lakes feeds are LINKED on the directory panel and
+  labeled, never faked.
+POLICE SCANNER — DIRECTORY MODE. Ingham County's feeds are
+  real and busy on Broadcastify (Greater Lansing Area Public
+  Safety; Ingham County Fire and EMS, feed 7160 among them),
+  but direct audio is 401-locked, so the tool takes the owner
+  to their own area's feeds and says so on its face.
+RAILROAD SCANNER — DIRECTORY MODE. Railroad Radio's
+  directory verified live; no direct Michigan rail stream
+  verified, none shipped.
+LICENSE/CREDIT: streams are played through their own relays,
+  never recorded, copied or redistributed by the program.
+
+
+================================================================
+4. THE NATIONAL LIBRARY — LIBRARY OF CONGRESS
+================================================================
+ROAD: loc.gov free public API (no key), searched live from
+  the DATA deck. Verified live from the build machine (real
+  JSON results; loc.gov is slow — about 33 seconds — and the
+  panel waits for it; the panel also links her own search
+  page if the line fails).
+LICENSE/CREDIT: Library of Congress public API — U.S.
+  federal source, credited on the panel.
+
+
+================================================================
+5. STAN 1000 — THE SHIP'S COMPUTER AND HIS BANKS
+================================================================
+Stan is the ship's computer — the Stan 1000 (Stanley
+Do-Right). The chat box is his voice: he talks to whoever
+holds the instrument. His banks, all riding in the program:
+  * THE SHIP BANK — 20 entries written for this instrument:
+    identity, the ship, the Captain, greetings, a live
+    how-are-you answered from the ship's own power/fuel
+    state, help, the program, settings/colors, the ID spot,
+    price/demo, Stanley, the Weed Scan, the Ghost Detector,
+    weather, ship's time, a joke, thanks, sign-off, music,
+    and one gentle deflection.
+  * LIVE INTENT ROUTES — 11: deck count, systems scan, comms
+    array, local radar, and single-system answers (engines,
+    fuel, power, air, life support, electrical, docking)
+    read from the LIVE ship state, not a script. Ask "how
+    many on deck" and he RUNS the deck scan and speaks its
+    count; ask for a systems scan and he runs the sweep and
+    speaks its summary.
+  * STANLEY'S K-12 BANK — stanley-brain.js (12,906 B):
+    Stanley Do-Right's knowledge bank, extracted by script
+    from the Stanley panel on 2026-12-23 — about 137 pattern
+    entries + 68 state capitals. AARPOTECH's own bank, built
+    in-house; no outside dataset.
+  * THE HONEST FALLBACK — what is beyond his bank, he says
+    so, and points to the National Library (section 4).
+VOICE: the device's own speech synthesis (owner picks the
+  voice in the ship's computer panel; VOICE ON/OFF persisted).
+  Mic input where the browser offers speech recognition;
+  where it doesn't, the MIC button disables itself and the
+  panel says so. Typing always works. No cloud, no account —
+  Stan lives in the program.
+SEARCH BEHIND HIM: what Stan doesn't know goes out through
+  Captain Rick's Navigational Chart engines — Google (home
+  base), Bing, DuckDuckGo, Yahoo, Brave, Startpage — the
+  Chart's verified URL patterns, re-verified against a hard
+  test string ("rock & roll 100%? café #1 +more").
+
+
+================================================================
+6. THE SHIP'S OWN STATE — SS DOOBER TELEMETRY (SIMULATED)
+================================================================
+The SYSTEMS SCAN reads seven ship systems — ENGINES,
+ELECTRICAL, DOCKING BAYS, LIFE SUPPORT, OXYGEN:CO RATIO,
+POWER, FUEL — each with a live, gently drifting reading, a
+status word, and its own peak meter. These are the ship's
+own played telemetry inside the program, presented as the
+ship's state; they are not a real vessel's sensors, and the
+build record says so.
+THE ENGINE — Rick's spec, on the engine card:
+  420 INTERSTELLAR ENGINE · CLASS Interstellar main drive ·
+  RATING 420 Interstellar Units · CORE Ø 4.20 M · LENGTH
+  12.6 M (42.0 FT) · THROAT 2.1 M · CASE Ø 14.0 FT · FUEL
+  Deuterium cell banks · MOUNT SS Doober stern keel.
+DECK SCANNER — counts the souls on deck: a weighted roll
+  (1–8; 25% of watches are just the Captain alone), re-rolled
+  on every scan and every 15 s while on. Stan speaks the
+  count. Transporter arrivals join the count (+1, named).
+COMMS ARRAY — sweeps the seven comm links of section 3–4 one
+  by one: the five live links are truly asked (host pinged,
+  round-trip ms reported, ANSWERS / NO ANSWER plain); the
+  two directory links report DIRECTORY and never get a fake
+  signal number.
+
+
+================================================================
+7. THE TRANSPORTER AND ITS VIDEOS
+================================================================
+FLOW (a lock, not a button-mash): ARM -> Stan hunts BOTH EMF
+  signatures (ship + planet) -> one signature earns "Only one
+  signature, Captain — still hunting" -> DUAL LOCK earns
+  Stan's spoken "Ready to teleport, Captain" and lights
+  ENERGIZE -> the TELEPORTATION SCREEN plays the transport ->
+  ARRIVAL registers on the deck count and Stan welcomes the
+  passenger by voice. The beam spikes a named TRANSPORTER
+  ALERT on the GEO EMF readout (the µT line itself stays the
+  phone's own magnetometer — stated on the face).
+PASSENGERS: a different generated soul each transport, drawn
+  in our own SVG hand in the SS Doober's crew colors — GOLD,
+  BLUE or RED. Every now and then the passenger is the
+  Captain himself, beaming in BLUE.
+THE VIDEOS (Rick's ruling: our two transporter videos ARE
+  the teleportation videos; package files beside the panel):
+  * teleport-captain.mp4 — 8.0 s · 9,822,707 B · the
+    Captain's solo beam-up in blue (made in-house for
+    AARPOTECH from Rick's own captain reference).
+  * teleport-crew.mp4 — 10.0 s · 11,220,493 B · the crew's
+    revolving door in red, green and gold (made in-house).
+  Where a video cannot play, a drawn shimmer sequence runs
+  the transport instead — same phases, same arrival.
+SOUND: the transporter shimmer is our own synthesis (four
+  detuned glissando voices with tremolo, in the sfxr
+  lineage) — no borrowed effect, no other show's marks.
+
+
+================================================================
+8. THE BRIDGE STATION
+================================================================
+THE PICTURE — bridge-captain.jpg (456,092 B, the full
+  original Rick sent: himself seated in the captain's chair
+  aboard the SS Doober, SS DOOBER plaque behind him) and
+  bridge-captain-face.jpg (61,137 B, the 520 px copy that is
+  the button face, the panel's favicon and the package
+  icon). The picture is the whole icon of the thing.
+THE CLIP — bridge-captain-15s.mp4 (4,736,039 B): the first
+  exactly 15.0 seconds of Rick's own bridge video (cut with
+  ffmpeg, 360 frames at 24 fps, audio trimmed to match;
+  ffprobe: video 15.000000 s, audio 15.000000 s, 720x1280
+  H.264 + AAC). Press BRIDGE -> Stan speaks first, in Rick's
+  exact words: "Bridge, go ahead — this is your Captain
+  speaking." -> the picture becomes the movie in its own
+  frame -> the still picture returns.
+SOURCE: Rick's own photo and video, sent by him for this
+  build. AARPOTECH holds them as the Captain's own material.
+
+
+================================================================
+9. THE SOUND SET
+================================================================
+PANEL SOUNDS — synthesized live by the panel herself
+  (WebAudio, no audio files): every scan has its own sound
+  and its own peak meter (house sound rule — sounds for
+  everything, even a button's click, plus a background
+  ambience behind its own switch where the build carries
+  one). v1.5.1 set: systems staircase 240->1200 Hz; deck
+  sonar 880/659 Hz; comms steps 990/1320 Hz + 1568/2093 Hz
+  answer chime; local radar rotating 392/740 Hz; chat chime
+  1240/1560 Hz; transporter shimmer (section 7).
+PACKAGE WAVS — sounds/ (8 files, 268,278 B total), rendered
+  by make_sounds.py, synthesized in code, no recordings
+  lifted from anywhere: beep.wav, chirp.wav, lid_whir.wav,
+  radio_static.wav, scan_warble.wav, sweep_on.wav,
+  sweep_off.wav, weed_sting.wav.
+LINEAGE: sfxr (DrPetter, MIT) is the named ancestor of
+  synthesized interface sound; our sounds are our own code
+  in that spirit — no sfxr code or files are embedded.
+
+
+================================================================
+10. PERSONALIZATION — COLORS, ID SPOT, AVATARS
+================================================================
+COLOR SCHEMES (SETTINGS): 7 role presets restyle the whole
+  instrument live — CAPTAIN (brass), SECOND IN COMMAND
+  (blue), OPERATIONS (red), SCIENCE (green), ENGINEERING
+  (gold), TACTICAL (violet), STEEL (gunmetal) — plus CUSTOM
+  pickers (background, accent, screen glow). Everything is
+  color-changeable; all of it lives in SETTINGS.
+ID SPOT: the owner's own photo (read on the device only,
+  downscaled to 256 px, never sent anywhere) + name, riding
+  in the corner of the panel; or one of the 10 built-in
+  avatars. Persistence is the program's own storage on the
+  owner's device (keys "ssdoober.tricorder.v15" /
+  "ssdoober.tricorder.v151") — nothing leaves the device.
+THE AVATAR SET — pictures/avatars/ (10 files + CREDITS.txt),
+  gathered through Captain Rick's Navigational Chart under a
+  strict license gate (CC0 / public domain only):
+    01 Moonwalker (Gold Visor) — NASA Apollo 11 photo
+       AS11-40-5903 (Aldrin, by Armstrong) — Public Domain
+       (PD-USGov-NASA), via Wikimedia Commons.
+    02 Robot Crew (Robonaut 2) — NASA photo JSC2009-E-155300
+       (Markowitz) — Public Domain (PD-USGov-NASA).
+    03 Alien Portrait — pauliuw, OpenGameArt — CC0.
+    04 Reticulan (Grey Alien) — surt, OpenGameArt — CC0.
+    05 Spacewalk Helmet — FreeSVG #16016 — Public Domain/CC0.
+    06 Spaceboy Helmet — FreeSVG #148363 — Public Domain/CC0.
+    07 Space Armor Astronaut — FreeSVG #16021 — PD/CC0.
+    08 Astronaut (Line Art) — FreeSVG #68659 — PD/CC0.
+    09 Sci-Fi Soldier — OpenGameArt — CC0.
+    10 Pixel Astronaut — Nathan_4312, OpenGameArt — used
+       under the item's CC0 option.
+  Rejected at the gate (in CREDITS.txt): CC-BY-SA/GPL
+  portrait series; one set with an unclear grant. No other
+  show's designs or marks anywhere.
+
+
+================================================================
+11. METERS, GAUGES AND ICONS — THE OPEN SHELF, HONESTLY
+================================================================
+The v1.5.1/add-on sweeps worked GitHub and SourceForge
+  (through the Chart, per Rick's standing rule) — the full
+  catalog is tricorder-addon-catalog.txt (19 finds, 16
+  shippable). What this instrument actually rides on:
+  * web-audio-peak-meter (Evan Sonderegger, GitHub, MIT) —
+    the reference convention for peak-hold/decay behavior.
+    Our PeakMeter is AARPOTECH's own code written to that
+    convention, in the style of Rick's own Original Peak
+    Meter ($18, live on Gumroad).
+  * canvas-gauges (Mikhus, MIT) and gauge.js (bernii, MIT) —
+    consulted as gauge-design references; not embedded.
+  * Open Icon Library (SourceForge, 10,000+ icons) — dug
+    through; its licenses are PER-ICON mixed (PD/CC/GPL/
+    LGPL in one pack), so no icon was embedded without a
+    per-file read; the panel's glyphs are its own in-code
+    shapes.
+  * SourceForge's meter shelf (CSA Plugins, FreeLCS, Peace)
+    — GPL desktop software: run-only reference, never
+    embedded in a sold product. Nothing taken.
+  * Bridge-station player references: Plyr (GitHub, MIT),
+    Video.js (Apache-2.0), OpenPlayerJS (GitHub, MIT) — all
+    license-clean, none embedded: a framework would outweigh
+    one 15-second in-frame clip. The station is our own code
+    in the panel's pattern (native HTML5 <video>).
+BOTTOM LINE, PLAIN: every component in the program is
+  AARPOTECH's own code, with the best open work as material
+  and map — Rick's doctrine.
+
+
+================================================================
+12. THE NAME AND WORD SOURCES — SHARED WITH THE FLEET
+================================================================
+The Tricorder carries no name bank of her own (that is the
+Ghost Detector's Book of Names, a separate instrument). What
+the fleet shares, for the record: the Detector's rolls are
+U.S. federal public domain — the Social Security
+Administration's given-name rolls (1880–present; 100,364
+names) and the Census Bureau's 2010 surname file (162,253
+surnames) — reached via GitHub mirrors after ssa.gov and
+census.gov refused this machine at their CDN edge (HTTP
+403), and verified against the publishers' own figures
+before use. The deceased are reached by LINK, never stored:
+FamilySearch, Find a Grave, BillionGraves, the U.S.
+National Archives Catalog, Chronicling America — each
+verified live on 2026-12-23. The Ghost Detector's own data
+background rides in her own package.
+
+
+================================================================
+13. SENSORS — REAL WHERE THE PHONE HAS THEM
+================================================================
+EMF: Generic Sensor Magnetometer (real µT + sweep graph).
+Sound: microphone via getUserMedia + AnalyserNode (relative
+  dB). Light: AmbientLightSensor where exposed, else a
+  camera-brightness estimate labeled ESTIMATE. Motion:
+  DeviceMotion (iOS permission on the Captain's tap).
+  Wi-Fi: the real connection (navigator.connection —
+  effective type, downlink estimate, online state); a web
+  page cannot list nearby networks, so the "nearby networks"
+  sweep is three invented ship networks labeled SIMULATED.
+Packet log: the tricorder's OWN traffic only (her fetches
+  via a logging wrapper + PerformanceObserver), labeled.
+RADIATION and OXYGEN: no phone carries those sensors —
+  SIMULATED scans, banner-labeled on the screen itself,
+  playing in the normal background band / at Earth's 20.9%.
+Where a browser exposes no magnetometer (iPhone Safari),
+  the screen says so plainly and invents nothing.
+
+
+================================================================
+14. LOCATION
+================================================================
+One location system for the whole ship: the LOCATION button
+asks the device's location (the permission prompt is the
+user's own tap); reverse-geocoded free via OpenStreetMap
+Nominatim (BigDataCloud's client API as fallback — verified
+live: the home coordinates answer "Lansing, Ingham County,
+Michigan"). The ZIP box is the manual override. Default
+until set: home — Holt/Lansing, Michigan 48842. Radar,
+environment, weather and the scanner directory key to it.
+
+
+================================================================
+15. THE BENCHMARK RECORD AND BUILD NOTES
+================================================================
+BENCHMARK.txt — the full every-button benchmark of the
+  shipped build (33/33 panel checks, 6/6 Python server
+  endpoints, 2 radios audio-verified, directories stated).
+PREVIEW-NOTES.txt — the v1.5 personalization build record
+  (29/29 harness checks).
+PREVIEW-NOTES-151.txt — the v1.5.1 build record (63/63),
+  the consolidation compile record (Stan 1000 + transporter
+  harnesses 30/30 and 20/20) and the Bridge Station addendum
+  (18/18 + 30/30 regression).
+BUILD-NOTES.txt — how she was built and verified, order by
+  order.
+THE v1.6.2 RELEASE — BENCHMARK.txt leads with the stable
+  release benchmark: 99 checks passed, 0 failed (boot/stamps,
+  all 24 tools exercised, Stan 1000, systems, comms array,
+  deck scanner, local radar, transporter 24/24, bridge
+  station, Safari section, desktop/Windows checks). The
+  harness that ran it rides in the package, readable and
+  re-runnable: benchmark-harness-v162.js. RELEASE-NOTES-162.txt
+  carries what 1.6.2 holds and how she was checked.
+
+
+================================================================
+16. LICENSE FOR THE PACKAGE ITSELF
+================================================================
+LICENSE.txt — the AARPOTECH Attribution License rides in
+  the package and on everything the merged code touches.
+  The full code ships inside the package, readable and
+  editable (house code rule — no black boxes). Access is
+  Rick's model: buyers (full code with purchase),
+  ADMINISTRATION (Rick), and the program itself. The full
+  build lives in the PRIVATE repo aarpotech1/
+  captain-ricks-tricorder; the public demo repo is
+  aspects-only.
+
+— End of data background —
