@@ -1,0 +1,87 @@
+CODE MAP — CAPTAIN RICK'S PERSONAL TRICORDER, TRICORDER 2.0
+=============================================================
+For the next coder: what every piece of code in this build is, where
+it plugs in, and how the build assembles. Nothing here is minified or
+black-box. The whole work is licensed to Rick / AARPOTECH — see
+LICENSE-AARPOTECH.txt in credits/. Free components keep their own
+licenses, also in credits/.
+
+THE BUILD, IN ONE BREATH
+  The owner opens the package; install_tricorder.py reads manifest.json,
+  pulls ONE zip (the base — her core tenth) down its reference, unzips
+  and installs it in one motion with the program's own zip engine, and
+  verifies every file against the manifest. Then the UPDATE RITE: the
+  build looks down its update links (the look always happens) and, per
+  the owner's AUTO/MANUAL choice, downloads the 90% — the high-end
+  world — and unpacks it into her home. Then she stands complete.
+
+HER FACE AND BRAIN (base install)
+  tricorder-panel.html ....... her whole face and most of her logic:
+      one HTML file — decks, tools, Stan's station lines, the space
+      simulation, the watches, the stability system. Grafted for this
+      build by source/graft_panel.py (additive only).
+  stanley-brain.js ........... Stan 1000's bank — his knowledge aboard.
+      The chat bot is OUT (Captain's order); the bank powers her
+      lookups (stanleyAnswer in the panel) and his scripted lines.
+  planet-data.js / planet_database.json ... her 19 worlds (NASA data).
+  tricorder.py, tricorder_scans.py, tricorder_wifi.py ... her Python
+      device roads — wifi is the desktop sniffer (netsh/nmcli/airport).
+
+THE INSTALLER (package root)
+  install_tricorder.py ....... the micro installer (see its header —
+      the Captain's install doctrine, in his words).
+  build_manifest.py .......... the house tool that builds manifests of
+      this shape (the original stable-line manifest builder).
+  install.sh / install.bat ... one-line doors into the installer.
+
+THE 3D ENGINE PIECES (source/engine/)
+  spaceview.py ............... her 3D world views (Panda3D scenes:
+      the viewscreen worlds, the ship, the planet stage).
+  geom.py .................... her geometry makers (spheres, hulls,
+      rings — the primitives her worlds are built from).
+  textures.py ................ her procedural textures (Earth, sky,
+      glow, the peace insignia) drawn in pure Python.
+
+THE BUILD SCRIPTS (source/)
+  graft_panel.py ............. the high-end grafts onto the panel.
+  graft5_rewrite.py .......... THE 1.7 REWRITE grafts: Lucide icons
+      on every tool; the SOUND graft (every control sounds); the
+      meter graft (every meter a DIAL + GYR LAMP + band SOUND);
+      the WebGL2 graph layer (WebGPU detected and named; Canvas 2D
+      the honest fallback); and THE MENU TREE (INDEX > PLACES >
+      sub-menus > screens, grouped by place; BACK climbs one level).
+  uninstall_tricorder.py ..... the house UNINSTALLER — the install's
+      pair: removes the build and purges its leftovers, by name.
+  engine-core/door_godot.gd .. the GODOT door of the shared scene
+      (GDScript) — the Tricorder's engine is Godot 4.8.
+  graft4_windows.py .......... the windows & menus law: every
+      instrument its own window, its own graph, its own meters.
+  graft3_bt_load.py .......... Captain Rick's Bandwidth Tester (BT)
+      panel + the load meters.
+  engine-core/ ............... THE ENGINE CORE: tricorder_engine.py
+      (the shared heart), scene-earth-orbit.json (one scene, both
+      doors), door_panda.py + door_webgl.js (the two doors, proven
+      against each other: identical frame state, star for star).
+  graft2_interface.py ........ the 1.7 interface: the handheld form,
+      the application screens + side rail + index, the circuit checker.
+  build_highend.py ........... THIS build: assembles the shelves, the
+      split, the zips, the manifest.
+  render_highend.py .......... the first still-render pass.
+  render_fix.py .............. the judged fix pass (black space, framed
+      worlds, Saturn's rings) — the stills that ship came from here.
+  render_loops.py ............ the turning-world loops (frames -> mp4).
+
+HER GRAPHICS STAGE (updates/, after install)
+  webgl-stage/ ............... the Godot WebGL stage for the SPACE
+      deck, staged as an update (MERGE-NOTES.txt inside it says how
+      it plugs in).
+
+THE REST OF HER
+  sounds/ .................... her synthesized sounds (make_sounds.py
+      in the Tricorder's own papers regenerates them).
+  sound-library/ ............. CC0 sci-fi sounds + ambience (credits/).
+  textures-library/ .......... CC0 surface maps (credits/).
+  viewscreen/, planets/ ...... her rendered worlds (stills + loops).
+  pictures/, fonts/ .......... her portraits/posters/avatars; her
+      embedded faces (full set after the update).
+  source/, credits/ .......... this code section; the license texts.

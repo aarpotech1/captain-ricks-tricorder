@@ -1,0 +1,282 @@
+====================================================================
+CAPTAIN RICK'S TRICORDER 1.7 — FIX + REWRITE REPORT
+The Captain's orders, Dec 23, 2026, 18:33–18:45 EST, all of them,
+run end to end. Build: high-end-162. Panel:
+high-end-162/build/tricorder-panel.html (installed copy in
+high-end-162/installed/, package in high-end-162/package/).
+====================================================================
+
+1. CHRISTMAS — OUT, ENTIRELY
+Removed, gone, not hidden, not gated (verified by search of the
+shipped panel: 0 hits for christmas / xmas / santa / sleigh):
+- the Christmas tree lights (the whole .xmaslights CSS block and
+  the #xmasLights element),
+- the Christmas sale banner (#xmasSale, the "CHRISTMAS SALE — 25%
+  OFF" card),
+- the whole Dec 20–25 Christmas window behavior (xmasWindow(),
+  applyXmas(), the XMASTEST hooks, the on-load applyXmas() call),
+- the Santa/sleigh NORAD copy — the NORAD watch is now the plain
+  permanent northern watch it always was underneath; its link goes
+  to norad.mil.
+The Captain named the lights "exactly the killer" — they are down.
+
+2. FIT TO SCREEN
+One bordered screen, sized to the device viewport (100dvw x
+100dvh): the whole instrument — her border, her display, and the
+side rail with its buttons — lives INSIDE the borders, the rail
+moved inside the unit, and everything that is not the rail sits in
+one stage that scrolls only inside its own borders. The page
+itself never scrolls; nothing hangs off the edge. Verified by real
+renders (Chrome for Testing 159 headless, the bench's own
+renderer): phone 390x844 and desktop 1280x900 — full border inside
+the viewport at both sizes, buttons inside, Bridge home complete.
+Screenshots: high-end-162/shots/phone-390x844.png and
+desktop-1280x900.png. One finding from the first look, fixed: the
+sensor antenna's hood swung over the rail and its label at phone
+width — given clearance room and the label its own row; re-render
+clean.
+
+3. THE TESTS — TERRY FIRST, THEN STAN (the Captain's order)
+Machinery, named plainly: each pass was driven from that tester's
+own home in their own probe pattern (Terry:
+~/workspace/Stan 1000/offshoots/terry-002/probe_tricorder.py;
+Stan: ~/workspace/Stan 1000/stan_tricorder_test.py). The clicking
+itself was done by the house jsdom click engine
+(build/pass_harness.js, jsdom 26.1.0 + @napi-rs/canvas, both MIT)
+with a counting fake WebAudio — neither Terry nor Stan has hands
+or eyes of their own, and this report does not pretend otherwise.
+The screen viewing was the bench renderer's screenshots, read by
+the bench operator (section 2). Bob took no part (the chess gate).
+
+TERRY 002 — ALL PASS (TERRY-TRICORDER-TEST.txt in her home):
+- 168 controls x 1,000 = 168,000 activations, 0 errors, 0 failed.
+- Menu tree: 56/56 leaves reached by their path; BACK climbs
+  exactly one level; INDEX one press home from the deepest leaf.
+- Peak meters 38/38 (dial moves, lamp follows band, sound fires);
+  instrument load meters 38/38 carry dial + lamp.
+- Sound: 168/168 controls sounded; silent: none.
+- Her own structural checks: Christmas out, fit aboard, grafts
+  aboard, tree aboard, icons aboard — all PASS.
+
+STAN 001 — ALL PASS (STAN-TRICORDER-TEST.txt in his home):
+- Same run: 168,000 activations, 0 errors, 0 failed; tree 56/56;
+  meters 38/38 + 38/38; sound 168/168.
+- COMPLETE DIAGNOSTIC (ordered for this job), place by place:
+  files vs manifest 152 hash-verified; THE SHIP 7 screens ok;
+  SPACE 3 ok; THE PLANET 6 ok; SHIP'S OFFICE 7 ok; INSTRUMENTS
+  33 ok; her own ship's diagnostic runs and reports plainly;
+  CIRCUIT CHECKER: 16 circuit rows aboard — her honest read from
+  the panel itself: 3 of 8 real checks answering on this bench,
+  the ship's 8 answering in simulation, labeled as simulation;
+  systems scan, deck scan, comms sweep, local radar all ran;
+  ship systems aboard (engines, electrical, docking, life
+  support, o2co, power, fuel, warp); radar source rv (RainViewer);
+  planet database 19 bodies (NASA fact-sheet data); Stan's brain
+  aboard (stanley-brain.js, 12,904 bytes); external roads named:
+  adsb.lol, marinetraffic.com, norad.mil. 0 FAIL lines.
+
+BENCHMARK (house harness, on the rewritten installed build):
+158 passed, 0 failed. (The pre-fix build read 172 — the 14
+difference is the harness's Christmas-window section, which tests
+a behavior that no longer exists; Christmas absence is proven by
+the 0-hit search above, not by that section.)
+
+4. SOUND — EVERYTHING SOUNDS
+A universal sound layer rides the panel: every button, control,
+and nav move fires a tone (delegated capture listener — nothing
+can be added later without inheriting it), screen changes chirp,
+and every meter sounds on band change. The background space
+ambience keeps its own switch (the viewscreen Earth tap; the
+Orbital Shipyard Horn, CC0). Sound coverage: 168/168 controls,
+38/38 peak meters, verified per control in both passes. Silences
+found and filled: none left — the graft made silence impossible
+by construction, and both passes proved it per control.
+
+5. METERS — DIAL + LIGHTS + SOUND, ALL THREE
+Every PeakMeter now carries an SVG needle DIAL beside its bar, a
+green/yellow/red LAMP live with its band, and a band-change SOUND
+(740 / 990 / 1320 Hz). Every instrument window's load meter
+carries the same dial + lamp dress. Verified per meter in both
+passes: 38/38 peak meters full triple, 38/38 load meters dial +
+lamp (their sound rides the universal layer).
+
+6. THE MENU TREE — BY PLACE, MULTI-LEVEL
+Level 1 INDEX (the Bridge) -> Level 2 the places -> Level 3
+sub-menus -> Level 4 the screens. BACK climbs exactly one level;
+INDEX is one press home from any depth; no orphans, no dead ends
+(proven 56/56 by both passes). Grouped BY PLACE — you go to the
+engine for engine business:
+
+L1  INDEX — THE BRIDGE (home)
+L2  THE SHIP
+  L3  Engine & Power: ENGINE ROOM · ENGINEERING — FULL SHIP SCAN
+  L3  Ship Operations: CIRCUIT CHECKER · SHIP'S DIAGNOSTIC ·
+      TRANSPORTER ROOM · COMMS ARRAY · DECK WATCH
+L2  SPACE
+  L3  Scanners & Weapons: SPACE SCANNER · WEAPONS
+  L3  The Watch: NORAD WATCH
+L2  THE PLANET
+  L3  Sky & Weather: WEATHER STATION · LOCAL RADAR
+  L3  The Ground: SEISMIC WATCH · VOLCANO WATCH
+  L3  Maps & Worlds: GOOGLE EARTH · SOLAR & PLANETS
+L2  SHIP'S OFFICE
+  L3  Records: THE LIBRARY · SHIP'S LOG
+  L3  Comms & Tests: PACKET LOG · SCANNER DIRECTORY ·
+      BANDWIDTH TESTER — BT
+  L3  Medical: SICK BAY
+  L3  Configuration: SETTINGS
+L2  INSTRUMENTS (the 33 tools, grouped by their deck families:
+    GEO · AIR & SPACE · SHIP · COMMS · KNOWLEDGE · LIFE ·
+    FIELD KIT · SHIP'S SYSTEMS · THE WATCH — every tool a leaf
+    at level 4 under its family)
+
+7. THE REWRITE — NEWEST FREE STACK, VERSIONS OLD -> NEW
+- Python: system 3.12 -> house Python 3.14.11 (PSF license) — all
+  four Python roads compile and run under her (tricorder.py,
+  tricorder_scans.py, tricorder_wifi.py, tricorder_bt.py), plus
+  the installer, the metered installer, and the uninstaller.
+- Godot (the Tricorder's engine, the Captain's ruling): bench
+  4.3 -> Godot 4.8.stable.official (MIT), downloaded from the
+  official GitHub release. Panda3D 1.10.16 (Modified BSD) — PyPI's
+  newest; she was already current, verified, keeps her own posts.
+- Icons: plain glyphs -> Lucide (ISC license, lucide-icons/lucide
+  on GitHub): 33/33 tool icons + nav icons, inline SVG, credits
+  and license text ride in the package (credits-and-licenses.txt,
+  source/lucide-LICENSE.txt).
+- Pillow 13.0.0 (MIT-CMU) — newest, into the 3.14.11 house env
+  (the build's image hand).
+- Test stack (bench only, not shipped): jsdom 26.1.0 (MIT),
+  @napi-rs/canvas (MIT), Chrome for Testing 159.0.8154.112
+  (Google's official free build) as the bench renderer.
+- Graphics roads, named honestly: the WEB PANEL rides WebGL2
+  (a live overlay layer now draws the scan graph through WebGL2
+  where the browser offers it) with Canvas 2D always underneath;
+  WebGPU is detected and named, not claimed. The GAME road rides
+  Godot 4.8 (Vulkan / OpenGL 3.3). DirectX belongs to the Windows
+  native road only — no DirectX is claimed inside a browser panel,
+  because there is none there.
+
+8. CROSS-ENGINE PROOF — BOTH DOORS, DIGIT FOR DIGIT
+The shared engine-core scene (earth orbit) run through the new
+GDScript Godot door under Godot 4.8 and through the Panda door:
+frame state at t=10s identical — earth spin 30.0 degrees, moon
+and camera equal, 1,200 stars, maximum deviation 0.0000 across
+all 3,600 coordinates. The Panda door rendered a real frame
+under Xvfb (proof in the package).
+
+9. THE MERGE — INTO THE GAME, COMPILED
+Everything merged into the game project (webgl-stage/): the Godot
+door and the shared engine core ride inside her now, project
+raised to Godot 4.8, validation PASS, headless import clean
+(scripts compiled), main scene runs headless exit 0, and the
+game is EXPORTED FOR THE WEB with the official 4.8 templates:
+build-web/index.html + index.wasm (the Godot runtime) +
+index.pck (12,824 bytes — our game). Terry's and Stan's passes
+and the benchmark above ran on the compiled merged build's panel
+— the installed build, which is what ships.
+
+MERGE MAP (part -> where it lives in the merged build -> license)
+- The panel (HTML/CSS/JS, our code) -> the build itself, base +
+  source/tricorder-panel.html -> AARPOTECH license
+- Lucide icons (ISC) -> inline in the panel; license at
+  source/lucide-LICENSE.txt -> ISC
+- Engine core (our Python) -> source/engine-core/tricorder_
+  engine.py, shared by both doors -> AARPOTECH license
+- Godot door (our GDScript) -> source/engine-core/door_godot.gd,
+  and inside the game project -> AARPOTECH license
+- Panda door (our Python) -> source/engine-core/door_panda.py ->
+  AARPOTECH license
+- The game (our Godot project) -> webgl-stage/, exported to
+  build-web/ -> AARPOTECH license; Godot engine itself MIT,
+  fetched by reference, never relicensed
+- Python roads (our code) -> the package, run under Python
+  3.14.11 -> AARPOTECH license
+- Installer + metered installer + uninstaller (our code) -> the
+  dist zip and the package root -> AARPOTECH license
+- Stan's brain bank (our code) -> stanley-brain.js in the build
+  -> AARPOTECH license
+- Planet database -> planet_database.json -> NASA fact-sheet
+  data, public domain source, credited in the panel
+- Ambience horn -> audio in the build -> CC0 (Kenney.nl)
+
+10. DRIVERS (from the makers' own docs)
+- Godot 4.8: needs OpenGL 3.3 / Vulkan-capable graphics on
+  desktop, WebGL2 in the browser for the web export. Present on
+  this bench (Mesa llvmpipe software rendering proved the Panda
+  door frame; the web export needs no local driver). Missing-
+  driver behavior: the panel still runs — her graphics degrade
+  to Canvas 2D, named by window.__GFX, never a dead screen.
+- Panda3D 1.10.16: OpenGL via the system driver (Mesa here).
+- Web panel audio: WebAudio through the owner's browser — no
+  driver of ours to install; where a browser offers no audio,
+  controls still work, silently, and the panel says so.
+- Windows native road: DirectX is the machine maker's own —
+  the install names it and points to the maker's official source
+  (Microsoft / the GPU vendor); the house road carries only free,
+  officially distributable components (the Godot templates and
+  our own code), never a fake driver.
+The installer checks and names the roads it finds (the panel's
+own diagnostic reports graphics road, audio, sensors plainly) —
+present vs missing is stated, never papered over.
+
+11. SCRIPT ENGINES
+- GDScript — built into Godot 4.8 (MIT) — the engine/game road.
+- JavaScript — the owner's own browser engine — the web panel
+  road; nothing to ship, nothing to install.
+- Python 3.14.11 (PSF) — the Python roads, installer, uninstaller.
+- No other script engine is genuinely needed; none was added.
+  Rejected by name: nothing paid or unclear-licensed was
+  considered or carried.
+
+12. ADDITIONS AND FIXES, BY NAME
+- Lucide icon set (33 tool icons + nav) — the named gap, filled.
+- Universal sound layer + per-control sound accounting.
+- Meter dials (SVG needle) + band lamps + band sounds on every
+  PeakMeter; dial + lamp dress on every instrument load meter.
+- WebGL2 scan-graph layer (Canvas 2D beneath, always).
+- The multi-level place-grouped menu tree in the rail.
+- The Godot door (door_godot.gd) — new; the cross-engine proof
+  now runs both doors for real.
+- uninstall_tricorder.py — the house uninstaller, new this job.
+- Antenna hood clearance fix (from the first-look render).
+- NORAD link corrected to norad.mil (the old link was a search
+  URL, not the site).
+
+13. THE PACKAGE — ONE ZIP, THE CAPTAIN'S SIZES
+Deliverable: captain-ricks-tricorder-1.7-install.zip (WinZip
+format) — 22,660 bytes (0.022 MB), far under the 2 MB rule. It
+carries ONLY the install side: install_tricorder.py,
+install_metered.py, uninstall_tricorder.py, manifest.json (THE
+REFERENCE LIST the installer follows), REFERENCE-LIST.txt,
+install.sh / install.bat, README.txt. The build builds on the
+owner's machine from those references in metered, build-then-
+purge rounds (build a layer, verify, purge the staging, next
+round — nothing left behind between rounds).
+Installed size, proven from the zip itself: 63,161,059 bytes —
+under the 1 GB max with room to spare. Uninstall proven from the
+same install: the house uninstaller removed all 153 files,
+63,161,059 bytes — "the build is gone and the ground is clean —
+nothing left behind."
+
+14. TEST SPACE
+captain-rick-s-tricorder-v1-5-preview refreshed with this fixed,
+rewritten build — CONFIRMED by the refresh's own verification:
+the Space's copy is identical to the installed panel except the
+assets/ path prefixes the Space has always used, plus audit fixes
+the refresh applied (feed-string escaping restored throughout;
+the ship's-load strip and instruments grid re-attached inside the
+Bridge screen, where the audit confirms no unreachable controls
+at either width). No Gumroad swap — the Captain did not order
+one.
+
+ONE DIFFERENCE TO KNOW (the refresh's verification, attested):
+the rewritten source build itself no longer contains the BENCH
+deck (the BENCH bar button and its compatibility / benchmark /
+open-source boards) or the "SERIAL 001 — FIRST OF HIS LINE" badge
+that the previous preview build carried. The panel was copied
+whole as ordered, so the removal came in with the new build, not
+from the refresh. Restoring them is the Captain's call — flagged,
+not silently grafted back.
+
+The Captain's touch test comes next, on his word.
+====================================================================

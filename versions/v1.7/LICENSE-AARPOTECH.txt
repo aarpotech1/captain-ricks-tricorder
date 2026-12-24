@@ -1,0 +1,28 @@
+THE CODE IN THIS PACKAGE — LICENSE AND OWNERSHIP
+==================================================
+This build of Captain Rick's Personal Tricorder — its panel, its
+installer, its engine pieces, its build scripts, its rendered worlds,
+and this code section — is the work of AARPOTECH and is
+
+    LICENSED TO RICK / AARPOTECH, ITS OWNER.
+
+Another coder uses this code under his license and his terms: the
+AARPOTECH Attribution License (LICENSE.txt, riding in the build),
+whose heart is the Name Clause — the name AARPOTECH rides on the
+work permanently, and every use carries the credit, visibly and
+unaltered:
+
+    "Captain Rick's Personal Tricorder, by AARPOTECH"
+
+Third-party free components aboard keep their own license notices,
+which ride in credits/ beside this file. Their terms do not dilute
+the ownership of the whole: his name is on the work, their credits
+are in the credits, exactly as this house has always stamped it.
+
+Access is the house model, as always: the people who buy the
+program, ADMINISTRATION (Rick is administration), and the program
+itself. This package is private and store-routed; the code is not
+public and not actionable by the public.
+
+Inventor: AARPOTECH, Lansing, Michigan (est. 2002)
+Recorded: December 23, 2026

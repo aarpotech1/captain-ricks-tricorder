@@ -1,0 +1,27 @@
+CAPTAIN RICK'S PERSONAL TRICORDER — TRICORDER 2.0
+====================================================
+The 1.6.2 face carrying the 1.6.6 build — the transporter and the crew
+whole — dressed high-end at the Captain's order, Dec 23, 2026:
+
+  * BEST GRAPHICS — her worlds are real 3D, modeled and lit in Python
+    (Panda3D): the VIEWSCREEN in the SPACE deck runs Earth and Saturn
+    TURNING (motion and depth — his "4D"), the Moon in her real skin,
+    and every ORBIT card wears its world, rendered aboard. Skins: the
+    three.js Earth/Moon textures (MIT) and CC0 surface maps.
+  * BEST FONTS — Orbitron, Rajdhani, Share Tech Mono, Michroma
+    (SIL OFL 1.1), embedded by the build, never assumed on the machine.
+  * BEST SOUND — her own synthesized sounds, plus a CC0 sound library
+    (OpenAssets, Ant Games) and the Orbital Shipyard Horn ambience
+    behind the viewscreen (tap the Earth screen — its own switch).
+  * TRAFFIC — aircraft by the live ADS-B data road (adsb.lol, ODbL;
+    its CORS wall named on the face), boats by the live vessel-map
+    link road (MarineTraffic). Radar: NWS + RainViewer, as built.
+  * STAN — his brain rides aboard in full; THE CHAT BOT IS OUT, by the
+    Captain's order. His scripted station lines stay.
+  * THE SPLIT — 10% base install, 90% as the update on the build,
+    per the Captain's install doctrine: install, then the build looks
+    for its updates down their links and downloads them. The numbers
+    are in manifest.json and the install report, stated honest.
+  * THE CODE — her complete readable source rides in source/ with
+    CODE-MAP.txt. Licensed to Rick / AARPOTECH (LICENSE-AARPOTECH.txt);
+    free components keep their own licenses in credits/.

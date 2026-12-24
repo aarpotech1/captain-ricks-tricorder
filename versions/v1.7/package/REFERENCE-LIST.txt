@@ -1,0 +1,10 @@
+CAPTAIN RICK'S TRICORDER 1.7 — THE REFERENCE LIST (manifest.json)
+The installer follows this list: it fetches the base bundle down its
+reference, verifies every file's SHA-256, and builds the Tricorder on
+the owner's machine in metered, build-then-purge rounds.
+
+Base bundle reference: file:///home/hatch/workspace/captain-ricks-tricorder/high-end-162/package/bundle/tricorder-build.zip
+Base bundle: 6075765 bytes (zip), 6687688 bytes opened (10.6%)
+Update world opened: 56470531 bytes (89.4%)
+Total opened on the owner's machine: 63158219 bytes
+Components verified one by one: 152

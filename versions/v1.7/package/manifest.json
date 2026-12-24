@@ -1,0 +1,889 @@
+{
+  "product": "Captain Rick's Personal Tricorder \u2014 1.7 TEST (the new interface)",
+  "line": "1.7 TEST \u2014 the high-end build with the NEW INTERFACE (application screens, the ship's stations, the circuit checker), delivered as an UPDATE on the ladder on the road to 2.0: the Captain's split: 10% base install, 90% as the update on the build.",
+  "builder": "AARPOTECH",
+  "bundle": {
+    "reference": "file:///home/hatch/workspace/captain-ricks-tricorder/high-end-162/package/bundle/tricorder-build.zip",
+    "size": 6075765,
+    "sha256": "d2fb3e945c6e4ea74d8c670bcba8dbf833c3253c38f98d9a801cd5f40c28705f",
+    "engine": "The program's own zip engine \u2014 Python's zipfile machinery, built into the installer."
+  },
+  "split": {
+    "base_opened_bytes": 6687688,
+    "base_percent": 10.6,
+    "update_opened_bytes": 56470531,
+    "update_percent": 89.4
+  },
+  "sizes": {
+    "components_count": 27,
+    "opened_bytes": 63158219,
+    "doctrine": "The DOWNLOAD stays micro (installer + manifest). The base is her core tenth; the other nine-tenths ride the update and download onto the build after install. Opened, she may run to a gigabyte and beyond \u2014 the bloat is expected, named, never hidden."
+  },
+  "components": [
+    {
+      "name": "CODE-MAP.txt",
+      "size": 4924,
+      "sha256": "6420eea0116461ce7baeb3fc4e35d457b86fd6f7d416a0e8cab5d089bf6282c6",
+      "kind": "core",
+      "core": true,
+      "purpose": "core"
+    },
+    {
+      "name": "LICENSE.txt",
+      "size": 1769,
+      "sha256": "fb1f49e8ff137947ea14407b1ed08721f406b10b5dfd99281ae1a927c4fbec54",
+      "kind": "core",
+      "core": true,
+      "purpose": "core"
+    },
+    {
+      "name": "README.txt",
+      "size": 7518,
+      "sha256": "0a91fb736d025cc28311d0687ac0cb26e9d6e3fd8deb61dadb264e756446a7d9",
+      "kind": "core",
+      "core": true,
+      "purpose": "core"
+    },
+    {
+      "name": "tricorder.py",
+      "size": 6166,
+      "sha256": "e21c1dc362ecf2c834d451a5ed31ad49f8edfe95a251cb78fb359ac335b914d1",
+      "kind": "device-road",
+      "core": true,
+      "purpose": "device-road"
+    },
+    {
+      "name": "tricorder_scans.py",
+      "size": 5299,
+      "sha256": "5843e6bc6efad1d0f9bf7aa8c643e60114609ff15b1ab8c8d330b4e85d859417",
+      "kind": "device-road",
+      "core": true,
+      "purpose": "device-road"
+    },
+    {
+      "name": "version.json",
+      "size": 384,
+      "sha256": "37f59f0f3f0cc2070d71a7035fb71266da06e535056d0c1eb859f459759f6d65",
+      "kind": "core",
+      "core": true,
+      "purpose": "core"
+    },
+    {
+      "name": "HIGHEND-NOTES.txt",
+      "size": 1732,
+      "sha256": "4f5d33c22533ba15285f6f093c6ea49056883d52a339a4259d61b5cb1e020f48",
+      "kind": "record",
+      "core": false,
+      "purpose": "record"
+    },
+    {
+      "name": "bridge-captain-15s.mp4",
+      "size": 4736039,
+      "sha256": "729147b69910ba5e197edd11f6ba1cafd0c558c5a469149bf41dc7e475b9993c",
+      "kind": "film",
+      "core": false,
+      "purpose": "film"
+    },
+    {
+      "name": "bridge-captain-face.jpg",
+      "size": 61137,
+      "sha256": "0bc502c515d3c45ed08a8fc26b0ace7efd86c91d6941f86b69a8a0c5be1e6524",
+      "kind": "record",
+      "core": false,
+      "purpose": "record"
+    },
+    {
+      "name": "fonts/orbitron.ttf",
+      "size": 38576,
+      "sha256": "f42db2dd16e642258e35782916eceb1dcdbea06fb958d77ad71dc5963587e8fd",
+      "kind": "record",
+      "core": false,
+      "purpose": "record"
+    },
+    {
+      "name": "fonts/rajdhani-semibold.ttf",
+      "size": 390340,
+      "sha256": "94bbd25a18ca665999feb05a537de9fd2b860dcfb78bbe9ca00270825bf235da",
+      "kind": "record",
+      "core": false,
+      "purpose": "record"
+    },
+    {
+      "name": "fonts/sharetechmono.ttf",
+      "size": 43272,
+      "sha256": "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677",
+      "kind": "record",
+      "core": false,
+      "purpose": "record"
+    },
+    {
+      "name": "planet-data.js",
+      "size": 20254,
+      "sha256": "db1b6f351ea34313db7cfaa2ed032cde5b3a32998a74565e1eceebcba49011a4",
+      "kind": "data",
+      "core": false,
+      "purpose": "data"
+    },
+    {
+      "name": "planet_database.json",
+      "size": 19070,
+      "sha256": "038e3cef11da501dac17c18ad7715bbd188b0a1cd6009a422a4b0633cf232e00",
+      "kind": "data",
+      "core": false,
+      "purpose": "data"
+    },
+    {
+      "name": "sounds/beep.wav",
+      "size": 4012,
+      "sha256": "2868edb597c61d0129e3d19455a666dbf2188f463c802dbd4da39f5e11a6ad64",
+      "kind": "sound",
+      "core": false,
+      "purpose": "sound"
+    },
+    {
+      "name": "sounds/chirp.wav",
+      "size": 12392,
+      "sha256": "2ea844277ddab0037678b4033672a5e145f8da23c473f61bc8f03519c2b47e67",
+      "kind": "sound",
+      "core": false,
+      "purpose": "sound"
+    },
+    {
+      "name": "sounds/lid_whir.wav",
+      "size": 22094,
+      "sha256": "86b05eb059e3adea66b511cb80816563f953102ea05ee03f438f3f3bd824cddc",
+      "kind": "sound",
+      "core": false,
+      "purpose": "sound"
+    },
+    {
+      "name": "sounds/radio_static.wav",
+      "size": 26504,
+      "sha256": "80deca728d70a376bf3aad50c6a3659b0ad5186db2bfa3de2224e008058047f1",
+      "kind": "sound",
+      "core": false,
+      "purpose": "sound"
+    },
+    {
+      "name": "sounds/scan_warble.wav",
+      "size": 88244,
+      "sha256": "db80b92f05322dd670106e190f1cf6aafe871237312b994c35525d604d57843c",
+      "kind": "sound",
+      "core": false,
+      "purpose": "sound"
+    },
+    {
+      "name": "sounds/sweep_off.wav",
+      "size": 39734,
+      "sha256": "5cebbb17507b6b2cf5818e68881ca7c85901671eea001881aaec4fe3807ef834",
+      "kind": "sound",
+      "core": false,
+      "purpose": "sound"
+    },
+    {
+      "name": "sounds/sweep_on.wav",
+      "size": 39734,
+      "sha256": "8e374ae5d92a46852bed747cb6d792defefda9d8216ed95ac75d25ff70a29e12",
+      "kind": "sound",
+      "core": false,
+      "purpose": "sound"
+    },
+    {
+      "name": "sounds/weed_sting.wav",
+      "size": 30912,
+      "sha256": "f48539b166de84a134054f20a359973b7324ae78d799eee4a04e0c338d5db262",
+      "kind": "sound",
+      "core": false,
+      "purpose": "sound"
+    },
+    {
+      "name": "stanley-brain.js",
+      "size": 12906,
+      "sha256": "bddf6ab7d669a2038c8b78327fe02ee08a9c4d62645e7f57c3bd8a302735788d",
+      "kind": "brain",
+      "core": false,
+      "purpose": "brain"
+    },
+    {
+      "name": "tricorder-panel.html",
+      "size": 327372,
+      "sha256": "6a82fc255dc98bd52b53be254d4a8d738a73e15ed72f2d70d37ad7509f6ed94f",
+      "kind": "panel",
+      "core": false,
+      "purpose": "panel"
+    },
+    {
+      "name": "tricorder_bt.py",
+      "size": 3263,
+      "sha256": "9dd69862f3bc600043269cee9ce9c9e6f6a71a68e420d9cd62dd4ddad5a4eaa0",
+      "kind": "record",
+      "core": false,
+      "purpose": "record"
+    },
+    {
+      "name": "tricorder_wifi.py",
+      "size": 5458,
+      "sha256": "28eb5bc19efb3343dbfaa1efde35eb118649c6e01b40aef45302471197243a83",
+      "kind": "record",
+      "core": false,
+      "purpose": "record"
+    },
+    {
+      "name": "warp-out-10s.mp4",
+      "size": 738583,
+      "sha256": "f0bd1b8bf191d8d8390a294290feff37fb9ea7662a055d936ee311c512b44a4a",
+      "kind": "film",
+      "core": false,
+      "purpose": "film"
+    }
+  ],
+  "updates": [
+    {
+      "name": "high-end-world",
+      "title": "The high-end world \u2014 films at full master, her rendered worlds (still + turning), pictures, the full font set, the CC0 libraries, the complete source + credits",
+      "reference": "file:///home/hatch/workspace/captain-ricks-tricorder/high-end-162/package/updates/high-end-world.zip",
+      "size": 50725555,
+      "sha256": "b0e3a49bea3c921352d652d35988f1090d8330931c62259af0b19e3d6d24ad0b",
+      "unpack_into": ".",
+      "components": [
+        {
+          "name": "bridge-captain.jpg",
+          "size": 456092,
+          "sha256": "7d08bb8c8d8964afb95a1812766cd214fbe719882964cb16f15306c5642fed62"
+        },
+        {
+          "name": "credits/CC0-OpenAssets.txt",
+          "size": 7048,
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        },
+        {
+          "name": "credits/CREDITS.txt",
+          "size": 1822,
+          "sha256": "4944a0a4ac02ab4beabf5390d81521c82eb3ca56a3bf633ddfb957f84a0e763b"
+        },
+        {
+          "name": "credits/LICENSE-AARPOTECH.txt",
+          "size": 1255,
+          "sha256": "6f02db14e62b31dec3a7cd33ab547a86535612bc189627b05bfcb9e5005eec4e"
+        },
+        {
+          "name": "credits/LICENSE-lucide.txt",
+          "size": 3208,
+          "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+        },
+        {
+          "name": "credits/LICENSE-threejs.txt",
+          "size": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "name": "credits/OFL-michroma.txt",
+          "size": 4395,
+          "sha256": "33c39ce59a45bfb0dae3280e98bdb46be59d6d68efc62d4dc5fae90a26d2f393"
+        },
+        {
+          "name": "credits/OFL-orbitron.txt",
+          "size": 4426,
+          "sha256": "ab609b0e110d622435ff337cdf233288556e011bbf9bd0550be98846c0630819"
+        },
+        {
+          "name": "credits/OFL-rajdhani.txt",
+          "size": 4373,
+          "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f"
+        },
+        {
+          "name": "credits/OFL-sharetechmono.txt",
+          "size": 4429,
+          "sha256": "9d96f445b6e9c701428811d0177f894874f8d6f07ecc30d568c506542368f3ff"
+        },
+        {
+          "name": "fonts/michroma.ttf",
+          "size": 64344,
+          "sha256": "b62301163788bc5b7f8fcac0b74b184e34e1827e577b499ecb724da065098f87"
+        },
+        {
+          "name": "fonts/rajdhani-bold.ttf",
+          "size": 400680,
+          "sha256": "691470dd3286a14e9677940d0bf75796179841ba5215cbda1a2c8910a3226afd"
+        },
+        {
+          "name": "fonts/rajdhani-medium.ttf",
+          "size": 384348,
+          "sha256": "12ff7dcfe4c206e3875ac53b1762eab57de6a2fa7f5a86c26b97b88d6591eac2"
+        },
+        {
+          "name": "fonts/rajdhani-regular.ttf",
+          "size": 377860,
+          "sha256": "6e1fc228a8318251a6e569502ec57bac1e4656c582f92f59ccecc4688e039b98"
+        },
+        {
+          "name": "pictures/avatars/CREDITS.txt",
+          "size": 3640,
+          "sha256": "39f41ffa2fbbda9dd2df92e0d74d88ce25ccce06d92243502376e1366ce41006"
+        },
+        {
+          "name": "pictures/avatars/avatar-01.jpg",
+          "size": 31580,
+          "sha256": "75b57a71b0ad8a06034e96f5de9f9d8196f75160ad1e7e6a3659c8229a1defdf"
+        },
+        {
+          "name": "pictures/avatars/avatar-02.jpg",
+          "size": 49686,
+          "sha256": "beb07d912eae2567432eb8f7c0f2d1985ac3df51dbbb215d40cb6983222054f1"
+        },
+        {
+          "name": "pictures/avatars/avatar-03.png",
+          "size": 101498,
+          "sha256": "fa4998c67f521f0d9234ed9c6aaed1a106c6a8ee06161b84d6f17f124956257e"
+        },
+        {
+          "name": "pictures/avatars/avatar-04.png",
+          "size": 2975,
+          "sha256": "85cc389fb2a4671d8971044d5a93c5b95de2bb629d880c91930f8ebcbedf7aaf"
+        },
+        {
+          "name": "pictures/avatars/avatar-05.png",
+          "size": 82664,
+          "sha256": "58759feaeb08f54db7b228cf2cc1aea319fd914e283ca0e69e063889fd653388"
+        },
+        {
+          "name": "pictures/avatars/avatar-06.png",
+          "size": 105726,
+          "sha256": "9f442edb108fe4031bc28c686ae3bec5a0ecbf150adf4200e562f14683aa4d1a"
+        },
+        {
+          "name": "pictures/avatars/avatar-07.png",
+          "size": 105110,
+          "sha256": "d2c9b67cdc7f39b359e84434c29243234a7157d99c87e1388ec30369d803c57c"
+        },
+        {
+          "name": "pictures/avatars/avatar-08.png",
+          "size": 159361,
+          "sha256": "3314413cff6f1965a052b3479a645cdc006c46c77dea2ee5bf57a1e171377527"
+        },
+        {
+          "name": "pictures/avatars/avatar-09.jpg",
+          "size": 10231,
+          "sha256": "99ca319d5ede9a0d32144bdde113a25e1e59e6a913855d4186f5606948c3f0b8"
+        },
+        {
+          "name": "pictures/avatars/avatar-10.png",
+          "size": 2280,
+          "sha256": "d36e6869222c2a23dd6825f55b5ffb89238828ba2b3c37a7a5f92a95e627475f"
+        },
+        {
+          "name": "pictures/cover-panel.png",
+          "size": 202690,
+          "sha256": "b496088f71ec8cc7a1aefd63524b7dd136c18dd1e1c216e8426dd56ba3b143ad"
+        },
+        {
+          "name": "pictures/cover-thumb.png",
+          "size": 582768,
+          "sha256": "590bcd5da31ae58a3c96f0def474e8188d39e46600fdccd05f0721d9cb1a4631"
+        },
+        {
+          "name": "pictures/poster-bridge.jpg",
+          "size": 99520,
+          "sha256": "9745fdc26a2b01b3362fceaa93bb052e4b5a73d627217d2821356b822cc005ae"
+        },
+        {
+          "name": "pictures/poster-teleport-captain.jpg",
+          "size": 97249,
+          "sha256": "553af7b5dc43c7d148063caa85fb9174ef69ec06884517a03b18f449fe0322b0"
+        },
+        {
+          "name": "pictures/poster-teleport-crew.jpg",
+          "size": 80745,
+          "sha256": "18a41c47bd4148b91ac2e23f3ce2eb0b00b36c60d73b82b6fa959ea10ed5ea22"
+        },
+        {
+          "name": "planets/ceres.jpg",
+          "size": 96616,
+          "sha256": "5c3d28a30e0587bdc4d5995e032a60a577d76f972b20c77c586d09e4a53dde38"
+        },
+        {
+          "name": "planets/earth.jpg",
+          "size": 97626,
+          "sha256": "4f23a35f52cbd0d717fb626c57251b251b53ec2e5f8857ba49a1a22e2d5e467a"
+        },
+        {
+          "name": "planets/enceladus.jpg",
+          "size": 157267,
+          "sha256": "1b2eb42714eb0e4e70c03468ecb8baac7385b6cc22a736a81080a639b9b96293"
+        },
+        {
+          "name": "planets/eris.jpg",
+          "size": 106027,
+          "sha256": "890fa3074e102ed6ef47b1f593c53dcb905e1def78a8611397d54b4157e87c64"
+        },
+        {
+          "name": "planets/europa.jpg",
+          "size": 105073,
+          "sha256": "6762acf914e9ca4894d8728fed3693df2f3161513fad88c2c24bda8ef9f992a7"
+        },
+        {
+          "name": "planets/ganymede.jpg",
+          "size": 98660,
+          "sha256": "ddc4ec204dcc4ea1fd78076792d1ba22d7f34d4ac9b56806bd3d44f6a669918c"
+        },
+        {
+          "name": "planets/haumea.jpg",
+          "size": 103686,
+          "sha256": "dd317c54a31305b8f5e68b6ba21d2a002ecee6b234c3d5d543733ee411afcbf7"
+        },
+        {
+          "name": "planets/jupiter.jpg",
+          "size": 123366,
+          "sha256": "1572302111c452a6bb213fa9c2a483bed1a80172909a2f7ed0dda75d967a9edd"
+        },
+        {
+          "name": "planets/makemake.jpg",
+          "size": 100352,
+          "sha256": "fe2ee1f1815d0b39542c639a69a9d76811daefcccc9d4d671c463def3b184cd2"
+        },
+        {
+          "name": "planets/mars.jpg",
+          "size": 101534,
+          "sha256": "6da8661a1975f35611d73e81f24857079d1cdd741b22cfacbe907ce48397466e"
+        },
+        {
+          "name": "planets/mercury.jpg",
+          "size": 200458,
+          "sha256": "9e39a421d599461b3407efb16bdd3f383ad5fc511e93574419badd3be8e0dc37"
+        },
+        {
+          "name": "planets/moon.jpg",
+          "size": 241022,
+          "sha256": "94ec80a4a7eef8c53ae50e9dbae7925db26540f6782323a62215f6ffb16e44c2"
+        },
+        {
+          "name": "planets/neptune.jpg",
+          "size": 135357,
+          "sha256": "33cec8eb1ee1c26535961b4f08aafa30f3717bcbefb2e4864a330ae00a5bd91c"
+        },
+        {
+          "name": "planets/pluto.jpg",
+          "size": 118461,
+          "sha256": "a0a1134acb8fa589c74085890d98650dfa71ca91a8fc519471e1aecfd854989e"
+        },
+        {
+          "name": "planets/saturn.jpg",
+          "size": 171029,
+          "sha256": "e6d976221605d0e64aea97436b74f42b5715cc7fdcedce937c7b68497ebdbec2"
+        },
+        {
+          "name": "planets/titan.jpg",
+          "size": 96477,
+          "sha256": "fc209f7c0008068f20af9d1b9a9f62a19f4df5a6f9da08663e7c803212b0ab7e"
+        },
+        {
+          "name": "planets/triton.jpg",
+          "size": 104293,
+          "sha256": "af2001886e0058e2546837bdf42bd76691beb89639fda38c32cff527923c4ace"
+        },
+        {
+          "name": "planets/uranus.jpg",
+          "size": 131591,
+          "sha256": "591e9dc0fca2b1de0043dfe0ca5695463151a55b017014f1a67db1094e5b69ca"
+        },
+        {
+          "name": "planets/venus.jpg",
+          "size": 190705,
+          "sha256": "86913d431e75e82d5eae494fa4f76e9ccfad65e26224ae7ea7e3f65273cda272"
+        },
+        {
+          "name": "schematics/schematic-panel-decks.svg",
+          "size": 8536,
+          "sha256": "4783298715e8df74b50e90b7bfcfea556eb3bd3f56566a90a61166f5bac969ea"
+        },
+        {
+          "name": "schematics/schematic-ss-doober-systems.svg",
+          "size": 7880,
+          "sha256": "52031dec90936d0b9520c7b3653294eaf6cb76ba0b73b4ccbd114a721882fe3e"
+        },
+        {
+          "name": "schematics/schematic-transporter-flow.svg",
+          "size": 7126,
+          "sha256": "f7e816473a41fb2ab01d6023c375c6650eafe208298182947db7b8405b1c5e3c"
+        },
+        {
+          "name": "sound-library/boss-charge.wav",
+          "size": 171636,
+          "sha256": "dfb42eab6f5f94a61e0a032c3287e6d07a1ab6de55e889fd4d84fc620d11d6f9"
+        },
+        {
+          "name": "sound-library/boss-laser.wav",
+          "size": 633092,
+          "sha256": "700f2445ffc21d56c49e728c455e8f7787e22f4def876fff299568e133318ebd"
+        },
+        {
+          "name": "sound-library/boss-phase.wav",
+          "size": 618724,
+          "sha256": "9845bd90c1ca342ea28ec4024b678994b89c187a030b5dc5fed2e93357ab2203"
+        },
+        {
+          "name": "sound-library/boss-roar.wav",
+          "size": 579996,
+          "sha256": "5e2fcde026551f97cfb4f1b006ea6b6090af3c140c89c5ccffc6a9c3425b353f"
+        },
+        {
+          "name": "sound-library/boss-slam.wav",
+          "size": 522396,
+          "sha256": "c97d6fc03c84a67ec07eb812c11f22b3fd667a3cfd0629f892a8db41dd02e500"
+        },
+        {
+          "name": "sound-library/boss-spawn.wav",
+          "size": 672052,
+          "sha256": "4b90038a04d116c24d56f9b2d8597e0d5cbc42b7f64ee2b7d63aa7329f962346"
+        },
+        {
+          "name": "sound-library/cosmic-charge.wav",
+          "size": 586300,
+          "sha256": "ae26cd2afab0bc4a56ba3aeaacdc8c9e535eabac386caf1ae9d85ffb69673108"
+        },
+        {
+          "name": "sound-library/orbital-shipyard-horn.wav",
+          "size": 10368078,
+          "sha256": "625945c55ddf401827effa6c72ffa3cd440b82388282ac2a4bdcf12aea3b7e46"
+        },
+        {
+          "name": "sound-library/shield-break.wav",
+          "size": 339476,
+          "sha256": "323b9bbda61f10adf29a71853e492c98e3eb8db16049003e9c3acdda5c79ec42"
+        },
+        {
+          "name": "sound-library/shield-hit.wav",
+          "size": 360372,
+          "sha256": "e8b8496aa389ad79195bc2b301e361474da04b334c0e2b69647e44772814e6cd"
+        },
+        {
+          "name": "sound-library/shield-up.wav",
+          "size": 446988,
+          "sha256": "0f40d715dd0763e03c5fa3e2d98daaef968a46a3fb8fe307ac5648d0b10b8e1c"
+        },
+        {
+          "name": "sound-library/unlock.wav",
+          "size": 508648,
+          "sha256": "4aafe2d3fd8a1c84b44a44716992c941bf6d84c641378701fb84f678450e1381"
+        },
+        {
+          "name": "source/build_highend.py",
+          "size": 23517,
+          "sha256": "b3eed730d44c39e1a50a5a64fbe790e1d48bf1d96a86daf8f571fb460e44557c"
+        },
+        {
+          "name": "source/engine/geom.py",
+          "size": 5346,
+          "sha256": "fe55edca6532558e9f03e0fcc546753da7fae94dfd8d2b82a40e078a4a4d5861"
+        },
+        {
+          "name": "source/engine/spaceview.py",
+          "size": 12150,
+          "sha256": "af4176fd08330a54e0a475e6342e63eabd6b38fd8262567e47e58de9548bd862"
+        },
+        {
+          "name": "source/engine/textures.py",
+          "size": 8451,
+          "sha256": "191e0d67c84ae53334366ab12c996bff4f5aa56e99947c9d087fda6f5165659b"
+        },
+        {
+          "name": "source/engine-core/door_godot.gd",
+          "size": 2533,
+          "sha256": "40971575afb27508a732c5d1e5496c94b10a878a4aaa15b2977291a6b0b01ac1"
+        },
+        {
+          "name": "source/engine-core/door_panda.py",
+          "size": 2231,
+          "sha256": "3b33054b74a407248cb2d1b7270ce2500b3975464671b357f149095b0b42cc63"
+        },
+        {
+          "name": "source/engine-core/door_webgl.js",
+          "size": 1675,
+          "sha256": "856515ad0386cd13fd5febb8662e002aa15c925b7ce8f8ae73b0c4f2bf8a9b4a"
+        },
+        {
+          "name": "source/engine-core/scene-earth-orbit.json",
+          "size": 1025,
+          "sha256": "b6cc3c40264a5d2615047530ef5bdb36607cf748b33363d86d4ac34024cbff0d"
+        },
+        {
+          "name": "source/engine-core/tricorder_engine.py",
+          "size": 2384,
+          "sha256": "e3f0e43a7eff13d1c56372bdc52e805b4be55bc4b558ba7dca797570065c18fb"
+        },
+        {
+          "name": "source/graft2_interface.py",
+          "size": 24303,
+          "sha256": "75e868a2f5a4de46eee37f9d78646fb404f6c1a73d41f38d258cfb03bcb15de5"
+        },
+        {
+          "name": "source/graft3_bt_load.py",
+          "size": 11425,
+          "sha256": "8c3b537e53387414ea2146e99a2620f653994db0f8c0094766c3dee250b0258e"
+        },
+        {
+          "name": "source/graft4_windows.py",
+          "size": 7529,
+          "sha256": "a9c4b41f55db8cc57326ee5e1dafb1eaec5aa4574aca57b1e9fa9b199992c20f"
+        },
+        {
+          "name": "source/graft5_rewrite.py",
+          "size": 20144,
+          "sha256": "bf545ebdaccfcc1cf2099551fc281403919632b1ba5021a706d58bc265fb2b03"
+        },
+        {
+          "name": "source/graft_panel.py",
+          "size": 10662,
+          "sha256": "5f9f124e833264ab0fdca4b1de00c04905e88dcccc681ad0d72fa8cf381d55f5"
+        },
+        {
+          "name": "source/installer/build_manifest.py",
+          "size": 11158,
+          "sha256": "ddd643fea52795196f1f86b1342f0d6ada352c4bbbc3b43e2d5b6a1b9d346397"
+        },
+        {
+          "name": "source/installer/install_tricorder.py",
+          "size": 14144,
+          "sha256": "939972cca009e8023343b27b7c4e85060989bef579b68c147f6809f372d85f2a"
+        },
+        {
+          "name": "source/render_fix.py",
+          "size": 6038,
+          "sha256": "159f5e73b1b37c83103427b737b0b680afcd64a8690eb6ce295d6479abca82bf"
+        },
+        {
+          "name": "source/render_highend.py",
+          "size": 4743,
+          "sha256": "75c99529aebbb363a6e7ee3dfb97262f1b07cac8b31286204ccae9d72ac80f40"
+        },
+        {
+          "name": "source/render_loops.py",
+          "size": 2725,
+          "sha256": "e1603d95016e859d241bf32a5db44328de43d5ab540ed75fdbd500adb7a830cd"
+        },
+        {
+          "name": "source/uninstall_tricorder.py",
+          "size": 3036,
+          "sha256": "8ad909d41f8b8392649d4c6f25f15ad7f58b264c2a7a4ec25dfabcf9cffe4cef"
+        },
+        {
+          "name": "teleport-captain.mp4",
+          "size": 9822707,
+          "sha256": "3de133050c4aeb0669f4d14c093281b660c94aaafd367e387d36677f63e21aa5"
+        },
+        {
+          "name": "teleport-crew.mp4",
+          "size": 11220493,
+          "sha256": "5a150ca8f1abf6e0dbd6da2c534e0f20b192df36c3c3b063a7509ebedcceac75"
+        },
+        {
+          "name": "textures-library/banded-gas-giant.jpg",
+          "size": 772555,
+          "sha256": "bd7e85aebbc9ec75c59c3e1618d56b0c8d1792cfd4ae7c44b1587f10499cf8a5"
+        },
+        {
+          "name": "textures-library/brushed-silver-hull-plating.jpg",
+          "size": 780704,
+          "sha256": "5f10669c119f8e05434fbf58d03608b68676e56c977eaef114e63d05f631f464"
+        },
+        {
+          "name": "textures-library/canyon-planet.webp",
+          "size": 303970,
+          "sha256": "962e0dbf3fa129cd29920237eac219f6bcbf8b0dc25d56f883896b0f507449d3"
+        },
+        {
+          "name": "textures-library/cyclone-giant.webp",
+          "size": 627088,
+          "sha256": "1a323756fe00f40d87bbacba249b1c1f38c8e62a7a62fb67323a70ac9b0d3488"
+        },
+        {
+          "name": "textures-library/dark-tech-panel-tile.webp",
+          "size": 296696,
+          "sha256": "8de94f0a256ef0e3a53401dca4affb8c47d40d40030180e8336e8bdd7fc9f3de"
+        },
+        {
+          "name": "textures-library/earth_atmos_2048.jpg",
+          "size": 512606,
+          "sha256": "2faa400d1eade3bc44caf6750d1b772bd9bbb6d87362c02bc7c3304e78fa0a9d"
+        },
+        {
+          "name": "textures-library/earth_normal_2048.jpg",
+          "size": 336774,
+          "sha256": "3fc43e9639c34e8223c4a871e3bdf5b2d52ee79f7e89ce3f28cba45d4cac031a"
+        },
+        {
+          "name": "textures-library/earth_specular_2048.jpg",
+          "size": 223421,
+          "sha256": "2df48906732d7a458b2d0a7cdec51a829262307c6bdee4cfdf079a4dd7c71c69"
+        },
+        {
+          "name": "textures-library/fractured-moon.webp",
+          "size": 489526,
+          "sha256": "11e49238aadefaa0ad608206213e83a02032baceefb51c9dab18ed7333aec256"
+        },
+        {
+          "name": "textures-library/frozen-planet.png",
+          "size": 4011732,
+          "sha256": "d3cbff878f7389a2807c1182e4b1f98a5328d24722de0d718ab1affc05420284"
+        },
+        {
+          "name": "textures-library/lava-planet-surface.jpg",
+          "size": 1112059,
+          "sha256": "ace36896df8eff2eba9aee7cd2ed5afe208c45f708b9e0a72e78ee1ed5df6078"
+        },
+        {
+          "name": "textures-library/moon_1024.jpg",
+          "size": 238093,
+          "sha256": "fcb0f1f5548e6e18d40063dd55c6aacd3daedf2407b181dab85b61e22bf9fe57"
+        },
+        {
+          "name": "textures-library/ocean-continents.webp",
+          "size": 413236,
+          "sha256": "5332ba9c18b8e03ca73062af2ce9f70219aec4afbd93ec5026c5c34b73a5ed7b"
+        },
+        {
+          "name": "textures-library/red-canyon-planet.jpg",
+          "size": 829401,
+          "sha256": "2be7c0f7a9c8bdb499044a813653afd6992893c54869ec6690510d26a8524a24"
+        },
+        {
+          "name": "textures-library/sandstone-giant.webp",
+          "size": 259698,
+          "sha256": "ead21bc4eb4880be1bfe0d1cbc87e81895c6c596a2d65bd0355bd6daf4cd54c3"
+        },
+        {
+          "name": "textures-library/solar-granules.webp",
+          "size": 781874,
+          "sha256": "9127b579f4118e6bf2e8ac0034696b0852ae20240200d4768bfddea7d7d12c51"
+        },
+        {
+          "name": "textures-library/swirling-clouds.webp",
+          "size": 417398,
+          "sha256": "d88336e1a91f2f3c5b99550a7192b28288538ebe0f50faf802c0f0d77af8560b"
+        },
+        {
+          "name": "viewscreen/earth-loop.mp4",
+          "size": 329556,
+          "sha256": "0b0b69cc99c2d56e48e1bf38fbc3b8e59d384102c48a621cef7fa95f32b7c530"
+        },
+        {
+          "name": "viewscreen/earth.jpg",
+          "size": 101013,
+          "sha256": "25e1faee11c3a2004e366ca6cf43b8657e3f477220bfc281534c9525771e968c"
+        },
+        {
+          "name": "viewscreen/moon.jpg",
+          "size": 238030,
+          "sha256": "f5a82b8aec796dd033eeec11214572bc7e02ff47c9ae2df729f31d92d2a4e5c5"
+        },
+        {
+          "name": "viewscreen/saturn-loop.mp4",
+          "size": 404717,
+          "sha256": "730281c716a020db5d94e98c1dd62eeec38811a141f9927998c96777d0e5bf83"
+        }
+      ],
+      "note": "The 90%. Fetched after install, never carried as cargo."
+    },
+    {
+      "name": "webgl-stage",
+      "title": "The WebGL stage \u2014 her 3D graphics stage for the SPACE deck",
+      "reference": "file:///home/hatch/workspace/captain-ricks-tricorder/high-end-162/package/updates/webgl-stage-update.zip",
+      "size": 14667,
+      "sha256": "44691a9ace20475cc5c45be9fb6019435b61657cd552b98abdf7a98491d05f23",
+      "unpack_into": "updates",
+      "components": [
+        {
+          "name": "webgl-stage/.godot/.gdignore",
+          "size": 1,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "name": "webgl-stage/.godot/editor/filesystem_cache10",
+          "size": 538,
+          "sha256": "e3cf5472ac3571c596ff19bd078756a2ae5e3518e054a6de64765ecec5d33e43"
+        },
+        {
+          "name": "webgl-stage/.godot/editor/project_metadata.cfg",
+          "size": 214,
+          "sha256": "29b54e9b159c160f267a0774f532ef9d63b4eacd072bbf1d785e1854df6e6a07"
+        },
+        {
+          "name": "webgl-stage/.godot/editor/space_stage.tscn-folding-9a82357124ee67f674f419d78eb340f5.cfg",
+          "size": 411,
+          "sha256": "c766801ba10e438cfbe3400bc1f831cca1a54d82818b0762ecf822d42cad3c4f"
+        },
+        {
+          "name": "webgl-stage/.godot/global_script_class_cache.cfg",
+          "size": 8,
+          "sha256": "f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16"
+        },
+        {
+          "name": "webgl-stage/.godot/uid_cache.bin",
+          "size": 67,
+          "sha256": "2230da8267458d4381a6361f22fb9cd1b4543327c3bf6fcd8f225e445252ad2f"
+        },
+        {
+          "name": "webgl-stage/MERGE-NOTES.txt",
+          "size": 3741,
+          "sha256": "93a56a6bffc39bca4fbb2f9e7864d23587601d12e403be275db6b0c58e235f9e"
+        },
+        {
+          "name": "webgl-stage/door_godot.gd",
+          "size": 2533,
+          "sha256": "40971575afb27508a732c5d1e5496c94b10a878a4aaa15b2977291a6b0b01ac1"
+        },
+        {
+          "name": "webgl-stage/door_godot.gd.uid",
+          "size": 20,
+          "sha256": "513bf387eb3b48e5a53023255bd7b5e89e26a87561fca76b6145ca7459cdbd10"
+        },
+        {
+          "name": "webgl-stage/export_presets.cfg",
+          "size": 1044,
+          "sha256": "33d09e74452b3c41a57f5f6e9fabd21f61bf1d3e4ac57d1045e91e2c46b2dafc"
+        },
+        {
+          "name": "webgl-stage/panel-host.html",
+          "size": 3064,
+          "sha256": "914e6777b570dfa902e6e3d0c7442c437c71fb2eba698ede7213803352050b46"
+        },
+        {
+          "name": "webgl-stage/project.godot",
+          "size": 625,
+          "sha256": "7b284af29943c9cf5aab0c3147b630fdf8f799fd6d6a4a4d71b17a5155cdc381"
+        },
+        {
+          "name": "webgl-stage/scene-earth-orbit.json",
+          "size": 1025,
+          "sha256": "b6cc3c40264a5d2615047530ef5bdb36607cf748b33363d86d4ac34024cbff0d"
+        },
+        {
+          "name": "webgl-stage/space_stage.gd",
+          "size": 5889,
+          "sha256": "a5fdbcdb8c38c6be9b9d36f18ffe69e3269e6ff7314f274adf4aff466294ffd3"
+        },
+        {
+          "name": "webgl-stage/space_stage.gd.uid",
+          "size": 20,
+          "sha256": "647943da3d05669d1baffe7a36f1789a761b5b3ac5461d23c5a40cb451845e7f"
+        },
+        {
+          "name": "webgl-stage/space_stage.tscn",
+          "size": 891,
+          "sha256": "9f087c48f1ab042c311897d249d8a97714546a9c3d17396b5b34b1df781d8f0b"
+        },
+        {
+          "name": "webgl-stage/tricorder_engine.py",
+          "size": 2384,
+          "sha256": "e3f0e43a7eff13d1c56372bdc52e805b4be55bc4b558ba7dca797570065c18fb"
+        },
+        {
+          "name": "webgl-stage/validate_godot.py",
+          "size": 5506,
+          "sha256": "6ac65f850652a8466bed3b6a9bf0f00b2285a8694b3769ff6716cc20bf4cc27f"
+        }
+      ],
+      "note": "Staged beside the build; fetched, never carried."
+    }
+  ]
+}
