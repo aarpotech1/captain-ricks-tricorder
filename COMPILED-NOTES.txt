@@ -1,0 +1,1930 @@
+THE CAPTAIN'S COMPILED NOTES — CAPTAIN RICK'S TRICORDER (root papers)
+====================================================================
+Compiled and edited under the Captain's Notes Law (December 23,
+2026): "All my notes will be compiled and edited and accordingly
+distributed through each file." The Captain's own notes for this
+build, gathered from the loose note papers in this folder into
+one record, distributed with the build's papers. Each note stands
+under its own name below; the originals remain in the folder as
+the working papers. Credits and thanks for this build stand in
+ICON-CREDITS.txt and high-end-162/CREDITS.txt.
+
+Compiled from:
+  - BUILD-NOTES.txt
+  - CANDIDATE-NOTES.txt
+  - PREVIEW-NOTES.txt
+  - PREVIEW-NOTES-151.txt
+  - RELEASE-NOTES-162.txt
+  - RELEASE-NOTES-163.txt
+  - REMERGE-NOTES.txt
+  - README-UPDATES.txt
+  - BENCHMARK.txt
+  - DATA-BACKGROUND.txt
+====================================================================
+
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: BUILD-NOTES.txt
+--------------------------------------------------------------------
+
+CAPTAIN RICK'S PERSONAL TRICORDER — BUILD NOTES
+AARPOTECH · built 2026-12-23, through Rick's orders of that day
+
+WHAT SHE IS
+-----------
+A working model of the Captain's hand scanner, for his team and
+the ground crew of the SS Doober. Starship-console manner — dark
+hull, brass name plate, colored console buttons, bridge readouts —
+done entirely as Captain Rick's own: his name plate, his ship,
+his peace-sign insignia, AARPOTECH branding. No other show's
+names or marks appear anywhere in the product (verified by sweep).
+
+THE ANTENNA (Rick's design note)
+--------------------------------
+She has one, named on her face: the flip-up SENSOR ANTENNA above
+the name plate — the phone's built-in sensor antenna, labeled
+plainly as exactly that. Raised and lit while any scan or radio
+is on (every reading and every stream comes in through her:
+the phone's own sensors and its network reach), lowered at rest.
+Its state is driven by the same toggle machines as the tools.
+The delta benchmark caught and fixed a real bug on the first
+pass (see BENCHMARK.txt).
+
+CONTROLS (Rick's spec, twice refined)
+-------------------------------------
+Every scan and tool has its OWN separate ON/OFF button with a
+visible state pill (OFF / SWEEP / ON). Pressing ON plays that
+tool's startup scan noise FIRST, then the tool engages. Pressing
+OFF plays the scan sweep, then it stops — the radio behavior Rick
+named ("it scans and then the radio turns on, and when you shut
+it off it scans and stops") applied throughout. The toggle state
+machine lives once in the core (panel JS + tricorder_scans.py)
+and was exercised headlessly: off -> starting -> on -> stopping
+-> off, 900 ms sweeps.
+
+MISSION DECK
+------------
+GEO (EMF, radiation, sound, light, motion, Wi-Fi, packet log),
+MET (environment, weather radar, weather radio), BIO (oxygen,
+life signs, weed scan), COMMS (maritime radio, police scanner,
+railroad scanner), DATA (planet database, scan planet, National
+Library, internal search). Every button carries its mission
+meaning on the panel. Life Signs is a presence watch over the
+phone's own mic + motion, labeled as this-room only.
+
+ARCHITECTURE (Rick's order)
+---------------------------
+"All the data is through links — there's no data on the program."
+The panel program file embeds only a minimal index (the planet
+names the solar chart is drawn from). Everything else is fetched
+live at switch-on: NWS weather/radar, radio streams, loc.gov,
+and the planet cards from the external database file
+(planet_database.json / planet-data.js) that rides beside her.
+The Python program follows the same rule — its API endpoints
+fetch through the links as needed. The full database file still
+ships in Rick's code package because he ordered the download and
+the code in his hands; the PROGRAM doesn't carry it inside.
+
+HER BRAIN + HER SEARCH
+----------------------
+The National Library tool searches the Library of Congress's
+free public API (loc.gov, no key) live — verified from the build
+machine (real JSON results; note loc.gov is slow, ~33 s, and
+answers browser user agents while refusing some scripted ones;
+the panel also links her own search page if the line fails).
+Internal search: Stanley Do-Right's brain first — his K-12 bank
+(extracted by script from the Stanley panel into stanley-brain.js,
+~137 pattern entries + 68 capitals) — and what he doesn't know
+goes out through Captain Rick's Navigational Chart engines
+(Google home base; Bing, DuckDuckGo, Yahoo ?p=, Brave, Startpage
+?query= — the Chart's verified URL patterns, re-verified here
+against the hard test string).
+
+SENSORS — REAL WHERE THE PHONE HAS THEM
+---------------------------------------
+EMF: Generic Sensor Magnetometer (real µT + sweep graph). Sound:
+microphone via getUserMedia + AnalyserNode (relative dB). Light:
+AmbientLightSensor where exposed, else a camera-brightness
+estimate labeled ESTIMATE. Motion: DeviceMotion (iOS permission
+requested on the Captain's tap). Where a browser exposes none of
+it (iPhone Safari's magnetometer), the screen says so plainly.
+RADIATION and OXYGEN have no phone sensors: SIMULATED scans,
+banner-labeled on the screen itself, play readings in the normal
+background band / at Earth's 20.9%.
+
+WI-FI + PACKET LOG (the honest versions)
+----------------------------------------
+Wi-Fi detector shows the real connection (navigator.connection:
+effective type, downlink estimate, online state). A web page
+cannot list nearby networks — the "nearby networks" sweep is
+three invented ship networks labeled SIMULATED on screen.
+Packet log records the tricorder's OWN traffic only (her fetches
+via a logging wrapper + PerformanceObserver resource entries),
+while the tool is on, labeled in plain words.
+
+LOCATION (Rick's rule: turn it on)
+----------------------------------
+One location system for the whole ship: the LOCATION button asks
+the device's location (the permission prompt is the user's tap);
+reverse-geocoded free (OpenStreetMap Nominatim, with BigDataCloud's
+client API as fallback). The ZIP box is the manual override.
+Default: home, Holt/Lansing MI (48842, Ingham County). Radar,
+environment, weather and the scanner directory all key to it.
+Benchmark covered the detection flow (stubbed Holt position ->
+"Lansing, Michigan 48910") and the live ZIP fallback (90210 ->
+Beverly Hills). Nominatim was also verified by direct call from
+the build machine ("Lansing, Ingham County, Michigan" for the
+home coordinates); its scripted-fetch error page in the harness
+is noted in BENCHMARK.txt.
+
+WEATHER (real end to end)
+--------------------------
+ZIP -> api.zippopotam.us (no key) -> api.weather.gov/points
+(radarStation + grid) -> live ridge radar loop GIF at
+radar.weather.gov + conditions + forecast. Verified live for
+48842 (KGRR) and 90210 (KSOX — the station the NWS itself assigns
+that point; KVTX also verified loading). Environment scan reads
+the nearest station's latest observation.
+
+RADIOS — VERIFY OR LINK, NEVER FAKE
+------------------------------------
+Weather radio: WXK81 (Onondaga, 162.400 MHz, Lansing) via the
+GWES volunteer relay — verified by capture: 112,000 bytes pulled,
+ffprobe decodes MP3. (The Deck Clock build verified the same
+stream the same way.)
+Maritime radio: no direct Great Lakes stream could be verified —
+Broadcastify's Great Lakes marine feeds (Duluth-Superior 37404,
+Lake Erie 37640) sit behind its player (direct audio = HTTP 401,
+tested with and without a session). The in-panel play source is
+the Elliott Bay Marine VHF Monitor (seattleboatradio.com, a
+volunteer SDR relay of Puget Sound VTS traffic) — verified by
+capture: 67,584 bytes, MP3 decodes. The Great Lakes feeds are
+linked on the directory panel and labeled.
+Police scanner: Ingham County feeds are real and busy on
+Broadcastify (Greater Lansing Area Public Safety, Ingham County
+Fire and EMS, feed 7160 among them) but direct audio is 401 —
+so the tool is a location-keyed DIRECTORY, and says so.
+Railroad scanner: same honest shape — Railroad Radio's directory
+verified live; no direct Michigan rail stream verified, none shipped.
+
+PLANET SYSTEM (NASA)
+--------------------
+Database: NASA Planetary Fact Sheets (NSSDCA) — values read off
+the live fact sheet during the build and spot-checked line by
+line (diameter, mass, gravity, mean temperature, distance,
+orbital period, rotation, day length, moon counts — Saturn 274,
+Jupiter 95 as the sheet now stands). Atmospheres: NASA published
+compositions with percentages. Coordinates: IAU pole RA/Dec,
+prime meridian, axial tilt as published by NASA; the far dwarf
+planets' poles are marked "published values vary by study"
+rather than dressed up. LIFE FORMS: Earth is the only body with
+confirmed life — every card says so; Europa/Enceladus/Titan/Mars
+carry their unconfirmed-candidate notes labeled unconfirmed.
+Maps: per-body links verified live — NASA Science planet pages
+(11/11 HTTP 200) and NASA/JPL Photojournal target pages (16/16
+HTTP 200). USGS Astrogeology answered 403 to this machine; its
+links were left out instead of shipped unverified.
+Solar map + database are one system: search box on top, chart
+below (Sun + 8 planets in order, extended row of dwarfs and the
+six named moons), every world a button. Tap a world = directed
+scan of that world; SCAN PLANET = random sweep that highlights
+the chart and lands on a world — both paths run the scan
+sequence and land on the same complete card. A selected planet's
+oxygen figure sits beside the tricorder's own oxygen readout
+on its card.
+
+PYTHON BUILD (Rick: "write it all in Python")
+---------------------------------------------
+tricorder.py — stdlib-only server (http.server) + live APIs
+(/api/planets, /api/search, /api/simscan, /api/weather,
+/api/library); tricorder_scans.py — deck, toggle machine, sim
+generators, EMF math; planet_database.py — the NASA module;
+make_sounds.py — renders the 8-WAV sound set (synthesized in
+code: sweep on/off, scan warble, chirp, beep, lid whir, radio
+static, weed sting — styled like the real thing, no recordings
+lifted from anywhere); build_data.py — JSON -> planet-data.js.
+Every Python file passes py_compile; the server was run headless
+and all six endpoints exercised live (see BENCHMARK.txt).
+
+FULL BENCHMARK: BENCHMARK.txt — 33/33 panel checks, 6/6 server
+endpoints, 2 radios audio-verified, 2 directory-mode (stated).
+
+================================================================
+THE 1.6.3 LINE (2026-12-23) — see RELEASE-NOTES-163.txt for the full
+record. Ladder: 1.6.3 fleet/weapons/orbit/earth → 1.6.3.1 interface
+(augmented-ui pattern base, BSD-2) → 1.6.5 Christmas (the .5 marks
+the Christmas edition; automatic Dec 20–25 window) → 1.6.6 year-round
+NORAD radar. Stan merged FROM the Stan 1000 master (stanley-brain.js
+byte-identical, MD5 05e369c72807de3466b830bd1c510277; serial 001 in
+his identity lines). Stability system aboard: per-program batch
+files, the SHIP'S DIAGNOSTIC, AUTO/MANUAL update choice on the
+version road (version.json), RESTORE LAST GOOD STATE. Packages
+rebuilt by build_package_163.py (package-163.sh).
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: CANDIDATE-NOTES.txt
+--------------------------------------------------------------------
+
+CAPTAIN RICK'S PERSONAL TRICORDER — STABLE CANDIDATE
+=====================================================
+The 1.6.6 improvements carried on the 1.6.2 stable face — the remerge
+line, promoted at the Captain's order (2026-12-23): "the improvements
+go INTO the 1.6.2 stable build." This is the stable line's next
+package, CANDIDATE until the Captain names her number and rules.
+TRICORDER_VERSION stays "1.6.6" (her guts are 1.6.6); her faceplate
+reads VERSION 1.6.6 ON 1.6.2 INTERFACE — STABLE CANDIDATE.
+The store file (Gumroad) does NOT swap on this order — that stays
+the Captain's separate word. The shipped 1.6.6 package and the 1.6.2
+stable are untouched, byte for byte.
+
+WHAT SHE CARRIES (over the plain remerge)
+-----------------------------------------
+1. THE FILM ROADS — the transporter/crew repair. The Captain's defect
+   report ("we lost everything — the guys, the teleporter") was traced
+   layer by layer: the station itself was never displaced in the graft
+   (identical element ids, CSS, and tool definition to the shipped
+   1.6.6; the full flow verifies working). The one joint that can eat
+   the films in the served Space is the film road — the panel asks for
+   a film by a bare relative name while the Space serves media under
+   assets/ through its own resolver. Repair: every film aboard gets a
+   second road. If the first road errors, she tries the other base
+   (bare name <-> assets/ name) ONCE before the drawn shimmer
+   fallback — teleport-captain.mp4, teleport-crew.mp4, the bridge
+   film, and the warp film now load in both layouts, the panel folder
+   and the served Space, whichever base the serving uses.
+2. THE CHAT BOT IS OUT — the Captain's ruling: Stan's brain stays,
+   the chat bot comes out of the Tricorder. Removed: the free-form
+   chat panel (chat box, ASK STAN, MIC, VOICE toggle), the STAN 1000
+   chat tool, and its conversational engine (sendChat / chatAnswer /
+   SHIP_BRAIN / the chat mic). Kept, untouched: stanley-brain.js —
+   his bank aboard whole (Ask Stanley in the Library answers from
+   it) — and his scripted instrument lines through stanSay and
+   shipSpeak: the Bridge ("Bridge, go ahead — this is your Captain
+   speaking."), the Transporter ("Ready to teleport, Captain."), the
+   weapons, warp, and scan lines. Her tool count is 31 (was 32).
+
+HER BENCHMARK (benchmark-harness-remerge.js, the full suite)
+------------------------------------------------------------
+170 passed, 2 failed — run on this candidate panel herself.
+Section C (Stan: brain aboard, chat bot out): 5/5. Sections H + I
+(transporter + bridge): 32/32. The 2 failures are the pair the
+remerge notes already carry as timing weather — "contact list
+renders the fleet's classes" and "a simulated hit drops hull
+integrity" sample the page in the same instant the simulation's own
+timers move; both passed in the remerge's settled run (173/0) and
+in the shipped 1.6.6 control, and neither touches a part this
+candidate changed.
+
+Built by build_remerge_test.py with REMERGE_STAMP=CANDIDATE;
+packaged by build_package_candidate.py.
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: PREVIEW-NOTES.txt
+--------------------------------------------------------------------
+
+CAPTAIN RICK'S PERSONAL TRICORDER — v1.5 PERSONALIZATION PREVIEW
+================================================================
+File:    tricorder-panel-v15-preview.html  (75,992 bytes)
+Built:   2026-12-23, from the shipped master tricorder-panel.html
+         (58,392 bytes, unmodified — SHA-256 verified identical
+         before and after the build). The sale zips and the frozen
+         Space were not touched. This preview sits beside the master
+         in the same folder so her data files (planet-data.js,
+         stanley-brain.js) load exactly as they do for the master.
+
+WHAT'S NEW IN THE PREVIEW
+-------------------------
+SETTINGS button (under the location bar) opens a settings panel:
+
+1) COLOR SCHEMES — everything color-changeable.
+   Seven role/outfit presets restyle the whole panel live — hull,
+   page background, panels, buttons, inputs, accent, screen glow:
+     CAPTAIN — BRASS            (ship's standard, the shipped look)
+     SECOND IN COMMAND — BLUE   (blue for the number two)
+     OPERATIONS — RED
+     SCIENCE — GREEN
+     ENGINEERING — GOLD
+     TACTICAL — VIOLET
+     STEEL — GUNMETAL
+   Plus CUSTOM COLORS: three pickers — BACKGROUND, ACCENT, SCREEN
+   GLOW — mixed live into a full scheme of your own.
+
+2) ID SPOT — whose instrument is this.
+   The owner's picture + name ride in the top-right corner of the
+   panel. The owner can:
+     - upload their own photo (read on the device only, downscaled
+       to 256px, never sent anywhere), and/or type their name; or
+     - pick one of the 10 built-in avatars.
+   A RESET PERSONALIZATION button restores the ship's standard.
+
+   Everything persists in the program's own local storage on the
+   owner's device (key "ssdoober.tricorder.v15") — colors, name,
+   photo/avatar all come back after a reload.
+
+AVATAR GALLERY — HOW IT WAS SOURCED
+-----------------------------------
+The staged set (v1.5-staging/avatars/) was EMPTY at build time, so
+the gallery ships as 10 tiles drawn in code (inline SVG, generated
+by the AVATARS table in the preview's personalization script):
+Captain's Helmet, Command Star, Ship's Robot, Visitor, Rocket,
+Ringed World, Comet, EVA Visor, Relay Satellite, Doober Peace
+Orbit. The feature is fully demonstrable as built.
+
+SWAP-IN POINT: in tricorder-panel-v15-preview.html, search for
+"AVATAR GALLERY — SWAP-IN POINT". When the staged avatar files
+land, replace each AVATARS[i].svg payload with an <img> pointing at
+v1.5-staging/avatars/avatar-NN.* — applyID() renders either markup
+unchanged, and persistence stores the pick the same way.
+
+VERIFICATION (Node + jsdom harness, panel served over local HTTP,
+fetch stubbed offline; the program's own driver/timers ran live)
+-----------------------------------------------------------------
+29/29 checks passed:
+
+  Boot & chrome ............ 6/6
+    deck built (19 buttons), SETTINGS button present, panel closed
+    at boot, ID spot shows default name CAPTAIN RICK, avatar grid
+    holds 10 tiles, avatar showing in the corner at boot
+  Settings open/close ...... 2/2
+  Presets .................. 6/6
+    default background rgb(8,9,12); SECOND IN COMMAND blue moves
+    body to rgb(6,10,20) and the hull gradient to rgb(24,38,66);
+    red/green/gold/violet/steel each change the background again;
+    CAPTAIN restores the standard exactly
+  Custom colors ............ 3/3
+    background picker #402060 -> hull gradient carries
+    rgb(64,32,96) and page shade rgb(35,18,53); accent #ff8800 ->
+    name plate rgb(255,136,0); glow #00e5ff -> scan readout
+    rgb(0,229,255)
+  ID spot .................. 4/4
+    typed name renders; avatar pick swaps the corner and marks
+    itself selected; uploaded photo (data URL) shows in the corner
+  Persistence .............. 4/4
+    settings written to local storage; after a true reload the
+    custom background, the name, and the photo are all still there
+  Tools .................... 3/3
+    19 deck buttons (18 toggle tools + SCAN PLANET); all 18 tools
+    sweep ON then OFF; SCAN PLANET sweeps and lands a planet card
+  Page errors .............. 1/1  (none uncaught)
+
+Harness + build script live in the build record (this session);
+re-run any time the preview changes.
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: PREVIEW-NOTES-151.txt
+--------------------------------------------------------------------
+
+CAPTAIN RICK'S PERSONAL TRICORDER — v1.5.1 PREVIEW
+================================================================
+File:    tricorder-panel-v151-preview.html  (124,023 bytes)
+Built:   2026-12-23, on the v1.5 PREVIEW line — a copy of
+         tricorder-panel-v15-preview.html with the new systems added.
+UNTOUCHED, SHA-256 verified identical before and after this build:
+         tricorder-panel.html (the shipped master, b4420c44…),
+         tricorder-panel-v15-preview.html (89f716e8…),
+         captain-ricks-tricorder.zip (9800eb63…). No sale zips, no
+         frozen Space were touched. The preview sits beside the master
+         so planet-data.js and stanley-brain.js load as shipped.
+
+WHAT'S NEW IN v1.5.1
+--------------------
+A new SHIP deck (after DATA) — "The SS Doober herself" — plus
+LOCAL RADAR on the MET deck. Five new tools (23 tools total;
+the original 18 + SCAN PLANET all still present and toggling):
+
+1) SHIP'S COMPUTER — CHAT (SHIP deck)
+   A chat panel: the owner talks to the ship's computer, labeled
+   plainly as exactly that — the SS Doober's own brain, of Stanley's
+   lineage, living in this program. No cloud, no account.
+   FULL VOICE: she SPEAKS every reply (speechSynthesis) with a
+   VOICE ON/OFF button (persisted); she takes MIC input where the
+   browser offers it (SpeechRecognition / webkitSpeechRecognition) —
+   where it doesn't, the MIC button disables itself and the panel
+   says so plainly; typing always works.
+   HER BANK: 20 ship-bank entries (identity, the ship, the Captain,
+   greetings, how-are-you answered from live power/fuel, help,
+   the program, settings/colors, the ID spot, price/demo, Stanley,
+   the Weed Scan, the Ghost Detector, weather, ship's time, a joke,
+   thanks, sign-off, music, and one gentle deflection) + 11 live
+   intent routes (deck count, systems scan, comms array, local
+   radar, and single-system answers for engines/fuel/power/air/
+   life support/electrical/docking, read from the live ship state)
+   + Stanley's whole K-12 bank and capitals table riding behind her
+   (via the shipped stanleyAnswer) + an HONEST FALLBACK that says
+   the question is beyond her bank and points to the Library.
+   Scan-riding answers: ask "how many on deck" and she RUNS the
+   deck scan and speaks its count; "systems scan" runs the sweep
+   and speaks its summary; comms and radar intents likewise.
+
+2) SYSTEMS SCAN (SHIP deck) — one sweep of the SS Doober:
+   ENGINES, ELECTRICAL SYSTEM, DOCKING BAYS, LIFE SUPPORT,
+   OXYGEN : CARBON MONOXIDE RATIO, POWER, FUEL — seven systems,
+   each with a live, gently drifting reading, a status word, and
+   its own PEAK METER driven by its reading (power peaks the power
+   meter, and so on), plus a 32-segment master SWEEP peak meter.
+   The sweep walks the rows one by one (highlight + step beep),
+   then speaks a summary line when voice is on.
+   ENGINE CARD: the 420 INTERSTELLAR — CLASS Interstellar main
+   drive · RATING 420 INTERSTELLAR UNITS · CORE Ø 4.20 M ·
+   LENGTH 12.6 M · THROAT 2.1 M · FUEL Deuterium cell banks ·
+   MOUNT SS Doober stern keel — with a live output line.
+
+3) DECK SCANNER (SHIP deck) — scans the deck and counts the souls
+   on it. The count LIVES: a weighted roll (1–8) — 25% of watches
+   are just the Captain alone — re-rolled on every scan and every
+   15 seconds while the tool is on (the watch changing). She SAYS
+   it: "There's three on deck." / "Just the Captain on deck."
+   The panel names who's on deck (Captain + a drawn watch list).
+   Its own 24-segment peak meter climbs to the count as it sweeps.
+
+4) COMMS ARRAY (SHIP deck) — the sensor array sweeps every comm
+   link she carries, one by one, each with its own SIGNAL peak
+   meter and step sound:
+     MARITIME RADIO (live stream — host truly asked, timed)
+     WEATHER RADIO WXK81 (live stream — host truly asked, timed)
+     NWS ENVIRONMENT FEED (data link — truly asked)
+     NWS RADAR HOST (data link — truly asked)
+     NATIONAL LIBRARY (data link — truly asked)
+     POLICE SCANNER (DIRECTORY — reported as a directory link)
+     RAILROAD SCANNER (DIRECTORY — reported as a directory link)
+   Live links report ANSWERS + round-trip ms, or NO ANSWER inside
+   five seconds — plain either way, nothing faked. Directory links
+   never get a fake signal number; their meter reads DIRECTORY
+   LINK. A spoken summary closes the sweep.
+
+5) LOCAL RADAR (MET deck) — the atmosphere where you stand.
+   FIRST RUN: the panel opens itself and asks for the ZIP/postal
+   code ONCE (amber ask box). The code is kept in the program's
+   own storage (key "ssdoober.tricorder.v151", with the voice
+   preference) — never sent anywhere but the weather services —
+   and from then on the radar WORKS ON INSTALL: a returning run
+   pre-fills the ZIP, skips the ask, and pre-loads the radar.
+   Changing the ZIP re-keys everything: geocode, station, tiles,
+   and the panel's own location.
+   SOURCES (the link made, the hand shaken, live at scan time):
+     Geocode — Zippopotam.us, free public API (US + world postal).
+     Home — National Weather Service: points lookup names the
+       radar station for your spot; the panel shows that station's
+       live animated loop (the same radar.weather.gov the MET
+       deck already rides).
+     World — RainViewer's free public radar API: past frames as
+       live tiles over OpenStreetMap tiles, animated frame by
+       frame, your spot under a brass pin. Works in every country.
+   Source buttons switch NWS / RainViewer; default is NWS for US
+   ZIPs with a station, RainViewer otherwise.
+   Radar carries its own scan sound (392/740 Hz rotating ping)
+   and its own 24-segment peak meter labeled RADAR SWEEP — it
+   reads the scan's own signal as the picture loads and turns,
+   and the panel says exactly that.
+
+SOUND RULE — every scan sounds, every scan peaks:
+   systems sweep = ascending staircase 240→1200 Hz; deck scan =
+   sonar pings 880/659 Hz; comms array = alternating 990/1320 Hz
+   steps + a 1568/2093 Hz answer chime; local radar = rotating
+   392/740 Hz; chat replies = a soft 1240/1560 Hz chime (plus her
+   voice). All synthesized live by the panel herself (WebAudio) —
+   no audio files, nothing lifted.
+
+SOURCING — GitHub + SourceForge sweep (Rick's standing rule:
+both are searchable databases; take the best, license-checked)
+----------------------------------------------------------------
+What the sweep found, and what this build actually used:
+
+FROM GITHUB (open shelves):
+  * web-audio-peak-meter — Evan Sonderegger — MIT License.
+    The reference for peak-hold/decay meter behavior (hold the
+    peak, let it fall back slowly). Our PeakMeter is AARPOTECH's
+    own code written to that convention — segmented DOM bar,
+    peak-hold with timed decay, numeric readout — in the style
+    of Rick's own Original Peak Meter.
+  * canvas-gauges (Mikhus, MIT) and gauge.js (bernii, MIT) —
+    consulted as gauge-design references; not embedded (the ship
+    meters are bars, not dials, this build).
+FROM SOURCEFORGE:
+  * Open Icon Library (sourceforge.net/projects/openiconlibrary,
+    10,000+ icons) — SourceForge's real icon shelf, and it was
+    dug through. Verdict: its licenses are PER-ICON mixed
+    (public domain, CC, GPL and LGPL all ride in the same pack,
+    per the project's own license index), so no icon was embedded
+    without a per-file license read; this build's glyphs stay the
+    panel's own in-code shapes. The shelf stays on the list for
+    future picks, PD subsets first.
+  * SourceForge's meter shelf (CSA Plugins' Blind Peak Meter,
+    FreeLCS, Peace/Equalizer APO) — all GPL desktop/plugin
+    software: RUN-ONLY reference per the house rule, never
+    embedded in a sold product. Nothing taken.
+  * sfxr (DrPetter) — MIT-licensed code, long mirrored through
+    SourceForge: the lineage of synthesized interface sounds.
+    Our scan sounds are synthesized live by the panel herself in
+    that spirit; no sfxr code or files are embedded.
+LIVE SERVICES (linked/fetched at run time, credited on the panel):
+  * National Weather Service / NOAA (weather.gov) — public domain.
+  * RainViewer free public API (rainviewer.com) — free radar data
+    and tile service, credited on the radar panel.
+  * OpenStreetMap contributors — map tiles © OSM, credited.
+  * Zippopotam.us — free public geocoding API.
+  * Library of Congress (loc.gov) — already the panel's library.
+BOTTOM LINE, PLAIN: SourceForge yielded references and one great
+icon shelf whose mixed licenses kept it on the shelf this build;
+GitHub yielded the meter convention (MIT) the peak meters were
+written to; every component in the file is AARPOTECH's own code,
+per the Captain's doctrine — our own code for everything, with
+the best open work as the material and the map.
+
+VERIFICATION — harness (Node + jsdom, panel served over local
+HTTP, live timers; audio, speech and network stubbed with canned
+Zippopotam/NWS/RainViewer answers): 63 checks, 63 passed, 0 failed.
+  * Boot clean, zero page errors in both phases.
+  * All 18 original tools + SCAN PLANET present; all 18 toggle
+    ON→OFF; SCAN PLANET lands a planet card; 5 new tools present.
+  * Chat: bank answers (greeting, identity), honest fallback,
+    Stanley reach-through (capital of Michigan → Lansing), all
+    four scan intents route to their scans, engine answer names
+    the 420. Reply renders; VOICE ON speaks it, VOICE OFF doesn't;
+    mic note is honest where recognition is unsupported.
+  * PeakMeter unit: set 0.9 → peak 0.9 and "PK 90"; segments light;
+    peak HOLDS through a short fall; peak DECAYS back to level.
+  * Systems: sweep completes with spoken summary; own sound
+    (240 & 1200 Hz recorded); 7 rows, live readings + statuses;
+    engine card shows 420 INTERSTELLAR + 4.20 M + 12.6 M; master
+    meter peaked; row meters lit; readings drift while on.
+  * Deck: speaks an "on deck" count; own sound (880 Hz); count
+    displayed; meter animates and peaks; 12 rescans gave ≥2
+    distinct counts; 60 rolls of the count generator gave ≥3
+    distinct counts including 1 (just the Captain).
+  * Comms array: spoken summary; all 7 links swept to a verdict;
+    the 5 live links ANSWERS in the harness; police + rail report
+    DIRECTORY with DIRECTORY LINK meter labels; an answered
+    link's meter peaked; step sounds recorded (990/1320 Hz).
+  * Local radar, phase A (fresh): panel auto-opens, ask hot.
+    ZIP 90210 → NWS loop KSOX loads, place named (Beverly Hills),
+    ZIP persisted to program storage, own sound (740 Hz), meter
+    peaked. RainViewer switch → 9 live tiles mounted from
+    tilecache.rainviewer.com, frame line names RainViewer.
+    ZIP change to 60601 → radar follows: label Chicago, NWS loop
+    KLOT.
+  * Local radar, phase B (returning install, storage seeded):
+    ask NOT hot, ZIP pre-filled 60601, radar auto-loads Chicago.
+    Zero page errors.
+
+================================================================
+CONSOLIDATION COMPILE — 2026-12-23 (Rick's recompile-both order,
+with his follow-on rulings folded in as they arrived)
+================================================================
+TOOL COUNT, RE-COUNTED FROM THE BUILD: 24 tools (v1.5.1's 23 + the
+TRANSPORTER). Panel: tricorder-panel-v151-preview.html, 147,691 B
+before the transporter-video pass; the shipped master
+(tricorder-panel.html, 58,392 B), the v1.5 preview file and the
+sale zips were NOT touched by this pass — the recompiled panel is
+the v1.5.1 preview carried forward, per the consolidation brief.
+
+STAN 1000 — THE SHIP'S COMPUTER HAS HIS NAME (Rick's ruling)
+  Stan is the ship's computer — the Stan 1000 (Stanley Do-Right).
+  The chat box is his voice. On the face: the chat panel is stamped
+  "STAN 1000 — SHIP'S COMPUTER · SS DOOBER"; the deck tool is
+  "STAN 1000 — SHIP'S COMPUTER" (badge "STAN'S VOICE"); the button
+  reads ASK STAN; every chat answer is labeled STAN 1000. His
+  identity answers carry the name: "who are you" -> "I am Stan —
+  the Stan 1000, the SS Doober's ship's computer. Stanley Do-Right
+  is my full name and my lineage..."; the greeting and the
+  "stanley" entry speak as Stan himself. His opening greeting on
+  first open: "Stan here, Captain — the Stan 1000, ship's
+  computer."
+
+THE TRANSPORTER (Rick's build, four rulings in one machine)
+  A TRANSPORTER tool on the SHIP deck (24th tool). The flow is a
+  lock, not a button-mash:
+  1. ARM: Stan hunts TWO EMF signatures — the ship's and the
+     planet-side one. The hunt's probe pulses wash the GEO deck:
+     the EMF readout flags a named event, TRANSPORTER SIGNATURE
+     HUNT, while it runs.
+  2. ONE SIGNATURE: Stan reports it in his voice — "Only one
+     signature, Captain — still hunting." Energize stays locked.
+  3. DUAL LOCK: both signatures held -> Stan speaks "Ready to
+     teleport, Captain." and only then does ENERGIZE enable.
+  4. ENERGIZE: the TELEPORTATION SCREEN opens full-panel and the
+     transport runs (below). The beam's field spikes the EMF
+     readout as a named TRANSPORTER ALERT (+65 µT ship-frame wash
+     on the trace; the readout says plainly the µT line stays the
+     phone's own magnetometer), decaying as the transport
+     completes and clearing after.
+  5. ARRIVAL: the passenger is aboard — the Deck Scanner's count
+     and company carry the beamed soul (+1 per arrival, named in
+     the deck list), and Stan welcomes them by voice.
+  THE TELEPORTATION SCREEN: full-screen in the panel while a
+  transport runs — the pad, the beam column, rising sparkle, the
+  passenger, the transporter PEAK METER (peak-hold, riding both
+  the pad block and the screen), Stan's lines, and the phases in
+  order: ENERGIZING -> DEMATERIALIZING -> TRANSIT ->
+  REMATERIALIZING -> ARRIVAL COMPLETE.
+  THE PASSENGERS: a different generated soul each transport —
+  drawn aboard in our own SVG hand, wearing the SS Doober's crew
+  colors: GOLD, BLUE or RED. Every now and then (~1 in 6) the
+  passenger is the Captain himself, beaming in BLUE, in the house
+  pointing-Captain pose; Stan marks him: "Welcome aboard,
+  Captain." Crew arrivals are welcomed by color and post ("Gold
+  crewman aboard, Captain.").
+  THE VIDEOS (Rick's ruling): our two transporter videos ARE the
+  teleportation videos, carried as package files beside the panel
+  (the panel stays light; the zip carries them):
+    teleport-captain.mp4 — 8.0 s, 9,822,707 B (the Captain, blue)
+    teleport-crew.mp4    — 10.0 s, 11,220,493 B (the crew)
+  When the Captain beams, his cut plays; the crew cut plays the
+  rest of the time. Stan's hunt/ready/arrival lines and the peak
+  meter ride the playing video (phases track the video's own
+  clock). Where a video cannot play, the drawn shimmer sequence
+  runs the transport instead — same phases, same arrival.
+  The shimmer SOUND is our own synthesis (four detuned glissando
+  voices with tremolo, sfxr lineage) — no Paramount effect, no
+  "Star Trek" naming anywhere; the famous effect is theirs, this
+  one is ours.
+
+VERIFICATION (scoped to what changed; Node + jsdom, panel served
+over local HTTP, speech stubbed and recorded):
+  * STAN 1000 + transporter harness: 30/30 — heading/button/
+    identity/stanley answers carry the name; 24 tools registered;
+    passengers always in gold/blue/red and varying; the Captain,
+    when he beams, wears blue; hunt starts on arm with energize
+    locked and NO ready line; the one-signature line precedes the
+    ready line; energize enables only on the dual lock; the
+    screen opens, phases play in order, the EMF disturbance
+    spikes >30 µT and the alert is flagged in the readout AND
+    named in the scan log; the transporter meter peaks at 1.00
+    and holds; arrival registers, Stan's welcome is spoken, the
+    screen closes; the deck count and company reflect the
+    arrival; the disturbance decays and the alert name clears;
+    zero page errors.
+  * Transporter VIDEO harness: 20/20 — both cuts present as
+    package files; cut selection maps captain->captain cut,
+    crew->crew cut across 60 draws with the Captain occasional
+    (2–22 of 60); the screen switches to the video, the video
+    element carries the selected cut, phases and the peak meter
+    ride the video's clock, arrival registers on the video's
+    end, Stan's welcome is spoken, the screen closes; and with
+    playback refused, the drawn fallback completes the transport.
+    Zero page errors in both runs.
+  One meter fix during verification: in video mode the drawn
+  climb no longer runs — the video's own clock drives the meter.
+PACKAGE: captain-ricks-tricorder.zip rebuilt from this build —
+the v1.5.1 panel (with Stan, the transporter and the videos)
+rides as tricorder-panel.html inside the package, with both
+teleport videos beside her and every supporting file (Python
+build, planet data, Stanley's brain, sounds, notes, license).
+
+================================================================
+ADDENDUM — THE BRIDGE STATION (same day, Rick's design, in his words)
+================================================================
+Rick sent the source himself: his bridge video (him standing,
+pointing, taking the captain's chair aboard the SS Doober) and his
+photo seated in the captain's chair, SS DOOBER plaque behind him.
+
+THE STATION (one station on the SHIP panel, three parts together):
+  * THE PICTURE — the Captain's chair photo in its frame. The photo
+    is the whole icon of the thing: it is also this build's emblem —
+    the panel's favicon (link rel="icon") and the package icon are
+    this photo (bridge-captain-face.jpg, a 520 px copy; the full
+    original rides in the package as bridge-captain.jpg).
+  * THE BUTTON — beside the picture: BRIDGE. The Bridge button is
+    how you CONTACT the bridge.
+  * THE FRAME PLAYS — press BRIDGE and Stan 1000 speaks FIRST, in
+    Rick's exact words: "Bridge, go ahead — this is your Captain
+    speaking." Then the picture itself becomes the movie: the first
+    exactly 15.0 seconds of Rick's bridge video
+    (bridge-captain-15s.mp4), playing in that same frame. When the
+    clip ends, the still picture returns. One frame:
+    picture -> movie -> picture. No full-screen takeover.
+
+THE CLIP: cut from Rick's own video with ffmpeg — re-encoded at
+360 frames (24 fps x 15.0 s), audio trimmed to match. Probed:
+video 15.000000 s, audio 15.000000 s, format 15.000000 s;
+720x1280 H.264 + AAC; 4,736,039 bytes.
+
+SOURCING SWEEP (GitHub + SourceForge, through the Chart, per Rick's
+standing rule — buttons and video-screen components):
+  * Plyr (github.com/sampotts/plyr, MIT) — the lightweight standard
+    for a skinned native <video> screen; now deprecated in favour
+    of Video.js 10. Consulted as the reference pattern.
+  * Video.js (SourceForge mirror sourceforge.net/projects/
+    video-js.mirror/, Apache License 2.0; also on GitHub) — the
+    heavyweight framework Plyr points to. License-clean, but a
+    whole framework for one 15-second in-frame clip.
+  * OpenPlayerJS (github.com/openplayerjs/openplayerjs, MIT) —
+    license-clean, likewise a full player.
+  Verdict, per the house doctrine (our own code is the backbone):
+  every candidate is license-clean, and none was embedded — a
+  framework would outweigh the station. The station is AARPOTECH's
+  own code in the panel's own pattern: a native HTML5 <video> in
+  the picture's frame, the same element discipline the references
+  document. The photo and the video are Rick's own, sent by him.
+
+VERIFICATION (scoped, on the changed parts):
+  * Bridge harness (Node + jsdom, panel over local HTTP, speech and
+    media stubbed and recorded): 18/18 — frame, picture, video and
+    button sit together in one station on the SHIP panel; the
+    picture is the chair photo; the favicon is the photo; press ->
+    the speech call fires with Rick's line verbatim and BEFORE the
+    video's play call; the frame switches to the movie; on the
+    clip's end the still picture returns; zero page errors.
+  * Regression: the v1.5.1 + Stan 1000 + transporter harness
+    re-run after this build: 30/30, zero page errors.
+  * Clip duration probed with ffprobe: exactly 15.000 s.
+
+PACKAGE: captain-ricks-tricorder.zip rebuilt — the panel (as
+tricorder-panel.html) now carries the Bridge station, and three
+new files ride beside her: bridge-captain-15s.mp4 (the clip),
+bridge-captain.jpg (the Captain's photo, full original),
+bridge-captain-face.jpg (the 520 px emblem/button-face copy).
+
+VERSION LADDER (Rick's number): the next version after this build
+is 1.6.2.
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: RELEASE-NOTES-162.txt
+--------------------------------------------------------------------
+
+CAPTAIN RICK'S PERSONAL TRICORDER — RELEASE NOTES, VERSION 1.6.2
+================================================================
+STABLE. Released 2026-12-23 at Captain Rick's word.
+
+THE LADDER (Rick's ruling)
+  1.5 → 1.5.1 → 1.6.2. The number is his: after the 1.5.1 build
+  (ship's computer, systems/deck/comms scanners, local radar), the
+  consolidation (Stan 1000 named and stamped, the Transporter, the
+  Teleportation Screen with our own two beam-up cuts), and the
+  Bridge Station, Rick declared this run 1.6.2 and stable. The
+  stamp is on her faceplate, in her code (TRICORDER_VERSION), in
+  SETTINGS, in the README, and in this package.
+
+WHAT 1.6.2 CARRIES (over the 1.5.1 consolidation build)
+  · DESKTOP — she lays out for the big screen now: at 1024px and
+    wider the unit opens to 1180px, the systems and comms grids run
+    two columns, the tool grid breathes. Hover states on every
+    control, brass on the Bridge portrait. The keyboard works
+    everything: all controls are real buttons/inputs with visible
+    focus rings, and the Bridge portrait itself takes a click,
+    Enter, or Space. Reduced-motion preferences are respected.
+  · SAFARI, END TO END — every feature given the best road Safari
+    allows, Stan included:
+      - audio through webkitAudioContext where that's the name;
+      - Stan's voices loaded the async way (voiceschanged, cached,
+        re-read on a timer): once the list lands he speaks in a
+        real named voice, never a null one; the speech engine is
+        warmed inside the first tap, the road iOS demands;
+      - voice input through webkitSpeechRecognition where offered,
+        typed input always live;
+      - motion through the iOS tap-to-allow permission flow;
+      - both films carry playsinline (+ the legacy webkit
+        attribute) and the transporter film is muted, so they play
+        inline on iPhone instead of jumping full-screen;
+      - where Safari private mode blocks storage, her settings
+        live in memory for the session instead of breaking;
+      - the magnetometer: Apple offers no door, so the EMF tool
+        says so on her face. Honest, labeled, never faked.
+  · WINDOWS 10 BACKWARDS COMPATIBILITY — her code's syntax floor
+    is plain ES5-style; every modern API is feature-detected with
+    a fallback or a labeled note (a legacy getUserMedia shim
+    rides aboard for older browsers). The Python side is
+    standard-library only with no platform-specific paths.
+    Windows 10 and 11, Linux, iPhone Safari, Android Chrome —
+    the README's compatibility section states it in full.
+  · SAFE STORAGE — all of her settings (colors, ID, voice, radar
+    home) now ride one probed storage door with the memory
+    fallback above.
+
+THE IMPROVEMENT SWEEP (GitHub + SourceForge, through the Chart)
+  Swept for sensor handling, audio, gauges, radar/weather, video,
+  and voice before this compile. What the sweep settled:
+  · The Safari voice pattern (async getVoices + voiceschanged via
+    addEventListener, gesture prime, never-null voice chain) is
+    documented across MDN Web Docs and multiple GitHub projects'
+    write-ups of the Safari gotchas — implemented here in our own
+    code, in Stan's voice module.
+  · web-audio-peak-meter (Evan Sonderegger, MIT) remains the
+    reference convention for her peak meters' peak-hold/decay —
+    already the pattern from the v1.5.1 build; her meters stay
+    our own code, no new dependency taken.
+  · BBC peaks.js (LGPL-3.0) was looked at and left alone —
+    copyleft, and a waveform editor besides; not her shape.
+  · Video.js (Apache-2.0, SourceForge mirror) and Plyr (MIT) were
+    already weighed for the Bridge Station and left on the shelf:
+    full frameworks outweighing two short clips; her native
+    player + fallbacks carry them.
+  Nothing GPL was embedded; nothing AGPL was touched. Everything
+  folded in is AARPOTECH's own code, with the open shelves as
+  material and map — the house doctrine.
+
+VERIFICATION
+  Full release benchmark: 99 checks, 0 failed — every tool, Stan,
+  the transporter, the bridge, settings, the Safari pass item by
+  item, the desktop/Windows pass, and her films probed to the
+  frame. The record is BENCHMARK.txt; the harness rides in the
+  package. What a harness cannot see is said plain at the end of
+  that record.
+
+PACKAGE
+  captain-ricks-tricorder.zip — the v1.6.2 panel rides as
+  tricorder-panel.html, with both transporter cuts, the bridge
+  film and both portraits, the full readable code, sounds, the
+  planet database, Stanley's brain, README, LICENSE, BENCHMARK,
+  and these notes aboard.
+
+AARPOTECH — built at Captain Rick's word.
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: RELEASE-NOTES-163.txt
+--------------------------------------------------------------------
+
+RELEASE NOTES — Captain Rick's Personal Tricorder, the 1.6.3 line
+AARPOTECH · built 2026-12-23 · price unchanged: FULL $19.99 (regularly $49.99)
+Rick's name for the whole thing: "the smartest tricorder in the world —
+the only working tricorder ever invented." And his summary of the build:
+"we will have an advanced tricorder."
+
+THE LADDER (Rick's numbering, in his words)
+  1.6.2 stable → 1.6.3 → 1.6.3.1 → 1.6.5 Christmas → 1.6.6
+  1.6.3   the fleet / weapons / orbit / earth build
+  1.6.3.1 the new-interface build (same ship, new working interface)
+  1.6.5   the Christmas version — "the 0.5 is only the Christmas
+          version" (the .5 marks the Christmas edition in his numbering)
+  1.6.6   the year-round radar update (the rung after Christmas)
+  Every rung is a stamped panel aboard the full package as readable
+  source: tricorder-panel-v163.html, -v1631.html, -v165.html,
+  -v166.html. The shipped panel (tricorder-panel.html) is 1.6.6.
+  The DEMO rides beside the full version: partial use (the weapons
+  station, the warp button and the fleet picker ride the full version),
+  a 3-day trial, then she stops and points to the full version at
+  $19.99. Demo panel: tricorder-panel-v166-demo.html, packaged as
+  captain-ricks-tricorder-demo.zip.
+
+WHAT 1.6.3 BUILT
+  SPACE DECK (new) — the deep-space radar: circular phosphor sweep
+  (~4 s/turn, a ping per painted contact, peak meter on return
+  strength, AUTO/MANUAL tuning), face-labeled SHIP'S SIMULATION.
+  THE GALAXY — our own seeded generator in the panel's code (the
+  UniverseGenerator pattern, MIT — studied, our implementation), seed
+  "SS DOOBER": 300 systems, 385+ hyperlanes in one connected web,
+  10 regions, 3 factions plus unclaimed water, danger 1–10. The same
+  galaxy on every machine, generated at first run; nothing heavy is
+  stored — only her position, course and orbit ride her store.
+  CONTACTS / IFF — the fleet's icon stack (credits in
+  ICON-CREDITS.txt): CR Doober-class Command Cruiser, CR Wasp
+  Interceptor, CR Pike Patrol, CR Sparrow Scout, CR Comet Courier,
+  CR Mule Shuttle, Bogey Saucer, STARE-class Raider. Friendlies
+  gold/blue, hostiles red with closing alerts, unknowns amber until a
+  full beam pass identifies them. Contacts drift along the chart's
+  lanes, so scanner and chart agree.
+  SPACE CHARTS — the whole-galaxy map, faction-tinted. Tap a system
+  (or ask Stan) and she plots the course: lane route drawn, legs and
+  light-years counted, danger and chokepoints read aloud by Stan, a
+  safer alternate offered when the direct road runs hot.
+  WEAPONS (SPACE deck, simulation, labeled) — LASER BANKS (charge →
+  beam at the tracked contact, Stan calls it) and BALLISTIC MISSILE
+  tubes. Rick's ruling: ballistic missiles throughout — "Missile
+  away" — no torpedoes anywhere in the build (the benchmark greps for
+  the words and finds none). The firing order: ACTIVATE → ARM (the
+  station verifies and reports ARMED, plainly, before any firing
+  order can run) → TEST (tube diagnostic, reports, no launch) →
+  TRACK (feeds off the scanner's identified contacts; hostiles track
+  best) → FIRE. Inventory counted (6), tubes reload on a timer,
+  peak meters on the tracker and the laser charge, sounds for
+  arm/lock/launch. Friendly-fire refusal in Stan's voice: "That's
+  one of ours, Captain."
+  HULL INTEGRITY — HULL / SHIP INTEGRITY readout (overall %) with
+  damage reporting by level; sim hostiles shoot back and the hull
+  takes it; REPAIR stands the weapons down and mends her.
+  FULL SHIP SCAN — every level by name (Bridge, Observation Deck,
+  Living Quarters, Mess & Galley, Medical Bay, Science Lab, Cargo
+  Bays, Transporter Room, Docking Bays, Engineering, Engine Deck,
+  Engine Room — 420 Interstellar), each with its own peak meter and
+  integrity line, swept in order with sounds; Stan reads the summary
+  and counts them ("twelve levels swept"). The seven systems of
+  1.6.2 stand untouched beside her — plus one: the WARP DRIVE is now
+  a real, scannable line in her systems (coils, output, field
+  strength, peak meter), so the systems sweep counts eight.
+  THE FLEET OF TEN — flagship SS DOOBER (the SS Doober 420) and nine
+  sister ships, the build's proposed names (Rick renames at his word):
+    SS Doober Dawn · SS Doober Star · SS Doober Rose ·
+    SS Doober Verdant · SS Doober Violet · SS Doober Ember ·
+    SS Doober Frost · SS Doober Harvest · SS Doober Night
+  Each is a pickable package in SETTINGS: icon + insignia + name
+  change together and persist; the picked ship's name follows
+  everywhere (faceplate, bridge plaque, Stan's references, systems
+  headers). Original designs and names only — no franchise ships,
+  names, registries or marks. A full stat card per ship: engine
+  specs in the flagship's format (the flagship carries the Captain's
+  420 Interstellar: rating 420 IU, core Ø 4.20 m, length 12.6 m,
+  throat 2.1 m, deuterium cells, SS Doober stern keel), crew, decks,
+  and her warp line. Logos only as customization — no ship renaming
+  by users, no captain changes.
+  WARP BUTTON — our own synthesized warp swell (never the franchise
+  effect); on the flagship it plays her warp film in the ship view.
+  ORBIT — one button, the DATA deck's 19 bodies (Mercury, Venus,
+  Earth, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Ceres, Eris,
+  Haumea, Makemake, Moon, Titan, Europa, Enceladus, Ganymede,
+  Triton). One press puts the ship in orbit; Stan announces; the
+  scanner and charts register the new position. The report is "just
+  like NASA": the full picture — type in plain words, the atmosphere
+  broken down (gases + shares), what the body is made of, size,
+  gravity, temperature, day, year, moons, inhabitable or not, and
+  life (Earth the only confirmed life; everywhere else "no life
+  known," said plainly). All through the planet database's own link
+  roads — NO new stored dataset for this feature.
+  SEISMIC WATCH (GEO deck, labeled LIVE) — a direct signal: the USGS
+  real-time GeoJSON feed straight, no middleman, fetched at run
+  time. Miniature world map with quake pins, a magnitude-over-time
+  graph, peak meter on the biggest magnitude, Stan reports the
+  biggest current quake. Falls back to the USGS week feed if the day
+  feed does not answer, and says so.
+  VOLCANO WATCH (GEO deck, labeled LIVE) — the same treatment:
+  miniature world map, volcanoes pinned with their alert state
+  (erupting in the modern record / continuing), from the Smithsonian
+  Global Volcanism Program's own GeoServer (WFS). The quake feed
+  rides beside it — eruptions announce in the seismic sensors first.
+  GOOGLE EARTH STATION (DATA deck) — Google Earth gets its own icon,
+  its own little map (the Google embed road), and its own button.
+  Every quake pin and volcano pin hands its coordinates to Google:
+  "open in Google Earth" and "open in Google Maps" roads on every
+  pin, plus an EARTH STATION button that loads the place into her
+  own little map. On a phone carrying the Google Maps/Earth apps,
+  those links open right in the apps — the install road a web panel
+  can honestly offer, and the face says so plainly. Through links —
+  nothing stored.
+
+WHAT 1.6.3.1 BUILT — THE NEW WORKING INTERFACE
+  One interface base, named: AUGMENTED-UI (BSD-2-Clause) — CSS-only,
+  framework-free, attribute-driven cut-corner console shapes; the
+  only candidate on either shelf that fits a single-file vanilla
+  panel whole. Her faces are our own CSS written in its pattern
+  language. Online console/panel templates were first-class
+  candidates and were weighed the same way: Cosmic UI (MIT) and
+  ScifiUI (MIT) are React/Tailwind toolchains and do not fit a
+  shipped single file. SourceForge's shelf for UI kits came up thin
+  (game-engine and paid kits; its mission-control app is React) —
+  said plainly rather than forced, per the Captain's order.
+  Tiles and buttons are outsourced in variety, not one tile stamped
+  everywhere: each deck wears the face that fits its job (cut-corner
+  SPACE tiles, rounded GEO faces, stat-card patterns, a circular
+  phosphor frame for the scope). Benchmarked with interface routing
+  checks: every button live, every sound wired, every tile in place.
+
+WHAT 1.6.5 BUILT — THE CHRISTMAS VERSION
+  A removable seasonal skin: red-and-green Christmas lights strung
+  around the panel's edge, Christmas dressing on the face, and the
+  Christmas sale skin (his numbers only: $19.99 against the regular
+  $49.99). DATE-DRIVEN, annual and automatic: ON December 20, OFF
+  December 26, every year — no manual step, nothing left behind.
+  (It is scheduled to come off after Christmas at his word; the
+  window does it by itself.) A SANTA RADAR rides with it: a real
+  micro radar screen, her own playful sweep hunting the sleigh, with
+  the real NORAD Tracks Santa one tap away (noradsanta.org —
+  verified live; it goes fully live on Christmas Eve and the face
+  says so plainly until then).
+
+WHAT 1.6.6 BUILT — THE YEAR-ROUND RADAR
+  The micro radar + NORAD station stays aboard PERMANENTLY. After
+  the holidays only the seasonal name comes off the NORAD face —
+  the station returns to its plain NORAD WATCH branding for the rest
+  of the year, and the name returns with the Christmas window. The
+  lights and dressing still follow the Dec 20–25 window as ruled.
+
+STAN — MERGED FROM THE MASTER (Rick's recompile order)
+  The Tricorder's Stan 1000 merges FROM the master copy at
+  ~/workspace/Stan 1000 (snapshot 2026-12-23) — his brain, heart and
+  identity in the ship's computer come from Stan 1000, per the
+  one-way rule: his learning never flows out; builds draw from the
+  master. Verified at build time: the package's stanley-brain.js is
+  byte-identical to the master's (MD5 05e369c72807de3466b830bd1c510277,
+  12,906 B). His identity in the panel carries his serial per the
+  master's HEART: 001 — the first of his line, and 001 wherever he
+  serves; ask Stan his serial and he answers 001.
+
+THE STABILITY SYSTEM (batch file + diagnostic + update choice)
+  Built for stability — "in case you download or do something wrong":
+  · Every program in this package carries its own batch/build file,
+    named and present in the folder: build-all.sh / build-all.bat,
+    build-data.sh, build-sounds.sh, build-sale.sh, package-163.sh,
+    benchmark.sh, run-tricorder.sh / run-tricorder.bat — and the
+    Python builders they drive (build_data.py, make_sounds.py,
+    build_sale.py, build_package_163.py, tricorder.py).
+  · Every program carries its own in-house diagnostic aboard. The
+    Tricorder's is SHIP'S DIAGNOSTIC on the SHIP deck: she checks her
+    own tools, links, sensors and state and reports plainly.
+  · The owner chooses the update mode in SETTINGS: AUTO (she checks
+    the version road — version.json, aboard — and announces a new
+    build herself) or MANUAL (she waits for the owner's word).
+    Updates flow the ladder way, free to buyers. She says plainly
+    what a web panel can and cannot do: she announces and points;
+    the swap is one download.
+  · Together they are the stability system: the diagnostic watches
+    her state; a bad download or a bad update gets caught by the
+    diagnostic, and RESTORE LAST GOOD STATE puts her back to the
+    last state the diagnostic certified good — Stanley's doctrine:
+    a rogue thing gets stopped, the drive checked, and put back to
+    its original state.
+
+LINK VERIFICATION — every road checked live at build time (Dec 23)
+  ANSWERED: USGS earthquake GeoJSON (2.5_day, 4.5_week,
+  significant_month — 200); Smithsonian GVP GeoServer WFS
+  (capabilities 200; GVP-VOTW layers incl. Holocene Volcanoes and
+  Eruptions1960 — JSON features served); Google Maps search road
+  (200); Google Earth web (200); Google Maps embed road (301 → the
+  embed); NORAD Tracks Santa, noradsanta.org (200); RainViewer and
+  the NWS roads (carried from 1.6.2, still answering in her
+  diagnostic).
+  DID NOT ANSWER from the build bench (403): the USGS Volcano
+  Hazards HANS API and the Smithsonian GVP web pages. No face in
+  this build depends on them; the volcano face rides the GVP
+  GeoServer, which answered, and the USGS Volcano Hazards Program
+  rides as a plain link-out on the Earth station. A link that
+  doesn't answer doesn't go in — these are named here instead.
+
+VIDEOS — SHRUNK FOR THE PACKAGE (Rick's rule: all of them)
+  The package carries compressed phone-panel cuts under the panels'
+  own filenames; the full masters stay in the folder, outside the
+  sale zip. Durations hold exactly.
+    teleport-captain.mp4   9,822,707 B →   285,987 B  (8.0 s)
+    teleport-crew.mp4     11,220,493 B →   277,046 B  (10.0 s)
+    bridge-captain-15s.mp4 4,736,039 B →   967,693 B  (15.0 s)
+    warp-out-10s.mp4         738,583 B →   129,358 B  (10.0 s)
+  Package size: 28,309,696 B (1.6.2, 51 entries) → 4,598,990 B
+  (this build, 70 entries — more aboard, a sixth of the weight),
+  verified from inside the zip. The demo package: 66 entries,
+  4,271,544 B.
+
+BENCHMARKS (the release gate — "we benchmark it and put the kinks
+out of it — we will have a working program")
+  Full benchmark per rung: every new section plus the whole 1.6.2
+  regression (A–M), the new-deck sections (N–S), interface routing
+  (T, 1.6.3.1 up), the Christmas window at faked dates (X, 1.6.5 up),
+  the demo trial (Y, demo). Final counts, plainly:
+    1.6.3          159 passed, 0 failed
+    1.6.3.1        165 passed, 0 failed
+    1.6.5          172 passed, 0 failed
+    1.6.6          172 passed, 0 failed
+    DEMO (1.6.6)   174 passed, 0 failed
+  Kinks found and fixed on the way, named not hidden:
+  · The seeded galaxy's lane web had unreachable islands — a course
+    to some systems had no road. The generator now bridges every
+    island to the mainland; every system is reachable.
+  · The Google embed loaded at boot whether or not the Captain
+    opened the station — it now loads only when the station opens
+    or is handed a place (his data is not spent on an unopened face).
+  · Tool/button counts in the harness were re-based per rung (the
+    NORAD station makes 32 tools from 1.6.5 up).
+  · The NORAD face's out-of-window prose named the season in two
+    spots; reworded so the name truly comes off the face outside
+    the window (the tracker site's own URL is the one exception —
+    it is the real road's address).
+  · One harness-environment note: this bench's jsdom has no
+    matchMedia and no canvas package, so check L5 skips with a note
+    and her canvas faces guard their contexts (they already did).
+    jsdom lays out no pixels — the first true visual pass is the
+    Captain's own look, as with 1.6.2.
+
+HOUSE RULES KEPT
+  Sounds on the sweep and every control; Stan's voice for course
+  reads, contact alerts and the earth watch; honest labels (LIVE
+  only where it is live, SHIP'S SIMULATION on the sim faces);
+  Safari / desktop / Windows 10–11 roads kept — the 1.6.2
+  compatibility sections re-run green on every rung. Nothing
+  stored, nothing paid, nothing behind a sign-in: every live face
+  draws from its real, verified, free public source at run time.
+  No Space edits, no GitHub push in this build — the parent routes
+  the showing.
+
+A NOTE FOR THE NEXT BUILD
+  No Fly Zone 2027 (the drone detector, building separately) will
+  also come as a Tricorder ADD-ON edition — a plug-in piece from
+  her own build, not a deck in this one. Nothing for it is built
+  into this package; the slot is hers when she is compiled.
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: REMERGE-NOTES.txt
+--------------------------------------------------------------------
+
+CAPTAIN RICK'S PERSONAL TRICORDER — REMERGE TEST BUILD
+======================================================
+"1.6.6 ON 1.6.2 INTERFACE — TEST" · Built 2026-12-23 at Rick's order:
+remerge the 1.6.6 with the 1.6.2 and see what happens, because he
+likes the 1.6.2 interface better. THIS IS A TEST BUILD, not a release.
+The shipped 1.6.6 package is untouched; neither Space was touched.
+Rick looks first and rules.
+
+HOW SHE WAS BUILT (build_remerge_test.py, aboard in this package)
+-----------------------------------------------------------------
+Face: tricorder-panel-v162.html, whole — her style sheet, her layout,
+her deck dressing, exactly as 1.6.2 shipped. A selector-by-selector
+diff proved the 1.6.6 style sheet only ADDED rules and modified none
+of hers, so her face carries over intact by construction.
+Guts: everything 1.6.6, grafted onto that face —
+  - both inline scripts, wholesale (all 1.6.6 logic, Stan Serial 001,
+    the stability system, the version road);
+  - the seven new sections (SPACE, WEAPONS, SEISMIC, VOLCANO, GOOGLE
+    EARTH STATION, SHIP'S DIAGNOSTIC, NORAD WATCH) at the same place
+    in the page where 1.6.6 wears them;
+  - the settings fleet picker + ship stat card + update choice;
+  - hull integrity, the full ship scan's twelve levels, the warp
+    station in the SHIP panel; the plate insignia/ship-name hooks;
+  - the 1.6.3 feature CSS and the 1.6.5 Christmas CSS, which are
+    written in her own design language (her variables, her radii);
+  - the extended honesty paragraph; the shrunken films (the package
+    carries the small cuts under the panels' own filenames, masters
+    stay ashore, same as the shipped package).
+Stamps: TRICORDER_VERSION stays "1.6.6" (her guts ARE 1.6.6); the
+faceplate reads VERSION 1.6.6 ON 1.6.2 INTERFACE — TEST; the settings
+button and heading say the same, plainly.
+
+WHAT HAPPENS — THE BENCHMARK (benchmark-harness-remerge.js, aboard)
+-------------------------------------------------------------------
+The 1.6.6 suite (the v163 harness) adapted: section T no longer tests
+the 1.6.3.1 interface — it tests the remerge (no clip-path or
+tile-shape dressing in her style; the new panels compute no cut
+corners; SPACE / WEAPONS / ORBIT controls route live under the old
+face). Run with VER=1.6.6, NTOOLS=32, FACE=1, XMAS=1.
+
+  Run 3 (the settled run): 173 passed, 0 failed.
+  Control: the shipped 1.6.6 panel under its own harness, same
+  flags: 172 passed, 0 failed.
+
+Every 1.6.6 capability rode under the 1.6.2 face and passed:
+32 tools in seven deck groups · SPACE deck + Space Charts + courses
+· laser banks + ballistic missiles through the full firing order
+(zero torpedoes, as built) · hull integrity + the twelve-level full
+ship scan · the fleet of ten in Settings · WARP (film on the
+flagship, drawn streaks on her sisters) · ORBIT for the nineteen
+bodies · SEISMIC (USGS) · VOLCANO (Smithsonian GVP) · the Google
+Earth station · the year-round NORAD station with Santa's name on
+the Dec 20–25 window only (verified at faked dates 19/20/24/25/26/27)
+· Stan 1000 · the diagnostic, the AUTO/MANUAL update choice, and
+RESTORE LAST GOOD STATE · Safari and desktop/Windows passes ·
+all of 1.6.2's own sections (transporter, bridge station, local
+radar, comms array, deck scanner, settings + persistence) unharmed.
+
+Run history, honest: run 1 failed 3 checks, all in the new section T
+and all three were wrong check premises, corrected in the harness —
+(1) my regex banned "button.geo", but .deck button.geo{border-top…}
+is 1.6.2's OWN per-group color rule; (2) jsdom reports an unset
+clip-path as "" rather than "none"; (3) the deck buttons' group
+class names (geo/met/space/…) are 1.6.2's own hooks — buildDeck()
+stamped them in 1.6.2, verbatim; the 1.6.3.1 pass only styled them.
+Run 2 failed 2 checks — "contact list renders the fleet's classes"
+and "a simulated hit drops hull integrity" — both sample the page in
+the same instant the simulation's own timers move (hostile return
+fire is setTimeout-scheduled in her code; the contact list paints on
+the sweep tick). Both passed in runs 1 and 3 and in the 1.6.6
+control. Timing weather in the harness, not damage from the remerge.
+
+WHAT DID NOT RIDE — NAMED PLAINLY
+---------------------------------
+1. The 1.6.3.1 interface dressing, by design — that was the point of
+   the experiment. The cut-corner clip-paths on the new panels and
+   readouts, and the per-deck tile shapes (button.space/.geo/.data/
+   .ship/.met/.bio/.comms border-radius families), are NOT in this
+   build: zero clip-path rules in her style sheet. The one cosmetic
+   rule from that block with no 1.6.2 counterpart, .card .kv div's
+   brass left border on stat-card rows, is likewise not carried —
+   the fleet stat card renders in her plain 1.6.2 card dress.
+2. Nothing else. No tool, deck, feed, film, or system was lost or
+   degraded in the code. The deck buttons keep their group class
+   hooks (hers since 1.6.2) with no tile rules attached — they wear
+   her plain button face with her own per-group border-top colors,
+   exactly as 1.6.2 shipped them.
+
+Bench note, as always: jsdom lays out no pixels and plays no real
+media — the first true visual pass is Rick's own look on a real
+phone or desktop.
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: README-UPDATES.txt
+--------------------------------------------------------------------
+
+========================================================================
+THE UPDATE SHELF — HOW UPDATE PACKAGES WORK
+The Captain's distribution ruling, Dec 23, 2026 — fleet standard.
+AARPOTECH.
+========================================================================
+
+THE RULING
+----------
+Updates ship as separate UPDATE PACKAGES — different updates,
+different packages. A package waits on the program's UPDATE SHELF.
+When the owner OPENS the program, the shelf is checked and ALL
+waiting packages apply at once, in order, each one
+checksum-verified as it lands, staging purged after each — and the
+panel reports plainly what applied. Updates are given away: free
+to everyone who owns the program, automatic at open. Nothing is
+ever taken silently, and a package that fails its checksums is
+refused whole and named — never half-applied.
+
+THE PACKAGE FORM (any house program can take the same shelf)
+------------------------------------------------------------
+A package is one ZIP. At its root:
+
+  update-manifest.json   What the package is and what it does.
+  README.txt             The update's own paper: what it carries,
+                         how it applies, how it is verified.
+  update_shelf.py        The applier itself, so the package can
+                         install the shelf onto a program that does
+                         not carry it yet (the bootstrap road).
+  payload/<path>         The changed files, each riding at the
+                         path it will hold inside the program.
+
+update-manifest.json carries:
+  format     "aarpotech-update-package" — the form's name.
+  update_id  The update's own number, in the Captain's naming
+             (Update 1.1 is "1.1").
+  order      An integer. Packages apply lowest-first when several
+             wait on the shelf together.
+  name       The update's name in plain words.
+  program    The program the package belongs to.
+  base       The build the package expects to land on.
+  created    The date the package was made.
+  files      Every payload file, named with its path, its size,
+             the SHA-256 of its bytes, and its action — "replace"
+             for a file the program already carries, "add" for a
+             new one.
+  notes      Anything the owner should know, in plain words.
+
+HOW A PACKAGE IS MADE
+---------------------
+1. Build the change into the program and verify it on the bench
+   (the scoped way: what changed, tested; the panel, regressed).
+2. Gather the changed files — no more, no less — into payload/ at
+   their program paths.
+3. Write update-manifest.json over them: every file's size and
+   SHA-256 counted from the bytes themselves.
+4. Write the package README: what the update carries, how it
+   applies, how it is verified — this document's words, made
+   specific to the update.
+5. Ride a copy of update_shelf.py at the package root.
+6. Zip the whole thing, whole and flat: the manifest, the README,
+   the applier, and payload/ — nothing else.
+The house builder for Update 1.1 is build_update_package.py, kept
+with the Tricorder's build papers; the same steps serve any
+program in the fleet.
+
+HOW IT APPLIES
+--------------
+The program carries update_shelf.py and an updates/ folder:
+
+  updates/shelf/     where waiting packages sit (one .zip each)
+  updates/staging/   the workbench — emptied after every package
+  updates/refused/   where a refused package is kept, with the
+                     report naming why
+  updates/applied.json        the record of what has landed
+  updates/last-update-report.txt   the last run, in plain words
+  updates/update-report.js    the same report, for the panel.
+                              A fresh install ships a standing-by
+                              report here so her face never points
+                              at a missing file; the first open
+                              replaces it with the real one.
+
+At open, the program (the Tricorder's tricorder.py) calls the
+shelf before she serves a page:
+  1. Every package on the shelf is read for its manifest and
+     sorted by (order, update_id).
+  2. Each package in turn: EVERY payload file is verified against
+     the manifest — size and SHA-256 — before a single file is
+     touched. All or nothing.
+  3. If every file in the program already matches its checksum,
+     the update is ALREADY ABOARD (it came in with a full build):
+     the report says so, the landing is recorded, and the package
+     is purged from the shelf. The store road and the package road
+     agree — the same update, either way she arrives.
+  4. Otherwise the payload stages into updates/staging/, the
+     files it replaces are backed up beside it, the new files
+     land and are re-verified where they lie, and the staging is
+     PURGED — build, then purge. If a landing fails midway, the
+     backups go back and the report names the failure; nothing is
+     left half-applied.
+  5. A package that fails verification, or whose manifest is
+     missing or malformed, is REFUSED: nothing applies, the
+     package moves to updates/refused/, and the report names the
+     file and the reason.
+  6. The panel reports what applied: her SHIP'S DIAGNOSTIC face
+     carries the shelf's report, read from update-report.js (or
+     from the program's /api/updates when she is served).
+
+THE BOOTSTRAP — HOW THE FIRST PACKAGE LANDS
+-------------------------------------------
+A program built before the shelf has no shelf to check. So the
+first package carries the shelf in her own payload: Update 1.1's
+payload holds the new panel, the new tricorder.py (which calls
+the shelf at open), update_shelf.py herself, and this paper. She
+is applied by hand, once, with her own applier:
+
+  python3 update_shelf.py update-1.1-seismic.zip  <the Tricorder's folder>
+
+— unzipped anywhere; the applier rides inside the package. From
+that landing on, the shelf is aboard, and every later package is
+just dropped into updates/shelf/ to apply at the next open.
+
+HOW IT IS VERIFIED
+------------------
+- Every payload file: SHA-256 + size, checked before landing and
+  again where it lies. The manifest is the contract; the bytes
+  must match it exactly.
+- All or nothing: one bad file refuses the whole package.
+- The record: updates/applied.json names every landed update —
+  its number, its order, its verdict, when it landed, how many
+  files it carried.
+- On the bench, Update 1.1 was proven three ways: applied by hand
+  to a standing 1.7 install (she gained the window); applied at
+  open from the shelf alongside a second package, in order, both
+  reported; and refused — a package with one byte changed in a
+  payload file was refused whole, by name, and the program stood
+  untouched.
+
+THE FLEET NOTE
+--------------
+Nothing here is Tricorder-only. Any house program that carries
+update_shelf.py and an updates/ folder has the shelf; any update
+for any program can be packed in this form. Different updates,
+different packages — one shelf, one rite, every program.
+========================================================================
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: BENCHMARK.txt
+--------------------------------------------------------------------
+
+CAPTAIN RICK'S PERSONAL TRICORDER — V1.6.2 STABLE RELEASE BENCHMARK
+====================================================================
+Run 2026-12-23, at Rick's order: compile her, benchmark her, double-
+check her end to end. Harness: Node + jsdom, the release panel served
+over local HTTP from the build folder, live timers, network answered
+with canned NWS / Zippopotam / RainViewer / Library of Congress
+responses, speech and media stubbed and recorded. The harness itself
+rides in the package (benchmark-harness-v162.js) — readable, re-runnable.
+
+RESULT: 99 checks passed, 0 failed.
+
+A — BOOT & STAMPS (6/6)
+  Boots with zero page errors. TRICORDER_VERSION reads "1.6.2" in her
+  code; the faceplate carries VERSION 1.6.2 — STABLE; the SETTINGS
+  button and the SETTINGS heading carry the stamp too.
+
+B — TOOLS, COUNTED AND EXERCISED (5/5)
+  24 tools aboard, counted from her own registry: GEO 7 (EMF,
+  Radiation, Sound, Light, Motion, Wi-Fi, Packet Log) · MET 4
+  (Environment, Weather Radar, Weather Radio, Local Radar) · BIO 3
+  (Oxygen, Life Signs, Weed Scan) · COMMS 3 (Maritime, Police,
+  Railroad) · DATA 2 (Planet Database, National Library) · SHIP 5
+  (Stan 1000 chat, Systems Scan, Deck Scanner, Comms Array,
+  Transporter). Six deck groups, 25 deck buttons (24 + SCAN PLANET).
+  Every deck tool was swept ON and OFF clean (22 in the mass run;
+  Local Radar and the Transporter have their own sections below).
+  Zero page errors across the whole run.
+
+C — STAN 1000, SHIP'S COMPUTER (6/6)
+  Answers identity and a capital from his bank; reports the
+  transporter's live lock state when asked; his answers are spoken;
+  the VOICE switch turns off and on and persists.
+
+D — SYSTEMS SCANNER (2/2)
+  All seven systems swept with live status — Engines, Electrical,
+  Docking Bays, Life Support, Oxygen:CO, Power, Fuel — each with its
+  peak meter. The engine card reads 420 INTERSTELLAR with the
+  Captain's dimensions (core 4.20 M, length 12.6 M).
+
+E — COMMS ARRAY (3/3)
+  The sweep completes over all seven links; every link carries a
+  verdict; the two directory links (police, railroad) are labeled
+  DIRECTORY — no signal numbers invented for them.
+
+F — DECK SCANNER (2/2)
+  She counts the watch, names who is on deck, and says the count
+  aloud ("There's three on deck" — the number she rolled).
+
+G — LOCAL RADAR (4/4)
+  First run asks for the ZIP once; 90210 lands Beverly Hills as the
+  radar home; the ZIP persists in her store; changing to 60601
+  re-keys everything to Chicago. Works on install, as ordered.
+
+H — TRANSPORTER (24/24)
+  Three full transports, every lock step checked each time: energize
+  locked while hunting; one signature earns Stan's "Only one
+  signature, Captain — still hunting" and the switch stays locked;
+  both signatures earn his spoken "Ready to teleport, Captain" and
+  unlock the switch. Energizing opens the Teleportation Screen with
+  one of our two cuts, spikes the named TRANSPORTER ALERT on the EMF
+  readout, and the arrival registers aboard (deck company +1, named).
+  Both cuts proven: the crew's revolving door, and — with the roll
+  forced for the check — the Captain's own beam-up in blue, the
+  every-now-and-then treat. Transport 1 ran the full drawn-shimmer
+  timeline end to end (the no-video road); transports 2–3 completed
+  through the video's own ended event.
+
+I — BRIDGE STATION (8/8)
+  BRIDGE press: Stan speaks Rick's line first, verbatim — "Bridge,
+  go ahead — this is your Captain speaking." — and only then does
+  the clip play; the picture becomes the movie in its own frame;
+  the clip's end returns the still portrait. Enter on the portrait
+  (keyboard) and clicking the portrait itself both contact the
+  bridge. The portrait is focusable (tabindex, button role) and is
+  the build's icon.
+
+J — SETTINGS & PERSISTENCE (11/11)
+  Settings opens; all seven color presets apply live; Second in
+  Command Blue re-skins her; custom colors apply; the ID spot takes
+  the owner's name and an avatar pick; personalization persists to
+  her store — and a true second load wakes wearing it, zero errors.
+
+K — SAFARI PASS (16/16) — each item checked by name
+  K1  Audio: the engine takes webkitAudioContext; she sounds with
+      ONLY the webkit context aboard.
+  K2  Voices: a voiceschanged listener is registered the safe way
+      (addEventListener); cold list first (Stan speaks unvoiced,
+      honestly), and once the list lands he speaks IN a named voice
+      — never a null voice.
+  K3  Speech warms inside the first user gesture (the silent prime),
+      the road iOS demands.
+  K4  Mic: webkitSpeechRecognition alone opens voice input; with no
+      recognition aboard, the mic button disables itself with a
+      plain note and typing stays live.
+  K5  Motion: the iOS tap-to-allow road runs — granted, the sensor
+      goes live; refused, she answers honestly and invents nothing.
+  K6  Video: both clips carry playsinline + webkit-playsinline; the
+      transporter clip carries muted — they play inline on iPhone,
+      no full-screen jump, no refusal.
+  K7  Storage: with localStorage blocked outright (Safari private
+      mode), she boots clean and settings still apply from memory
+      for the session.
+  K8  Magnetometer: where Apple offers no API (iPhone Safari), the
+      EMF tool gives the honest labeled answer, read live.
+  K9  Recognition wired under both names (standard + webkit).
+  K10 Legacy getUserMedia fallback shim aboard for older browsers.
+
+L — DESKTOP & WINDOWS 10/11 PASS (8/8)
+  Desktop layout block aboard (min-width 1024px): wide unit,
+  two-column systems/comms grids, larger tool grid. Hover states
+  aboard; keyboard focus rings aboard; reduced-motion respected.
+  Render check: at jsdom's 1024px desktop width the desktop rules
+  take her — the unit computes wider than the phone measure
+  (993px against the 720px phone cap). Every control is a real
+  button or input — the whole instrument is keyboard-walkable.
+  Syntax floor: her code is plain ES5-style (no arrow functions, no
+  template literals, no const/let) — nothing a Windows 10-era
+  browser chokes on; every modern API is feature-detected with a
+  labeled fallback (zero boot errors prove the guards).
+
+M — HER PICTURES & FILMS, PROBED (4/4)
+  teleport-captain.mp4 = 8.0s · teleport-crew.mp4 = 10.0s ·
+  bridge-captain-15s.mp4 = exactly 15.0s (ffprobe) · both bridge
+  stills aboard.
+
+PYTHON SIDE
+  All six Python files compile clean (py_compile). The server was
+  started and answered: /api/planets returns the NASA database,
+  the panel serves HTTP 200. Standard library only; no platform-
+  specific paths anywhere in the code (grep-verified).
+
+WHAT THE HARNESS CANNOT SEE — SAID PLAIN
+  jsdom is not a phone and not a desktop browser: it runs her code
+  and her stylesheet rules, but it does not lay out pixels or play
+  real media, and its "Safari" is the webkit-shaped surface
+  (webkit-prefixed APIs, async voices, blocked storage) simulated
+  at the API boundary — the same boundaries her fallbacks are
+  written against. The desktop check proves her desktop rules
+  apply at desktop width; the first full visual pass at a real
+  desktop and a real iPhone is the Captain's own look, as always.
+
+================================================================
+THE 1.6.3 LINE — 2026-12-23 (harness: benchmark-harness-v163.js,
+sections A–M regression + N–S new decks + T interface routing +
+X Christmas window at faked dates + Y demo trial)
+  1.6.3          159 passed, 0 failed
+  1.6.3.1        165 passed, 0 failed
+  1.6.5          172 passed, 0 failed
+  1.6.6          172 passed, 0 failed
+  DEMO (1.6.6)   174 passed, 0 failed
+Kinks fixed on the way: galaxy lane islands bridged (every system
+reachable); Google embed made lazy (loads when the station opens);
+per-rung tool counts (32 tools from 1.6.5 with the NORAD station);
+NORAD face prose cleaned so the seasonal name truly leaves the face
+outside the Dec 20–25 window. Bench note: this jsdom has no
+matchMedia/canvas package — L5 skips with a note; canvas faces guard
+their contexts. Package: full 70 entries / 4,598,990 B (1.6.2 was
+51 / 28,309,696 B); demo 66 / 4,271,544 B. Small video cuts aboard
+under the panels' own filenames; masters stay in the folder.
+
+
+--------------------------------------------------------------------
+SOURCE NOTE: DATA-BACKGROUND.txt
+--------------------------------------------------------------------
+
+CAPTAIN RICK'S PERSONAL TRICORDER — COMPLETE DATA BACKGROUND
+AARPOTECH · Version 1.6.2 (stable) · compiled 2026-12-23
+
+This document is the full background on every dataset, feed,
+bank and file the instrument uses: what it is, where it came
+from, how much of it there is, and the license or credit it
+rides under. Rick's architecture rules the whole list: the
+program stays light — data comes through LINKS, fetched live
+at switch-on — and the few files that ride in the package are
+named here, one by one. Honest labels throughout: what is real
+says so, what is simulated says so, what is a directory says so.
+
+
+================================================================
+1. THE PLANET DATABASE — NASA
+================================================================
+FILE: planet_database.json (19,070 B) + planet-data.js
+      (20,254 B, the same database rendered for the panel)
+MODULE: planet_database.py · BUILDER: build_data.py
+COUNT: 19 bodies — Mercury, Venus, Earth, Mars, Jupiter,
+  Saturn, Uranus, Neptune, Pluto, Ceres, Eris, Haumea,
+  Makemake, Moon, Titan, Europa, Enceladus, Ganymede, Triton.
+SOURCE: NASA Planetary Fact Sheets (NSSDCA,
+  nssdc.gsfc.nasa.gov/planetary/factsheet/) — values read off
+  the live fact sheets during the build and spot-checked line
+  by line: diameter, mass, gravity, mean temperature,
+  distance, orbital period, rotation, day length, moon counts
+  (Saturn 274, Jupiter 95, as the sheets now stand).
+  Atmospheres: NASA published compositions, with percentages.
+  Coordinates: IAU Working Group on Cartographic Coordinates
+  pole RA/Dec, prime meridian and axial tilt as published by
+  NASA; the far dwarf planets' poles are marked "published
+  values vary by study" rather than dressed up.
+  Per-body map/photo links verified live at build time:
+  NASA Science planet pages 11/11 HTTP 200; NASA/JPL
+  Photojournal target pages 16/16 HTTP 200. (USGS
+  Astrogeology answered 403 to the build machine; its links
+  were left out instead of shipped unverified.)
+LICENSE/CREDIT: NASA factual data — public domain in
+  practice; credited on every card. NASA Science and NASA/JPL
+  Photojournal linked, not copied.
+LIFE LINE (on every card, plainly): Earth is the only body
+  with confirmed life. Europa, Enceladus, Titan and Mars
+  carry unconfirmed-candidate notes, labeled unconfirmed.
+
+
+================================================================
+2. THE WEATHER ROADS — NWS / NOAA
+================================================================
+ROADS (no key, fetched live at switch-on):
+  * ZIP/postal geocode — api.zippopotam.us (free public API).
+  * Location point — api.weather.gov/points/{lat,lon} returns
+    the grid + radar station for the spot (verified live:
+    48842 -> KGRR Grand Rapids; 90210 -> KSOX, the station the
+    NWS itself assigns that point).
+  * ENVIRONMENT scan — the nearest NWS station's latest
+    observation (temperature, humidity, wind, pressure).
+  * WEATHER RADAR — the live ridge radar loop GIF at
+    radar.weather.gov for the assigned station.
+  * LOCAL RADAR (v1.5.1) — same NWS road at home; worldwide,
+    RainViewer's free public radar API (past frames as live
+    tiles over OpenStreetMap tiles, animated frame by frame).
+LICENSE/CREDIT: National Weather Service / NOAA data is
+  public domain (U.S. federal work). RainViewer is a free
+  public tile service, credited on the radar panel.
+  OpenStreetMap tiles © OpenStreetMap contributors, credited
+  on the panel. Zippopotam.us is a free public API.
+
+
+================================================================
+3. THE RADIOS — LIVE STREAMS AND DIRECTORIES
+================================================================
+WEATHER RADIO — WXK81 (Onondaga, 162.400 MHz, Lansing MI)
+  via the GWES volunteer relay. Verified by capture at build
+  time: 112,000 bytes pulled, ffprobe decodes MP3.
+MARITIME RADIO — the Elliott Bay Marine VHF Monitor
+  (seattleboatradio.com), a volunteer SDR relay of Puget Sound
+  VTS traffic. Verified by capture: 67,584 bytes, MP3 decodes.
+  No direct Great Lakes marine stream could be verified —
+  Broadcastify's Great Lakes feeds (Duluth-Superior 37404,
+  Lake Erie 37640) sit behind its player (direct audio
+  answers HTTP 401, tested with and without a session) — so
+  the Great Lakes feeds are LINKED on the directory panel and
+  labeled, never faked.
+POLICE SCANNER — DIRECTORY MODE. Ingham County's feeds are
+  real and busy on Broadcastify (Greater Lansing Area Public
+  Safety; Ingham County Fire and EMS, feed 7160 among them),
+  but direct audio is 401-locked, so the tool takes the owner
+  to their own area's feeds and says so on its face.
+RAILROAD SCANNER — DIRECTORY MODE. Railroad Radio's
+  directory verified live; no direct Michigan rail stream
+  verified, none shipped.
+LICENSE/CREDIT: streams are played through their own relays,
+  never recorded, copied or redistributed by the program.
+
+
+================================================================
+4. THE NATIONAL LIBRARY — LIBRARY OF CONGRESS
+================================================================
+ROAD: loc.gov free public API (no key), searched live from
+  the DATA deck. Verified live from the build machine (real
+  JSON results; loc.gov is slow — about 33 seconds — and the
+  panel waits for it; the panel also links her own search
+  page if the line fails).
+LICENSE/CREDIT: Library of Congress public API — U.S.
+  federal source, credited on the panel.
+
+
+================================================================
+5. STAN 1000 — THE SHIP'S COMPUTER AND HIS BANKS
+================================================================
+Stan is the ship's computer — the Stan 1000 (Stanley
+Do-Right). The chat box is his voice: he talks to whoever
+holds the instrument. His banks, all riding in the program:
+  * THE SHIP BANK — 20 entries written for this instrument:
+    identity, the ship, the Captain, greetings, a live
+    how-are-you answered from the ship's own power/fuel
+    state, help, the program, settings/colors, the ID spot,
+    price/demo, Stanley, the Weed Scan, the Ghost Detector,
+    weather, ship's time, a joke, thanks, sign-off, music,
+    and one gentle deflection.
+  * LIVE INTENT ROUTES — 11: deck count, systems scan, comms
+    array, local radar, and single-system answers (engines,
+    fuel, power, air, life support, electrical, docking)
+    read from the LIVE ship state, not a script. Ask "how
+    many on deck" and he RUNS the deck scan and speaks its
+    count; ask for a systems scan and he runs the sweep and
+    speaks its summary.
+  * STANLEY'S K-12 BANK — stanley-brain.js (12,906 B):
+    Stanley Do-Right's knowledge bank, extracted by script
+    from the Stanley panel on 2026-12-23 — about 137 pattern
+    entries + 68 state capitals. AARPOTECH's own bank, built
+    in-house; no outside dataset.
+  * THE HONEST FALLBACK — what is beyond his bank, he says
+    so, and points to the National Library (section 4).
+VOICE: the device's own speech synthesis (owner picks the
+  voice in the ship's computer panel; VOICE ON/OFF persisted).
+  Mic input where the browser offers speech recognition;
+  where it doesn't, the MIC button disables itself and the
+  panel says so. Typing always works. No cloud, no account —
+  Stan lives in the program.
+SEARCH BEHIND HIM: what Stan doesn't know goes out through
+  Captain Rick's Navigational Chart engines — Google (home
+  base), Bing, DuckDuckGo, Yahoo, Brave, Startpage — the
+  Chart's verified URL patterns, re-verified against a hard
+  test string ("rock & roll 100%? café #1 +more").
+
+
+================================================================
+6. THE SHIP'S OWN STATE — SS DOOBER TELEMETRY (SIMULATED)
+================================================================
+The SYSTEMS SCAN reads seven ship systems — ENGINES,
+ELECTRICAL, DOCKING BAYS, LIFE SUPPORT, OXYGEN:CO RATIO,
+POWER, FUEL — each with a live, gently drifting reading, a
+status word, and its own peak meter. These are the ship's
+own played telemetry inside the program, presented as the
+ship's state; they are not a real vessel's sensors, and the
+build record says so.
+THE ENGINE — Rick's spec, on the engine card:
+  420 INTERSTELLAR ENGINE · CLASS Interstellar main drive ·
+  RATING 420 Interstellar Units · CORE Ø 4.20 M · LENGTH
+  12.6 M (42.0 FT) · THROAT 2.1 M · CASE Ø 14.0 FT · FUEL
+  Deuterium cell banks · MOUNT SS Doober stern keel.
+DECK SCANNER — counts the souls on deck: a weighted roll
+  (1–8; 25% of watches are just the Captain alone), re-rolled
+  on every scan and every 15 s while on. Stan speaks the
+  count. Transporter arrivals join the count (+1, named).
+COMMS ARRAY — sweeps the seven comm links of section 3–4 one
+  by one: the five live links are truly asked (host pinged,
+  round-trip ms reported, ANSWERS / NO ANSWER plain); the
+  two directory links report DIRECTORY and never get a fake
+  signal number.
+
+
+================================================================
+7. THE TRANSPORTER AND ITS VIDEOS
+================================================================
+FLOW (a lock, not a button-mash): ARM -> Stan hunts BOTH EMF
+  signatures (ship + planet) -> one signature earns "Only one
+  signature, Captain — still hunting" -> DUAL LOCK earns
+  Stan's spoken "Ready to teleport, Captain" and lights
+  ENERGIZE -> the TELEPORTATION SCREEN plays the transport ->
+  ARRIVAL registers on the deck count and Stan welcomes the
+  passenger by voice. The beam spikes a named TRANSPORTER
+  ALERT on the GEO EMF readout (the µT line itself stays the
+  phone's own magnetometer — stated on the face).
+PASSENGERS: a different generated soul each transport, drawn
+  in our own SVG hand in the SS Doober's crew colors — GOLD,
+  BLUE or RED. Every now and then the passenger is the
+  Captain himself, beaming in BLUE.
+THE VIDEOS (Rick's ruling: our two transporter videos ARE
+  the teleportation videos; package files beside the panel):
+  * teleport-captain.mp4 — 8.0 s · 9,822,707 B · the
+    Captain's solo beam-up in blue (made in-house for
+    AARPOTECH from Rick's own captain reference).
+  * teleport-crew.mp4 — 10.0 s · 11,220,493 B · the crew's
+    revolving door in red, green and gold (made in-house).
+  Where a video cannot play, a drawn shimmer sequence runs
+  the transport instead — same phases, same arrival.
+SOUND: the transporter shimmer is our own synthesis (four
+  detuned glissando voices with tremolo, in the sfxr
+  lineage) — no borrowed effect, no other show's marks.
+
+
+================================================================
+8. THE BRIDGE STATION
+================================================================
+THE PICTURE — bridge-captain.jpg (456,092 B, the full
+  original Rick sent: himself seated in the captain's chair
+  aboard the SS Doober, SS DOOBER plaque behind him) and
+  bridge-captain-face.jpg (61,137 B, the 520 px copy that is
+  the button face, the panel's favicon and the package
+  icon). The picture is the whole icon of the thing.
+THE CLIP — bridge-captain-15s.mp4 (4,736,039 B): the first
+  exactly 15.0 seconds of Rick's own bridge video (cut with
+  ffmpeg, 360 frames at 24 fps, audio trimmed to match;
+  ffprobe: video 15.000000 s, audio 15.000000 s, 720x1280
+  H.264 + AAC). Press BRIDGE -> Stan speaks first, in Rick's
+  exact words: "Bridge, go ahead — this is your Captain
+  speaking." -> the picture becomes the movie in its own
+  frame -> the still picture returns.
+SOURCE: Rick's own photo and video, sent by him for this
+  build. AARPOTECH holds them as the Captain's own material.
+
+
+================================================================
+9. THE SOUND SET
+================================================================
+PANEL SOUNDS — synthesized live by the panel herself
+  (WebAudio, no audio files): every scan has its own sound
+  and its own peak meter (house sound rule — sounds for
+  everything, even a button's click, plus a background
+  ambience behind its own switch where the build carries
+  one). v1.5.1 set: systems staircase 240->1200 Hz; deck
+  sonar 880/659 Hz; comms steps 990/1320 Hz + 1568/2093 Hz
+  answer chime; local radar rotating 392/740 Hz; chat chime
+  1240/1560 Hz; transporter shimmer (section 7).
+PACKAGE WAVS — sounds/ (8 files, 268,278 B total), rendered
+  by make_sounds.py, synthesized in code, no recordings
+  lifted from anywhere: beep.wav, chirp.wav, lid_whir.wav,
+  radio_static.wav, scan_warble.wav, sweep_on.wav,
+  sweep_off.wav, weed_sting.wav.
+LINEAGE: sfxr (DrPetter, MIT) is the named ancestor of
+  synthesized interface sound; our sounds are our own code
+  in that spirit — no sfxr code or files are embedded.
+
+
+================================================================
+10. PERSONALIZATION — COLORS, ID SPOT, AVATARS
+================================================================
+COLOR SCHEMES (SETTINGS): 7 role presets restyle the whole
+  instrument live — CAPTAIN (brass), SECOND IN COMMAND
+  (blue), OPERATIONS (red), SCIENCE (green), ENGINEERING
+  (gold), TACTICAL (violet), STEEL (gunmetal) — plus CUSTOM
+  pickers (background, accent, screen glow). Everything is
+  color-changeable; all of it lives in SETTINGS.
+ID SPOT: the owner's own photo (read on the device only,
+  downscaled to 256 px, never sent anywhere) + name, riding
+  in the corner of the panel; or one of the 10 built-in
+  avatars. Persistence is the program's own storage on the
+  owner's device (keys "ssdoober.tricorder.v15" /
+  "ssdoober.tricorder.v151") — nothing leaves the device.
+THE AVATAR SET — pictures/avatars/ (10 files + CREDITS.txt),
+  gathered through Captain Rick's Navigational Chart under a
+  strict license gate (CC0 / public domain only):
+    01 Moonwalker (Gold Visor) — NASA Apollo 11 photo
+       AS11-40-5903 (Aldrin, by Armstrong) — Public Domain
+       (PD-USGov-NASA), via Wikimedia Commons.
+    02 Robot Crew (Robonaut 2) — NASA photo JSC2009-E-155300
+       (Markowitz) — Public Domain (PD-USGov-NASA).
+    03 Alien Portrait — pauliuw, OpenGameArt — CC0.
+    04 Reticulan (Grey Alien) — surt, OpenGameArt — CC0.
+    05 Spacewalk Helmet — FreeSVG #16016 — Public Domain/CC0.
+    06 Spaceboy Helmet — FreeSVG #148363 — Public Domain/CC0.
+    07 Space Armor Astronaut — FreeSVG #16021 — PD/CC0.
+    08 Astronaut (Line Art) — FreeSVG #68659 — PD/CC0.
+    09 Sci-Fi Soldier — OpenGameArt — CC0.
+    10 Pixel Astronaut — Nathan_4312, OpenGameArt — used
+       under the item's CC0 option.
+  Rejected at the gate (in CREDITS.txt): CC-BY-SA/GPL
+  portrait series; one set with an unclear grant. No other
+  show's designs or marks anywhere.
+
+
+================================================================
+11. METERS, GAUGES AND ICONS — THE OPEN SHELF, HONESTLY
+================================================================
+The v1.5.1/add-on sweeps worked GitHub and SourceForge
+  (through the Chart, per Rick's standing rule) — the full
+  catalog is tricorder-addon-catalog.txt (19 finds, 16
+  shippable). What this instrument actually rides on:
+  * web-audio-peak-meter (Evan Sonderegger, GitHub, MIT) —
+    the reference convention for peak-hold/decay behavior.
+    Our PeakMeter is AARPOTECH's own code written to that
+    convention, in the style of Rick's own Original Peak
+    Meter ($18, live on Gumroad).
+  * canvas-gauges (Mikhus, MIT) and gauge.js (bernii, MIT) —
+    consulted as gauge-design references; not embedded.
+  * Open Icon Library (SourceForge, 10,000+ icons) — dug
+    through; its licenses are PER-ICON mixed (PD/CC/GPL/
+    LGPL in one pack), so no icon was embedded without a
+    per-file read; the panel's glyphs are its own in-code
+    shapes.
+  * SourceForge's meter shelf (CSA Plugins, FreeLCS, Peace)
+    — GPL desktop software: run-only reference, never
+    embedded in a sold product. Nothing taken.
+  * Bridge-station player references: Plyr (GitHub, MIT),
+    Video.js (Apache-2.0), OpenPlayerJS (GitHub, MIT) — all
+    license-clean, none embedded: a framework would outweigh
+    one 15-second in-frame clip. The station is our own code
+    in the panel's pattern (native HTML5 <video>).
+BOTTOM LINE, PLAIN: every component in the program is
+  AARPOTECH's own code, with the best open work as material
+  and map — Rick's doctrine.
+
+
+================================================================
+12. THE NAME AND WORD SOURCES — SHARED WITH THE FLEET
+================================================================
+The Tricorder carries no name bank of her own (that is the
+Ghost Detector's Book of Names, a separate instrument). What
+the fleet shares, for the record: the Detector's rolls are
+U.S. federal public domain — the Social Security
+Administration's given-name rolls (1880–present; 100,364
+names) and the Census Bureau's 2010 surname file (162,253
+surnames) — reached via GitHub mirrors after ssa.gov and
+census.gov refused this machine at their CDN edge (HTTP
+403), and verified against the publishers' own figures
+before use. The deceased are reached by LINK, never stored:
+FamilySearch, Find a Grave, BillionGraves, the U.S.
+National Archives Catalog, Chronicling America — each
+verified live on 2026-12-23. The Ghost Detector's own data
+background rides in her own package.
+
+
+================================================================
+13. SENSORS — REAL WHERE THE PHONE HAS THEM
+================================================================
+EMF: Generic Sensor Magnetometer (real µT + sweep graph).
+Sound: microphone via getUserMedia + AnalyserNode (relative
+  dB). Light: AmbientLightSensor where exposed, else a
+  camera-brightness estimate labeled ESTIMATE. Motion:
+  DeviceMotion (iOS permission on the Captain's tap).
+  Wi-Fi: the real connection (navigator.connection —
+  effective type, downlink estimate, online state); a web
+  page cannot list nearby networks, so the "nearby networks"
+  sweep is three invented ship networks labeled SIMULATED.
+Packet log: the tricorder's OWN traffic only (her fetches
+  via a logging wrapper + PerformanceObserver), labeled.
+RADIATION and OXYGEN: no phone carries those sensors —
+  SIMULATED scans, banner-labeled on the screen itself,
+  playing in the normal background band / at Earth's 20.9%.
+Where a browser exposes no magnetometer (iPhone Safari),
+  the screen says so plainly and invents nothing.
+
+
+================================================================
+14. LOCATION
+================================================================
+One location system for the whole ship: the LOCATION button
+asks the device's location (the permission prompt is the
+user's own tap); reverse-geocoded free via OpenStreetMap
+Nominatim (BigDataCloud's client API as fallback — verified
+live: the home coordinates answer "Lansing, Ingham County,
+Michigan"). The ZIP box is the manual override. Default
+until set: home — Holt/Lansing, Michigan 48842. Radar,
+environment, weather and the scanner directory key to it.
+
+
+================================================================
+15. THE BENCHMARK RECORD AND BUILD NOTES
+================================================================
+BENCHMARK.txt — the full every-button benchmark of the
+  shipped build (33/33 panel checks, 6/6 Python server
+  endpoints, 2 radios audio-verified, directories stated).
+PREVIEW-NOTES.txt — the v1.5 personalization build record
+  (29/29 harness checks).
+PREVIEW-NOTES-151.txt — the v1.5.1 build record (63/63),
+  the consolidation compile record (Stan 1000 + transporter
+  harnesses 30/30 and 20/20) and the Bridge Station addendum
+  (18/18 + 30/30 regression).
+BUILD-NOTES.txt — how she was built and verified, order by
+  order.
+THE v1.6.2 RELEASE — BENCHMARK.txt leads with the stable
+  release benchmark: 99 checks passed, 0 failed (boot/stamps,
+  all 24 tools exercised, Stan 1000, systems, comms array,
+  deck scanner, local radar, transporter 24/24, bridge
+  station, Safari section, desktop/Windows checks). The
+  harness that ran it rides in the package, readable and
+  re-runnable: benchmark-harness-v162.js. RELEASE-NOTES-162.txt
+  carries what 1.6.2 holds and how she was checked.
+
+
+================================================================
+16. LICENSE FOR THE PACKAGE ITSELF
+================================================================
+LICENSE.txt — the AARPOTECH Attribution License rides in
+  the package and on everything the merged code touches.
+  The full code ships inside the package, readable and
+  editable (house code rule — no black boxes). Access is
+  Rick's model: buyers (full code with purchase),
+  ADMINISTRATION (Rick), and the program itself. The full
+  build lives in the PRIVATE repo aarpotech1/
+  captain-ricks-tricorder; the public demo repo is
+  aspects-only.
+
+— End of data background —

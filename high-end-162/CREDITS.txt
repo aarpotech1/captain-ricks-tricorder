@@ -1,0 +1,38 @@
+CREDITS — TRICORDER 2.0 · every free source aboard, named
+=============================================================
+The work as a whole: Captain Rick's Personal Tricorder, by AARPOTECH —
+licensed to Rick / AARPOTECH (LICENSE-AARPOTECH.txt). Free components
+ride under their own licenses; their texts are in this folder.
+
+FONTS (SIL Open Font License 1.1 — texts: OFL-*.txt)
+  Orbitron ............ The Orbitron Project Authors (Google Fonts)
+  Rajdhani ............ Indian Type Foundry (Google Fonts)
+  Share Tech Mono ..... Carrois Type Design, Ralph du Carrois (Google Fonts)
+  Michroma ............ The Michroma Project Authors (Google Fonts)
+
+PLANET TEXTURES (MIT — text: LICENSE-threejs.txt)
+  earth_atmos_2048.jpg, earth_normal_2048.jpg, earth_specular_2048.jpg,
+  moon_1024.jpg ....... three.js authors (github.com/mrdoob/three.js)
+
+SOUNDS, SURFACE MAPS, AMBIENCE (CC0 1.0 — text: CC0-OpenAssets.txt)
+  OpenAssets sci-fi sounds (11), sci-fi textures (13), and
+  "Orbital Shipyard Horn" (sci-fi music) ... Ant Games, via
+  github.com/open-era/OpenAssets — fetched with SHA-256 verification
+  by the catalog's own tool.
+
+BUTTON ICONS (ISC — Lucide)
+  33 tool icons, inline SVG in the panel ....... Lucide Icons
+  (github.com/lucide-icons/lucide) — ISC license, text:
+  credits/LICENSE-lucide.txt. The engine of the house is now
+  GODOT 4.8 (MIT, godotengine.org); her stage rides in the
+  webgl-stage update. Panda3D keeps her own posts.
+
+3D ENGINE (Modified BSD — panda3d.org)
+  Panda3D 1.10.16 rendered her worlds (not redistributed in this
+  package; named here because her renders were made with it).
+
+DATA ROADS (live, by link — nothing stored)
+  Aircraft: adsb.lol (ODbL 1.0) · Weather: National Weather Service,
+  RainViewer · Vessels: MarineTraffic live map · Earth views: Google.
+
+UPDATE +0.1 — NOTES & CREDITS UPDATE, December 23, 2026: this paper set's compiled notes (COMPILED-NOTES.txt, 582,078 B of harness and build record) fold into the Tricorder's 1.8 papers. her papers record this as the +0.1 Notes & Credits Update (no version number stood on her papers to bump).

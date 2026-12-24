@@ -1,0 +1,30 @@
+CREDITS — CAPTAIN RICK'S PERSONAL TRICORDER
+Every person and project whose work helped build her, named with
+what they gave and under what license. Nobody's work rides in her
+unnamed. (The Captain's acknowledgment law, Dec 23, 2026.)
+
+UPDATE +0.1 — NOTES & CREDITS UPDATE, December 23, 2026: version 1.7 → 1.8 on her papers and her install package (the +0.1 Notes & Credits Update; no behavior changes). The high-end (2.0-line) paper set carries its own CREDITS.txt in high-end-162/.
+
+THE MAKERS
+  Captain Rick of AARPOTECH — design, direction, and the word on
+  every build. Sunny at the desk — build and papers. AARPOTECH's own
+  code rides under the license in this folder.
+
+BORROWED — NAMED WITH SOURCE AND LICENSE
+  Ship icons — the pattern and silhouette language of game-icons.net
+  (CC BY 3.0; artists including Delapouite, Lorc, and Skoll), Kenney
+  (kenney.nl, CC0), and Tabler Icons (MIT). Honestly, per her own
+  ICON-CREDITS.txt: the glyphs shipped are AARPOTECH's own polygon
+  drawings made in that silhouette spirit.
+  THE BENCH — Terry 002 ran 173,000 activations with 0 errors on the
+  Update 1.1 build; Stan's diagnostic on her read 0 FAIL. Both stand
+  in this build's own record.
+
+LANGUAGES & PLATFORMS — THANKED BY NAME
+  Godot Engine — her engine (MIT License, © the Godot Engine
+  contributors, godotengine.org).
+  Python — the Python Software Foundation and the Python community.
+  The web platform — HTML, CSS, and JavaScript (W3C / WHATWG).
+
+THE HOUSE'S OWN WORK
+  Five decks, fit to screen, Christmas lifted out at the Captain's word — and Update 1.1 aboard: the EARTHQUAKE WATCH window and the UPDATE SHELF.
