@@ -1,9 +1,24 @@
 CAPTAIN RICK'S PERSONAL TRICORDER — by AARPOTECH
 
-VERSION 1.6.2 — STABLE (2026-12-23). Rick's ladder: 1.5, 1.5.1,
-then 1.6.2 — his number. Benchmarked end to end before release:
-99 checks, 0 failed (see BENCHMARK.txt; the harness that ran them
-rides in this package as benchmark-harness-v162.js).
+=====================================================================
+#1 OFFICIAL FLAGSHIP RELEASE
+Tricorder v1.6.2 is Captain Rick's #1 Official Flagship Tricorder
+by Richard Dale Medcoff Jr. / AARPOTECH.
+=====================================================================
+
+VERSION 1.6.2 — #1 OFFICIAL FLAGSHIP (2026-12-23). Rick's ladder:
+1.5, 1.5.1, then 1.6.2 — his number. Benchmarked end to end before
+release: 99 checks, 0 failed (see BENCHMARK.txt; the harness that
+ran them rides in this package as benchmark-harness-v162.js).
+
+The root panel (tricorder-panel.html and index.html) is the
+verified v1.6.2 stable build matching commit c4fc1b9.
+teleport-captain.mp4 and teleport-crew.mp4 are bundled beside
+the flagship panel and verified working.
+
+Later experimental zips and panels (1.6.3 through 1.8) remain
+preserved in versions/ as archives. Nothing in versions/, the
+release notes, or the media files is removed.
 
 Captain Rick's own hand scanner, built for his team and the ground
 crew of the SS Doober. A working model: mission buttons, real

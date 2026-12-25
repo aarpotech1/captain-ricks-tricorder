@@ -1,6 +1,19 @@
 CAPTAIN RICK'S PERSONAL TRICORDER — RELEASE NOTES, VERSION 1.6.2
 ================================================================
+#1 OFFICIAL FLAGSHIP. Tricorder v1.6.2 is Captain Rick's
+#1 Official Flagship Tricorder by Richard Dale Medcoff Jr. /
+AARPOTECH.
+
 STABLE. Released 2026-12-23 at Captain Rick's word.
+
+The root tricorder-panel.html (and index.html) is the verified
+v1.6.2 stable build matching commit c4fc1b9. teleport-captain.mp4
+and teleport-crew.mp4 are bundled with the flagship panel and
+verified working.
+
+Later experimental zips (1.6.3–1.8) remain preserved in versions/
+as archives. Those archive versions, release notes, and media
+files stay in the repository.
 
 THE LADDER (Rick's ruling)
   1.5 → 1.5.1 → 1.6.2. The number is his: after the 1.5.1 build

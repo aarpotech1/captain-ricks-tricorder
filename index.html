@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPTAIN RICK'S PERSONAL TRICORDER — SS DOOBER · AARPOTECH</title>
+<link rel="icon" type="image/jpeg" href="bridge-captain-face.jpg">
+<style>
+  :root{
+    --hull:#14161c; --hull2:#1d2027; --edge:#3d4350;
+    --brass:#d8a83c; --brass-dim:#8a6d24;
+    --screen:#061208; --phos:#7dff9a; --phos-dim:#2e7d46;
+    --console-blue:#3f7fd9; --console-teal:#2fbfa8; --console-rust:#d96a3f;
+    --console-gold:#d8a83c; --console-violet:#8a6fd9;
+    --amber:#ffc46b; --red:#ff6b5e; --ink:#cfd6cf; --dim:#8b968c;
+    --mono:"Share Tech Mono","Courier New",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#08090c;color:var(--ink);font-family:var(--mono);
+       display:flex;justify-content:center;padding:12px}
+  .unit{width:min(720px,100%);background:linear-gradient(180deg,var(--hull2),var(--hull));
+        border:2px solid var(--edge);border-radius:16px;padding:16px 16px 20px;
+        box-shadow:0 0 0 4px #0b0c0f,0 18px 40px rgba(0,0,0,.65)}
+  .antwrap{display:flex;align-items:flex-end;gap:12px;padding:2px 6px 0}
+  .antenna{position:relative;width:64px;height:56px;flex:none}
+  .antenna .base{position:absolute;bottom:0;left:8px;width:48px;height:10px;background:linear-gradient(180deg,#2c303a,#171a20);
+        border:1px solid var(--edge);border-radius:5px}
+  .antenna .hood{position:absolute;bottom:8px;left:26px;width:12px;height:46px;transform-origin:50% 92%;
+        transform:rotate(72deg);transition:transform .8s ease;
+        background:linear-gradient(90deg,#3a2f14,var(--brass) 55%,#3a2f14);border:1px solid #6e5518;border-radius:6px 6px 3px 3px}
+  .antenna .hood:before{content:"";position:absolute;top:-9px;left:50%;margin-left:-5px;width:10px;height:10px;border-radius:50%;
+        background:radial-gradient(circle at 40% 40%,#ffe9a8,var(--brass) 60%,#7a5c14)}
+  .antenna.up .hood{transform:rotate(0deg)}
+  .antenna .ring{position:absolute;bottom:6px;left:50%;margin-left:-4px;width:8px;height:8px;border-radius:50%;background:#444}
+  .antenna.up .ring{background:var(--phos);box-shadow:0 0 10px var(--phos)}
+  .antlbl{font-size:11px;color:var(--dim);line-height:1.5;padding-bottom:4px}
+  .antlbl b{color:var(--brass);letter-spacing:.2em}
+  .antlbl #antState{color:var(--ink)}
+  .plate{text-align:center;border-bottom:2px solid var(--brass-dim);padding-bottom:10px;margin-bottom:10px}
+  .plate .peace{color:var(--brass);font-size:20px}
+  .plate h1{margin:2px 0 0;font-size:clamp(18px,4.4vw,27px);letter-spacing:.12em;color:var(--brass);
+            text-shadow:0 0 14px rgba(216,168,60,.35)}
+  .plate .sub{font-size:11px;letter-spacing:.28em;color:var(--dim);margin-top:4px}
+  .plate .crew{font-size:12px;color:var(--ink);margin-top:5px}
+  .locbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#0d0f13;
+          border:1px solid var(--edge);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+  .locbar .where{flex:1 1 200px;font-size:13px}
+  .locbar .where b{color:var(--phos)}
+  input[type=text]{font-family:var(--mono);font-size:14px;background:#060807;color:var(--phos);
+        border:1px solid var(--phos-dim);border-radius:6px;padding:7px 9px}
+  .zipin{width:92px}
+  button{font-family:var(--mono);cursor:pointer;border-radius:8px;border:1px solid var(--edge);
+         background:linear-gradient(180deg,#262a33,#191c22);color:var(--ink);
+         font-size:13px;letter-spacing:.08em;padding:9px 10px;text-align:left}
+  button:active{transform:translateY(1px)}
+  button .meaning{display:block;font-size:10px;letter-spacing:.02em;color:var(--dim);margin-top:3px;line-height:1.35}
+  button .pill{float:right;font-size:10px;letter-spacing:.15em;padding:2px 7px;border-radius:8px;
+         border:1px solid var(--edge);color:var(--dim)}
+  button.on{border-color:var(--phos-dim);box-shadow:0 0 10px rgba(125,255,154,.25) inset}
+  button.on .pill{color:#061208;background:var(--phos);border-color:var(--phos)}
+  button.sweeping .pill{color:#061208;background:var(--amber);border-color:var(--amber)}
+  .screen{background:var(--screen);border:1px solid var(--phos-dim);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+  .screen .srow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  #scanName{font-size:13px;letter-spacing:.25em;color:var(--dim)}
+  #modeBadge{font-size:11px;letter-spacing:.2em;padding:2px 8px;border-radius:8px;border:1px solid var(--phos-dim);color:var(--phos)}
+  #modeBadge.sim{border-color:var(--amber);color:var(--amber)}
+  #modeBadge.link{border-color:var(--console-blue);color:var(--console-blue)}
+  #bigRead{font-size:clamp(26px,6vw,40px);color:var(--phos);text-shadow:0 0 12px rgba(125,255,154,.35);line-height:1.15;margin:2px 0}
+  #bigRead small{font-size:15px;color:var(--dim)}
+  #scanStatus{font-size:12.5px;line-height:1.5;color:var(--ink);min-height:18px}
+  #graph{width:100%;height:74px;display:block;margin-top:6px;background:#040805;border:1px solid #17301d;border-radius:6px}
+  .sim-banner{display:none;margin:8px 0;padding:7px;border:2px dashed var(--amber);color:var(--amber);
+        text-align:center;letter-spacing:.25em;font-size:12px}
+  .sim-banner.on{display:block}
+  .group{margin-top:14px}
+  .group h2{font-size:13px;letter-spacing:.3em;margin:0 0 2px;color:var(--brass)}
+  .group .gmean{font-size:11px;color:var(--dim);margin-bottom:7px}
+  .deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+  .deck button.geo{border-top:3px solid var(--console-teal)}
+  .deck button.met{border-top:3px solid var(--console-blue)}
+  .deck button.bio{border-top:3px solid var(--console-rust)}
+  .deck button.comms{border-top:3px solid var(--console-gold)}
+  .deck button.data{border-top:3px solid var(--console-violet)}
+  section.panel{display:none;margin-top:14px;background:#0d0f13;border:1px solid var(--edge);border-radius:10px;padding:12px}
+  section.panel.open{display:block}
+  section.panel h3{margin:0 0 8px;font-size:13px;letter-spacing:.25em;color:var(--brass)}
+  .solarmap{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;padding:10px 6px;background:#05070d;
+        border:1px solid var(--edge);border-radius:8px}
+  .sun{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffe9a8,#f5a623 65%,#c46a00);
+        flex:none;box-shadow:0 0 18px rgba(245,166,35,.6)}
+  .pbtn{border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#061208;font-size:9px;font-weight:bold;
+        display:flex;align-items:center;justify-content:center;text-align:center;padding:0;flex:none}
+  .pbtn span{pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff}
+  .pbtn.lit{box-shadow:0 0 0 3px var(--amber),0 0 16px var(--amber)}
+  .extrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .extrow button{font-size:11px;padding:7px 9px}
+  .card{background:#060807;border:1px solid var(--phos-dim);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.55}
+  .card h4{margin:0 0 4px;color:var(--phos);font-size:17px;letter-spacing:.08em}
+  .card .life{border-left:3px solid var(--brass);padding-left:8px;margin:6px 0}
+  .card a{color:var(--console-blue)}
+  .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 14px}
+  .kv div b{color:var(--dim);font-weight:normal}
+  #radarImg{width:100%;border:1px solid var(--edge);border-radius:8px;background:#000}
+  .logbox{background:#040805;border:1px solid #17301d;border-radius:6px;padding:8px 10px;
+        font-size:11.5px;line-height:1.5;max-height:170px;overflow:auto;white-space:pre-wrap}
+  .logbox .t{color:var(--dim)}
+  .rowflex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .grow{flex:1 1 160px}
+  select{font-family:var(--mono);font-size:13px;background:#060807;color:var(--phos);
+        border:1px solid var(--phos-dim);border-radius:6px;padding:7px}
+  .libres{font-size:13px;line-height:1.6}
+  .libres a{color:var(--console-blue)}
+  .stanans{background:#0a0f0b;border:1px solid var(--phos-dim);border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.55;margin-top:8px}
+  .honest{font-size:11.5px;color:var(--dim);line-height:1.6;margin-top:14px;border-top:1px solid var(--edge);padding-top:10px}
+  .honest b{color:var(--amber)}
+  #weedMsg{display:none;font-size:clamp(22px,5.4vw,34px);color:var(--phos);text-align:center;
+        letter-spacing:.1em;padding:12px 4px;text-shadow:0 0 16px rgba(125,255,154,.6)}
+  #weedMsg.on{display:block}
+  .dirlinks a{display:inline-block;margin:3px 6px 3px 0;color:var(--console-blue);font-size:13px}
+
+  /* === V1.5 PREVIEW — PERSONALIZATION (settings, color schemes, ID spot) === */
+  .unit{position:relative}
+  .antwrap{padding-right:104px}
+  #idSpot{position:absolute;top:12px;right:12px;width:88px;z-index:6;text-align:center;
+          background:rgba(10,12,16,.88);border:1px solid var(--brass-dim);border-radius:10px;padding:6px 6px 5px}
+  #idFace{width:64px;height:64px;margin:0 auto;border-radius:8px;overflow:hidden;
+          border:1px solid var(--edge);background:#060807;display:flex;align-items:center;justify-content:center}
+  #idFace img{width:100%;height:100%;object-fit:cover;display:block}
+  #idFace svg{width:100%;height:100%;display:block}
+  #idName{font-size:10.5px;letter-spacing:.06em;color:var(--brass);margin-top:4px;line-height:1.25;word-break:break-word}
+  #idSpot .idcap{font-size:8.5px;letter-spacing:.3em;color:var(--dim);margin-top:1px}
+  .setbar{display:flex;justify-content:flex-end;margin:0 0 10px}
+  #settingsBtn{border-color:var(--brass-dim)}
+  #settingsPanel h4.seth{margin:14px 0 6px;font-size:11.5px;letter-spacing:.25em;color:var(--ink)}
+  .schemes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:6px}
+  .scheme{display:flex;align-items:center;gap:9px;text-align:left}
+  .scheme .chip{width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.35);flex:none}
+  .scheme .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.35);flex:none;margin-left:-16px;margin-top:14px}
+  .scheme.sel{border-color:var(--phos);box-shadow:0 0 9px rgba(125,255,154,.3)}
+  .clab{display:flex;flex-direction:column;gap:4px;font-size:10.5px;letter-spacing:.18em;color:var(--dim)}
+  .clab input[type=color]{width:64px;height:34px;padding:2px;background:#060807;border:1px solid var(--phos-dim);border-radius:6px;cursor:pointer}
+  .uplab{display:flex;flex-direction:column;gap:4px;font-size:10.5px;letter-spacing:.18em;color:var(--dim)}
+  .uplab input[type=file]{font-family:var(--mono);font-size:11.5px;color:var(--ink)}
+  .avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-top:8px}
+  .avbtn{padding:3px;text-align:center}
+  .avbtn svg{width:100%;height:auto;display:block;border-radius:5px}
+  .avbtn.sel{border-color:var(--phos);box-shadow:0 0 9px rgba(125,255,154,.35)}
+  .setnote{font-size:11px;color:var(--dim);line-height:1.55;margin-top:6px}
+
+  /* === V1.5.1 PREVIEW — SHIP'S COMPUTER, SHIP SYSTEMS, PEAK METERS === */
+  .deck button.ship{border-top:3px solid var(--amber)}
+  /* peak meter — AARPOTECH's own segmented bar, in the style of the Original Peak Meter */
+  .pmeter{display:flex;align-items:center;gap:8px;margin:4px 0}
+  .pmeter .pmsegs{display:flex;gap:2px;flex:1 1 auto}
+  .pmeter .seg{flex:1 1 0;height:13px;background:#101408;border:1px solid #1d2413;border-radius:2px}
+  .pmeter .seg.on-g{background:var(--phos);box-shadow:0 0 6px rgba(125,255,154,.55)}
+  .pmeter .seg.on-a{background:var(--amber);box-shadow:0 0 6px rgba(255,196,107,.55)}
+  .pmeter .seg.on-r{background:var(--red);box-shadow:0 0 6px rgba(255,107,94,.6)}
+  .pmeter .seg.pk{outline:2px solid #fff;outline-offset:-1px}
+  .pmeter .pmnum{font-size:11px;letter-spacing:.08em;color:var(--phos);white-space:nowrap;min-width:118px;text-align:right}
+  .pmeter .pmlab{font-size:10px;letter-spacing:.22em;color:var(--dim);white-space:nowrap;min-width:86px}
+  /* ship systems rows */
+  .sysrow{border:1px solid var(--edge);border-radius:8px;padding:8px 10px;margin-top:8px;background:#0a0c10}
+  .sysrow.sweeping-row{border-color:var(--amber);box-shadow:0 0 10px rgba(255,196,107,.35)}
+  .sysrow .syshead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .sysrow .sysname{font-size:12.5px;letter-spacing:.18em;color:var(--brass)}
+  .sysrow .sysstat{font-size:10.5px;letter-spacing:.2em;color:var(--phos)}
+  .sysrow .sysread{font-size:15px;color:var(--phos);margin-top:2px;line-height:1.35}
+  .sysrow .sysread small{font-size:11px;color:var(--dim)}
+  .enginecard{background:#060807;border:1px solid var(--brass-dim);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.55}
+  .enginecard h4{margin:0 0 4px;color:var(--brass);font-size:17px;letter-spacing:.08em}
+  .deckcount{font-size:clamp(24px,5.6vw,36px);color:var(--phos);text-shadow:0 0 12px rgba(125,255,154,.35);line-height:1.2}
+  /* chat */
+  .chatlog{background:#040805;border:1px solid #17301d;border-radius:6px;padding:9px 11px;font-size:13px;line-height:1.55;max-height:260px;overflow:auto}
+  .chatline{margin:0 0 8px}
+  .chatline .who{font-size:10px;letter-spacing:.22em;color:var(--dim);display:block}
+  .chatline.you .who{color:var(--console-blue)}
+  .chatline.comp .who{color:var(--brass)}
+  .chatnote{font-size:11px;color:var(--dim);line-height:1.55;margin-top:6px}
+
+  /* === V1.5.1 PREVIEW — LOCAL RADAR === */
+  .deck button.met{border-top:3px solid var(--console-blue)}
+  .askbox{border:2px dashed var(--amber);border-radius:8px;padding:10px 12px;margin-top:8px;background:#0d0b06}
+  .askbox.hot{box-shadow:0 0 16px rgba(255,196,107,.5)}
+  .askbox .askt{font-size:12.5px;letter-spacing:.14em;color:var(--amber);margin-bottom:6px}
+  .radarstage{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;background:#04070c;
+              border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin-top:10px}
+  .radarstage img.loop{width:100%;height:100%;object-fit:cover;display:block}
+  .mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+  .mosaic img{width:100%;height:100%;display:block}
+  .mosaic.ovl img{opacity:.88}
+  .radarpin{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+            border:2px solid var(--brass);background:rgba(216,168,60,.35);box-shadow:0 0 10px rgba(216,168,60,.8);z-index:5}
+  .srcbtn.on{border-color:var(--phos-dim);box-shadow:0 0 10px rgba(125,255,154,.25) inset;color:var(--phos)}
+  /* === TRANSPORTER + TELEPORTATION SCREEN === */
+  .transstat{font-size:13px;color:var(--ink);line-height:1.55;margin-top:8px}
+  .transstat b{color:var(--amber)}
+  #energizeBtn{font-size:16px;letter-spacing:.12em;padding:12px 10px}
+  #energizeBtn:disabled{opacity:.38;cursor:not-allowed}
+  #energizeBtn.ready{border-color:var(--amber);box-shadow:0 0 14px rgba(216,168,60,.45)}
+  #teleScreen{position:fixed;inset:0;z-index:60;display:none;background:radial-gradient(ellipse at 50% 30%,#0b1220 0%,#04060a 62%,#010203 100%);color:var(--ink);font-family:var(--mono)}
+  #teleScreen.on{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 14px;overflow:auto}
+  #teleScreen .ttitle{font-size:13px;letter-spacing:.34em;color:var(--amber);margin:4px 0 2px}
+  #teleScreen .tsub{font-size:11px;letter-spacing:.18em;color:var(--dim);margin-bottom:8px}
+  #teleStage{position:relative;width:min(340px,86vw);height:400px;margin-top:4px}
+  #telePadBase{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:230px;height:44px;border-radius:50%;background:radial-gradient(ellipse at center,#3a4356 0%,#1a2130 55%,#0a0e16 100%);border:2px solid #4a5872;box-shadow:0 0 26px rgba(110,160,255,.28),inset 0 0 18px rgba(140,190,255,.35)}
+  #telePadBase .ring{position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(150,200,255,.5)}
+  #teleBeam{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:190px;height:340px;background:linear-gradient(180deg,rgba(140,200,255,0) 0%,rgba(140,200,255,.14) 30%,rgba(170,220,255,.22) 55%,rgba(140,200,255,.10) 100%);opacity:0;transition:opacity .5s;pointer-events:none}
+  #teleScreen.beaming #teleBeam{opacity:1}
+  #teleVideo{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(300px,80vw);height:330px;object-fit:cover;border-radius:12px;border:1px solid #4a5872;box-shadow:0 0 30px rgba(110,160,255,.35);display:none;background:#000}
+  #teleScreen.video-on #teleVideo{display:block}
+  #teleScreen.video-on #teleFigure{visibility:hidden}
+  #teleFigure{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:150px;height:300px;transition:opacity .3s}
+  #teleFigure svg{width:100%;height:100%;display:block}
+  #teleFigure.demat{animation:teleDemat 1.6s linear forwards}
+  #teleFigure.remat{animation:teleRemat 1.6s linear forwards}
+  @keyframes teleDemat{0%{opacity:1;filter:brightness(1)}30%{opacity:.92;filter:brightness(1.9)}65%{opacity:.45;filter:brightness(2.6)}100%{opacity:0;filter:brightness(3.2)}}
+  @keyframes teleRemat{0%{opacity:0;filter:brightness(3.2)}35%{opacity:.45;filter:brightness(2.6)}70%{opacity:.92;filter:brightness(1.9)}100%{opacity:1;filter:brightness(1)}}
+  .spark{position:absolute;border-radius:50%;background:#cfe8ff;box-shadow:0 0 6px 2px rgba(160,210,255,.8);opacity:0;pointer-events:none}
+  #teleScreen.beaming .spark{animation:sparkRise 1.5s linear infinite}
+  @keyframes sparkRise{0%{transform:translateY(0);opacity:0}12%{opacity:1}85%{opacity:.9}100%{transform:translateY(-290px);opacity:0}}
+  #telePhase{font-size:12px;letter-spacing:.26em;color:var(--console-blue);margin-top:10px;min-height:16px}
+  #teleLine{font-size:14.5px;color:var(--ink);line-height:1.55;max-width:520px;text-align:center;margin-top:6px;min-height:44px}
+  #teleScreen .pmeter{width:min(430px,92vw);margin-top:8px}
+  /* === BRIDGE STATION — contact the bridge (the Captain's living picture) === */
+  .bridgestation{display:flex;gap:12px;align-items:stretch;margin-top:10px;flex-wrap:wrap}
+  .bridgeframe{position:relative;width:190px;max-width:46vw;aspect-ratio:1/1;flex:none;
+    border:2px solid #4a5872;border-radius:10px;overflow:hidden;background:#000;
+    box-shadow:0 0 18px rgba(110,160,255,.25)}
+  .bridgeframe img,.bridgeframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .bridgeframe video{display:none}
+  .bridgeframe.playing video{display:block}
+  .bridgeframe.playing img{visibility:hidden}
+  .bridgeframe .bcap{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;font-size:10px;
+    letter-spacing:.22em;color:var(--amber);background:rgba(2,4,8,.72);text-align:center}
+  .bridgeframe.playing .bcap{color:var(--console-blue)}
+  .bridgectl{display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:160px;flex:1}
+  #bridgeBtn{font-size:15px;letter-spacing:.1em;padding:12px 10px}
+  .bridgestat{font-size:12.5px;color:var(--dim);line-height:1.5}
+  /* === V1.6.2 — DESKTOP LAYOUT, HOVER, KEYBOARD FOCUS, REDUCED MOTION === */
+  .verline{margin-top:3px;font-size:11px;letter-spacing:.3em;color:var(--brass)}
+  button{transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+  .bridgeframe{cursor:pointer}
+  @media (hover:hover){
+    button:hover{border-color:var(--brass);box-shadow:0 0 8px rgba(216,168,60,.35)}
+    .deck button:hover{transform:translateY(-1px)}
+    .bridgeframe:hover{border-color:var(--brass);box-shadow:0 0 10px rgba(216,168,60,.35)}
+    a:hover{color:var(--amber)}
+  }
+  button:focus-visible,.bridgeframe:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  @media (min-width:1024px){
+    body{padding:22px}
+    .unit{width:min(1180px,97vw);padding:22px 26px 28px}
+    .screen #bigRead{font-size:44px}
+    #sysGrid,#commsGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+    .deck{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+    .avatars{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+    .bridgestation{max-width:660px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .antenna .hood{transition:none}
+    .deck button:hover{transform:none}
+    button{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="unit">
+  <div id="idSpot" title="Owner ID — set yours in SETTINGS">
+    <div id="idFace"></div>
+    <div id="idName">CAPTAIN RICK</div>
+    <div class="idcap">OWNER ID</div>
+  </div>
+
+  <div class="antwrap">
+    <div class="antenna" id="antenna"><div class="hood"></div><div class="ring"></div><div class="base"></div></div>
+    <div class="antlbl"><b>SENSOR ANTENNA</b> — the phone's built-in sensor antenna. Every reading and every stream comes in through her: the phone's own sensors and its network reach.<br><span id="antState">Antenna lowered — at rest.</span></div>
+  </div>
+  <div class="plate">
+    <div class="peace">&#9774;</div>
+    <h1>CAPTAIN RICK'S PERSONAL TRICORDER</h1>
+    <div class="sub">SS DOOBER &middot; AARPOTECH</div>
+    <div class="crew">For his team and the ground crew.</div>
+    <div class="verline">VERSION 1.6.2 — #1 OFFICIAL FLAGSHIP</div>
+  </div>
+
+  <div class="locbar">
+    <button id="locBtn" style="text-align:center">&#8982; LOCATION</button>
+    <div class="where" id="locText">Location: <b>Home — Holt / Lansing, Michigan</b> (default until you turn location on)</div>
+    <input class="zipin" id="zipIn" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP">
+    <button id="zipBtn" style="text-align:center">SET ZIP</button>
+  </div>
+  <div style="font-size:11.5px;color:var(--dim);margin-bottom:8px">Turn location ON (or enter a ZIP) so the data for where you are can reach you — radar, weather, environment and the scanners all key to your spot.</div>
+
+
+  <div class="setbar"><button id="settingsBtn" style="text-align:center">&#9881; SETTINGS<span class="meaning">v1.6.2 — stable. Colors, your ID, the ship's brain, her systems &amp; local radar.</span></button></div>
+
+  <div class="screen">
+    <div class="srow"><div id="scanName">SCAN SCREEN — STANDING BY</div><div id="modeBadge">READY</div></div>
+    <div id="bigRead">—</div>
+    <div id="weedMsg">WE HAVE FOUND WEED.</div>
+    <div id="scanStatus">Every tool has its own ON/OFF button. ON plays the scan sweep first, then the tool engages. OFF sweeps, then stops.</div>
+    <canvas id="graph" width="640" height="74"></canvas>
+  </div>
+  <div class="sim-banner" id="simBanner">&#9888; SIMULATED SCAN — PLAY READINGS, NOT A MEASUREMENT &#9888;</div>
+
+  <div id="deck"></div>
+
+
+  <section class="panel" id="settingsPanel">
+    <h3>SETTINGS — PERSONALIZATION &middot; VERSION 1.6.2 — #1 OFFICIAL FLAGSHIP</h3>
+    <div class="setnote">Fit the tricorder to your outfit and your post: pick a color scheme (or mix your own), then put your picture and name in the ID spot in her corner. Everything is kept in this program's own storage on this device — your photo never leaves the machine.</div>
+    <h4 class="seth">COLOR SCHEMES — FIT HER TO YOUR COLORS</h4>
+    <div class="schemes" id="schemeRow"></div>
+    <h4 class="seth">CUSTOM COLORS</h4>
+    <div class="rowflex">
+      <label class="clab">BACKGROUND <input type="color" id="cBg" value="#14161c"></label>
+      <label class="clab">ACCENT <input type="color" id="cAccent" value="#d8a83c"></label>
+      <label class="clab">SCREEN GLOW <input type="color" id="cGlow" value="#7dff9a"></label>
+    </div>
+    <h4 class="seth">ID SPOT — WHOSE INSTRUMENT IS THIS</h4>
+    <div class="rowflex">
+      <input class="grow" id="idNameIn" type="text" maxlength="28" placeholder="Your name — it rides in the corner">
+      <label class="uplab">YOUR PHOTO <input type="file" id="idPhotoIn" accept="image/*"></label>
+    </div>
+    <div class="setnote">…or pick a ship's avatar:</div>
+    <div class="avatars" id="avatarGrid"></div>
+    <div class="rowflex" style="margin-top:10px"><button id="idReset" style="text-align:center">RESET PERSONALIZATION</button></div>
+  </section>
+
+  <section class="panel" id="weatherPanel">
+    <h3>WEATHER — NATIONAL WEATHER SERVICE</h3>
+    <div class="rowflex"><div class="grow" id="wxText">Radar and conditions load for your location when WEATHER RADAR is on.</div></div>
+    <img id="radarImg" alt="Live National Weather Service radar loop" style="display:none">
+    <div id="wxFc" style="font-size:12.5px;line-height:1.6;margin-top:6px"></div>
+  </section>
+
+  
+  <section class="panel" id="radarPanel">
+    <h3>LOCAL RADAR — THE ATMOSPHERE WHERE YOU STAND</h3>
+    <div style="font-size:12px;color:var(--dim)">When she scans, this is the sky over your own head. Set your ZIP or postal code <b>once</b> — she remembers it on this device, and the radar works from then on, first run and every run. Home source: the National Weather Service (free, United States). World source: RainViewer's free radar (free, every country). Live data, fetched at scan time — the link made, the hand shaken.</div>
+    <div class="askbox" id="radarAsk">
+      <div class="askt">&#8982; FIRST RUN — WHERE ARE YOU STANDING?</div>
+      <div class="rowflex">
+        <input class="grow" id="radarZip" type="text" maxlength="10" placeholder="ZIP / postal code (try yours)">
+        <input id="radarCountry" type="text" maxlength="2" value="US" style="width:58px" title="Country code — US, CA, GB, DE…">
+        <button id="radarZipBtn" style="text-align:center">SET MY ZIP — TURN RADAR ON</button>
+      </div>
+      <div class="chatnote">Country code is two letters (US, CA, GB, DE, AU…). Your code stays in this program's own storage on this device — it is never sent anywhere but the weather services themselves.</div>
+    </div>
+    <div class="rowflex" style="margin-top:10px">
+      <button class="srcbtn" id="radarSrcNWS" style="text-align:center">NWS — HOME (US)</button>
+      <button class="srcbtn" id="radarSrcRV" style="text-align:center">RAINVIEWER — WORLD</button>
+      <div class="grow" id="radarStatus" style="font-size:12.5px;color:var(--ink)">Radar standing by.</div>
+    </div>
+    <div class="radarstage" id="radarStage">
+      <img class="loop" id="radarNWSImg" alt="Live National Weather Service radar loop for your location" style="display:none">
+      <div class="mosaic" id="radarBase" style="display:none"></div>
+      <div class="mosaic ovl" id="radarOvl" style="display:none"></div>
+      <div class="radarpin" id="radarPin" style="display:none"></div>
+    </div>
+    <div id="radarFrameLine" style="font-size:11.5px;color:var(--dim);margin-top:6px">No sweep yet.</div>
+    <div class="pmeter" id="radarMeter"></div>
+    <div class="chatnote">Radar pictures: National Weather Service (weather.gov) and RainViewer (rainviewer.com); world map tiles © OpenStreetMap contributors. The peak meter reads her radar sweep — the scan's own signal as the picture loads and turns.</div>
+  </section>
+
+<section class="panel" id="dataPanel">
+    <h3>SOLAR MAP &amp; PLANET DATABASE — NASA</h3>
+    <div class="rowflex">
+      <input class="grow" id="planetSearch" type="text" placeholder="Search a planet, a moon, or a feature (try: Olympus Mons)">
+      <button id="planetSearchBtn" style="text-align:center">SEARCH</button>
+      <button id="scanPlanetBtn" style="text-align:center">&#10227; SCAN PLANET</button>
+    </div>
+    <div class="solarmap" id="solarMap"><div class="sun" title="The Sun"></div></div>
+    <div class="extrow" id="extRow"></div>
+    <div class="card" id="planetCard" style="display:none"></div>
+    <div style="font-size:11.5px;color:var(--dim);margin-top:8px">Tap any world on the chart to scan it directly, or press SCAN PLANET and she sweeps the chart and lands on one at random. Attribute data: NASA Planetary Fact Sheets — the full database rides in planet_database.json beside the program; this face holds only the index and the links.</div>
+  </section>
+
+  <section class="panel" id="libraryPanel">
+    <h3>NATIONAL LIBRARY — THE TRICORDER'S BRAIN</h3>
+    <div class="rowflex">
+      <input class="grow" id="libQ" type="text" placeholder="Ask the Library of Congress (live search, nothing stored)">
+      <button id="libBtn" style="text-align:center">SEARCH THE LIBRARY</button>
+    </div>
+    <div class="libres" id="libResults" style="margin-top:8px"></div>
+    <h3 style="margin-top:16px">ASK STANLEY — HER SEARCH, INSIDE THE PROGRAM</h3>
+    <div style="font-size:11.5px;color:var(--dim);margin-bottom:6px">Stanley Do-Right's brain answers first, from his own knowledge bank. What he doesn't know goes out through Captain Rick's Navigational Chart engines — Google is home base.</div>
+    <div class="rowflex">
+      <input class="grow" id="askQ" type="text" placeholder="Ask Stanley anything (try: capital of Michigan)">
+      <button id="askBtn" style="text-align:center">ASK STANLEY</button>
+    </div>
+    <div class="stanans" id="stanAnswer" style="display:none"></div>
+    <div class="rowflex" style="margin-top:10px">
+      <select id="enginePick">
+        <option value="google" selected>Google — HOME BASE</option>
+        <option value="bing">Bing</option>
+        <option value="duckduckgo">DuckDuckGo</option>
+        <option value="yahoo">Yahoo</option>
+        <option value="brave">Brave</option>
+        <option value="startpage">Startpage</option>
+      </select>
+      <input class="grow" id="engQ" type="text" placeholder="Search the web from inside the tricorder">
+      <button id="engBtn" style="text-align:center">SEARCH</button>
+    </div>
+  </section>
+
+  
+  <section class="panel" id="chatPanel">
+    <h3>STAN 1000 — SHIP'S COMPUTER &middot; SS DOOBER</h3>
+    <div style="font-size:12px;color:var(--dim);margin-bottom:8px">The ship's computer is <b>STAN</b> — the <b>Stan 1000</b>, Stanley Do-Right himself, the SS Doober's own brain living in this program. This chat box is his voice: Stan talks to whoever he wants. He answers from the bank he carries aboard: the ship, her systems, her decks and tools, and the planets. He speaks his answers aloud when VOICE is on. No account, no cloud — he lives here.</div>
+    <div class="chatlog" id="chatLog"></div>
+    <div class="rowflex" style="margin-top:8px">
+      <input class="grow" id="chatQ" type="text" placeholder="Talk to Stan — the ship's computer (try: how many on deck?)">
+      <button id="chatBtn" style="text-align:center">ASK STAN</button>
+      <button id="micBtn" style="text-align:center">&#127908; MIC</button>
+      <button id="voiceBtn" style="text-align:center">VOICE: ON</button>
+    </div>
+    <div class="chatnote" id="micNote">Mic: checking what this browser offers…</div>
+  </section>
+
+  <section class="panel" id="shipPanel">
+    <h3>SS DOOBER — SYSTEMS &amp; DECK &middot; SHIP TELEMETRY</h3>
+    <div style="font-size:12px;color:var(--dim)">Her own ship, read by her own instruments: one sweep across every system, each with its peak meter — and the deck scanner counting the souls aboard. The watch changes; the count lives.</div>
+    <div class="pmeter" id="sysMasterMeter" style="margin-top:10px"></div>
+    <div id="sysGrid"></div>
+    <div class="enginecard" id="engineCard"></div>
+        <h3 style="margin-top:16px">COMMS ARRAY — EVERY LINK SHE CARRIES</h3>
+    <div style="font-size:12px;color:var(--dim)">The sensor array sweeps her comm links one by one. Live streams and data links are truly checked — the array asks the host and times the answer. Directory links report as directory links: they play in their own players, and she says so.</div>
+    <div id="commsGrid"></div>
+<h3 style="margin-top:16px">DECK SCANNER — SOULS ON DECK</h3>
+    <div class="deckcount" id="deckCount">—</div>
+    <div id="deckWho" style="font-size:13px;color:var(--ink);line-height:1.5">The deck scanner has not swept yet. Turn on DECK SCANNER and she counts the watch.</div>
+    <div class="pmeter" id="deckMeter"></div>
+    <div class="rowflex"><button id="deckRescan" style="text-align:center">&#10227; RESCAN THE DECK</button></div>
+<h3 style="margin-top:16px">TRANSPORTER — BEAM ABOARD THE SS DOOBER</h3>
+    <div style="font-size:12px;color:var(--dim)">Her transporter, in the ship's frame: arm her and she hunts two EMF signatures — the ship's, and the planet-side one. When BOTH hold, Stan 1000 says the word and the energize switch is yours. Her beam washes the GEO deck as she works: watch the EMF readout flag it. Her shimmer and her passengers are her own — drawn and generated aboard, in the Doober's colors: gold, blue, red.</div>
+    <div class="pmeter" id="transMeter" style="margin-top:10px"></div>
+    <div class="transstat" id="transStat">Transporter idle. Arm the TRANSPORTER on the SHIP deck and Stan will hunt the signatures.</div>
+    <div class="rowflex" style="margin-top:8px"><button id="energizeBtn" disabled style="text-align:center">&#9889; ENERGIZE</button></div>
+<h3 style="margin-top:16px">BRIDGE — CONTACT THE BRIDGE</h3>
+    <div style="font-size:12px;color:var(--dim)">The Captain, in his chair aboard the SS Doober — his picture is this ship's emblem, and here it lives. Press BRIDGE: Stan 1000 puts you through, the Captain answers out loud, and the picture itself plays fifteen seconds of him on his bridge — then settles back to the still.</div>
+    <div class="bridgestation">
+      <div class="bridgeframe" id="bridgeFrame" tabindex="0" role="button" aria-label="Contact the bridge — the Captain on his bridge" title="Contact the bridge">
+        <img id="bridgePic" src="bridge-captain-face.jpg" alt="Captain Rick seated in the captain's chair on the bridge of the SS Doober">
+        <video id="bridgeVideo" playsinline webkit-playsinline preload="metadata" src="bridge-captain-15s.mp4"></video>
+        <div class="bcap" id="bridgeCap">THE CAPTAIN &middot; SS DOOBER</div>
+      </div>
+      <div class="bridgectl">
+        <button id="bridgeBtn" style="text-align:center">&#128225; BRIDGE</button>
+        <div class="bridgestat" id="bridgeStat">Contact the bridge — the Captain is in his chair. Press BRIDGE and he answers.</div>
+      </div>
+    </div>
+  </section>
+
+<div id="teleScreen" aria-hidden="true">
+  <div class="ttitle">TELEPORTATION</div>
+  <div class="tsub">SS DOOBER &middot; TRANSPORTER ROOM</div>
+  <div id="teleStage">
+    <div id="teleBeam"></div>
+    <video id="teleVideo" muted playsinline webkit-playsinline preload="auto"></video>
+    <div id="teleFigure"></div>
+    <div id="telePadBase"><div class="ring"></div></div>
+  </div>
+  <div id="telePhase">STANDBY</div>
+  <div class="pmeter" id="teleMeter"></div>
+  <div id="teleLine"></div>
+</div>
+
+<section class="panel" id="commsPanel">
+    <h3>SCANNER DIRECTORY — YOUR AREA</h3>
+    <div id="dirText" style="font-size:13px;line-height:1.6"></div>
+    <div class="dirlinks" id="dirLinks"></div>
+    <div style="font-size:11.5px;color:var(--dim)">The police and railroad feeds live on Broadcastify and Railroad Radio — their players are theirs, so the tricorder takes you straight to your area's feeds, like a scanner app's directory. It never plays some other city's feed and calls it yours.</div>
+  </section>
+
+  <section class="panel" id="packetPanel">
+    <h3>PACKET LOG — THE TRICORDER'S OWN TRAFFIC</h3>
+    <div class="logbox" id="packetLog"></div>
+    <div style="font-size:11.5px;color:var(--dim);margin-top:6px">This watches the tricorder's OWN packets — its weather fetches, radar loads and stream connections. A web page cannot sniff anyone else's traffic, and this one does not pretend to.</div>
+  </section>
+
+  <section class="panel open" id="logPanel" style="display:block">
+    <h3>SCAN LOG</h3>
+    <div class="logbox" id="scanLog"></div>
+  </section>
+
+  <div class="honest">
+    <b>Honest instruments:</b> EMF, sound, light and motion read the phone's real sensors where the browser exposes them — where it doesn't (iPhone Safari hides the magnetometer), the screen says so plainly.
+    <b>Radiation and oxygen are SIMULATED</b> — no phone carries those sensors; their readings are play readings and are labeled every time.
+    Weather, radar and environment are real, live from the National Weather Service. Weather radio is the real WXK81 broadcast (Onondaga, 162.400 MHz, serving Lansing) on a volunteer relay; maritime radio is a real volunteer marine VHF relay (Puget Sound). The planet data is NASA's published fact-sheet data.
+    Sounds are synthesized by the tricorder herself — styled like the real thing, never recordings lifted from anywhere.
+    The <b>SHIP deck</b> shows the SS Doober's own systems in her own frame — the ship's telemetry as her instruments present it — and her computer, <b>Stan, the Stan 1000</b>, answers from a bank carried in this program, speaking with the device's own voice. The <b>TRANSPORTER</b> is the ship's machine in the same frame: her signature hunt and beam field flag themselves on the EMF readout as named ship-frame events — the magnetometer's own line stays the phone's own reading — her shimmer is drawn and synthesized aboard, and her passengers are generated crew in the Doober's colors, gold, blue and red. <b>LOCAL RADAR</b> is real and live: the National Weather Service loop for US ZIPs and RainViewer's free world radar, fetched at scan time for the ZIP you set once; map tiles © OpenStreetMap contributors.
+  </div>
+</div>
+<audio id="radio" preload="none"></audio>
+<script src="planet-data.js"></script>
+<script src="stanley-brain.js"></script>
+<script>
+"use strict";
+/* === CORE (pure logic — exercised headlessly in the benchmark) === */
+var SWEEP_MS = 900;
+function ToggleMachine(sweepMs){
+  this.sweepMs = sweepMs || SWEEP_MS; this.state = "off"; this.elapsed = 0;
+}
+ToggleMachine.prototype.start = function(){
+  if (this.state !== "off") return false;
+  this.state = "starting"; this.elapsed = 0; return true;
+};
+ToggleMachine.prototype.stop = function(){
+  if (this.state !== "on") return false;
+  this.state = "stopping"; this.elapsed = 0; return true;
+};
+ToggleMachine.prototype.tick = function(ms){
+  if (this.state === "starting" || this.state === "stopping"){
+    this.elapsed += ms;
+    if (this.elapsed >= this.sweepMs){
+      this.state = (this.state === "starting") ? "on" : "off"; this.elapsed = 0;
+    }
+  }
+  return this.state;
+};
+function simRadiation(rng){ var r = rng || Math.random; return Math.round((0.08 + r() * 0.09) * 1000) / 1000; }
+function simOxygen(rng){ var r = rng || Math.random; return Math.round((20.9 + (r() - 0.5) * 0.4) * 10) / 10; }
+function emfMagnitude(x, y, z){ return Math.sqrt(x*x + y*y + z*z); }
+/* Captain Rick's Navigational Chart engine patterns (verified with the Chart build) */
+var ENGINES = {
+  google:    function(q){ return "https://www.google.com/search?q=" + encodeURIComponent(q); },
+  bing:      function(q){ return "https://www.bing.com/search?q=" + encodeURIComponent(q); },
+  duckduckgo:function(q){ return "https://duckduckgo.com/?q=" + encodeURIComponent(q); },
+  yahoo:     function(q){ return "https://search.yahoo.com/search?p=" + encodeURIComponent(q); },
+  brave:     function(q){ return "https://search.brave.com/search?q=" + encodeURIComponent(q); },
+  startpage: function(q){ return "https://www.startpage.com/sp/search?query=" + encodeURIComponent(q); }
+};
+function engineURL(engine, q){ return (ENGINES[engine] || ENGINES.google)(q); }
+function radarLoopURL(station){ return "https://radar.weather.gov/ridge/standard/" + station + "_loop.gif"; }
+function validZip(z){ return /^[0-9]{5}$/.test(String(z || "")); }
+/* Stanley's brain: his K-12 bank, checked in order; capitals table after. */
+function stanleyAnswer(rawQ){
+  if (typeof STANLEY_BANK === "undefined") return null;
+  var q = " " + String(rawQ || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ") + " ";
+  for (var i = 0; i < STANLEY_BANK.length; i++){
+    var pats = STANLEY_BANK[i][0];
+    for (var j = 0; j < pats.length; j++){
+      if (q.indexOf(" " + pats[j] + " ") >= 0 || q.indexOf(" " + pats[j]) >= 0) return STANLEY_BANK[i][1];
+    }
+  }
+  var capM = q.match(/capital of ([a-z ]+?)[?. ]*$/);
+  if (capM && typeof STANLEY_CAPITALS !== "undefined"){
+    var st = capM[1].trim();
+    if (STANLEY_CAPITALS[st]) return "The capital of " + st + " is " + STANLEY_CAPITALS[st] + ".";
+  }
+  return null;
+}
+function planetSearch(db, query){
+  var q = String(query || "").trim().toLowerCase(); if (!q) return [];
+  return db.bodies.filter(function(b){
+    var hay = (b.name + " " + b.kind + " " + (b.parent || "") + " " +
+      (b.features || []).map(function(f){ return f.name; }).join(" ")).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+}
+/* === END CORE ===
+/* === SOUND — synthesized by the tricorder herself (WebAudio) === */
+var AC = null, warbleNodes = null;
+function ac(){
+  if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+  if (AC && AC.state === "suspended") AC.resume();
+  return AC;
+}
+function toneAt(freq, t0, dur, type, vol){
+  var c = ac(); if (!c) return;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || 0.05, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur);
+}
+function sweepSound(up){
+  var c = ac(); if (!c) return;
+  var t0 = c.currentTime, o = c.createOscillator(), g = c.createGain();
+  o.type = "sawtooth";
+  o.frequency.setValueAtTime(up ? 300 : 1900, t0);
+  o.frequency.exponentialRampToValueAtTime(up ? 1900 : 300, t0 + 0.85);
+  g.gain.setValueAtTime(0.035, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + 0.9);
+}
+function chirp(){ var c = ac(); if (!c) return; toneAt(1560, c.currentTime, 0.13, "square", 0.04); toneAt(2090, c.currentTime + 0.14, 0.16, "square", 0.04); }
+function beep(){ var c = ac(); if (!c) return; toneAt(1180, c.currentTime, 0.09, "square", 0.045); }
+function sting(){ var c = ac(); if (!c) return; var t = c.currentTime; toneAt(660, t, 0.18, "triangle", 0.07); toneAt(550, t + 0.2, 0.18, "triangle", 0.07); toneAt(880, t + 0.4, 0.3, "triangle", 0.08); }
+function staticBurst(){
+  var c = ac(); if (!c) return;
+  var len = c.sampleRate * 0.5, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+  for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) * 0.25;
+  var s = c.createBufferSource(), g = c.createGain(); s.buffer = buf; g.gain.value = 0.5;
+  s.connect(g); g.connect(c.destination); s.start();
+}
+function warbleStart(){
+  var c = ac(); if (!c || warbleNodes) return;
+  var o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+  o.type = "sine"; o.frequency.value = 840;
+  lfo.frequency.value = 7; lg.gain.value = 300;
+  lfo.connect(lg); lg.connect(o.frequency);
+  g.gain.value = 0.028; o.connect(g); g.connect(c.destination);
+  o.start(); lfo.start(); warbleNodes = { o: o, lfo: lfo };
+}
+function warbleStop(){ if (warbleNodes){ try { warbleNodes.o.stop(); warbleNodes.lfo.stop(); } catch(e){} warbleNodes = null; } }
+/* ---------- STAN'S VOICE — the Safari road ----------
+   Voices load ASYNC in every browser and slowest in Safari: getVoices()
+   returns an empty list on the first call, and the list arrives later
+   with the "voiceschanged" event. So: cache the list, listen with
+   addEventListener (never onvoiceschanged = , which clobbers any other
+   listener), re-read on a timer as a second road, and warm the engine
+   inside the first user gesture — iOS Safari silently refuses speech
+   that does not trace back to a tap. The utterance always carries a
+   real voice when one exists — default voice, then any English voice,
+   then the first voice aboard — because iOS handles a null voice
+   poorly. Pattern after the open web-speech community's documented
+   findings (MDN Web Docs; GitHub write-ups of the Safari voice
+   gotchas); the code is our own. */
+var _voices = [];
+function _loadVoices(){
+  try {
+    var v = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    if (v && v.length) _voices = v;
+  } catch(e){}
+  return _voices;
+}
+function _pickVoice(){
+  var vs = _voices.length ? _voices : _loadVoices();
+  if (!vs.length) return null;
+  for (var i = 0; i < vs.length; i++) if (vs[i].default) return vs[i];
+  for (var j = 0; j < vs.length; j++) if (/^en([-_]|$)/i.test(vs[j].lang || "")) return vs[j];
+  return vs[0];
+}
+var _voicePrimed = false;
+function _primeVoice(){
+  if (_voicePrimed) return; _voicePrimed = true;
+  _loadVoices();
+  try {
+    if ("speechSynthesis" in window){
+      var p = new SpeechSynthesisUtterance(""); p.volume = 0;
+      window.speechSynthesis.speak(p);
+    }
+  } catch(e){}
+}
+if ("speechSynthesis" in window){
+  _loadVoices();
+  try { window.speechSynthesis.addEventListener("voiceschanged", _loadVoices); } catch(e){}
+  setTimeout(_loadVoices, 400); setTimeout(_loadVoices, 1500);
+  window.addEventListener("pointerdown", _primeVoice, false);
+  window.addEventListener("keydown", _primeVoice, false);
+}
+function speak(text){
+  try {
+    if ("speechSynthesis" in window){
+      var u = new SpeechSynthesisUtterance(text); u.rate = 0.98;
+      var v = _pickVoice(); if (v) u.voice = v;
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+    }
+  } catch(e){}
+}
+
+/* === STATE === */
+var $ = function(id){ return document.getElementById(id); };
+var LOC = { lat: 42.6915, lon: -84.5484, zip: "48842", label: "Home — Holt / Lansing, Michigan", county: "Ingham County", source: "default" };
+var series = [];           // graph series for the foreground scan
+var activeTool = null;     // tool id currently owning the scan screen
+var scanLogEl = null;
+function nowT(){ var d = new Date(); return d.toTimeString().slice(0, 8); }
+function logScan(text){
+  if (!scanLogEl) scanLogEl = $("scanLog");
+  var line = document.createElement("div");
+  line.innerHTML = '<span class="t">' + nowT() + "</span>  " + text;
+  scanLogEl.insertBefore(line, scanLogEl.firstChild);
+}
+/* packet log — records the tricorder's OWN traffic, only while PACKET LOG is on */
+var packetOn = false, packetCount = 0;
+function logPacket(kind, dest, note){
+  if (!packetOn) return;
+  packetCount++;
+  var el = $("packetLog"); if (!el) return;
+  var line = document.createElement("div");
+  line.innerHTML = '<span class="t">' + nowT() + "</span>  " + kind + "  " + dest + "  " + (note || "");
+  el.insertBefore(line, el.firstChild);
+}
+function logFetch(url, opts){
+  var dest = url; try { dest = new URL(url).hostname; } catch(e){}
+  return fetch(url, opts).then(function(r){
+    logPacket("FETCH", dest, r.status + " " + String(url).slice(0, 72));
+    return r;
+  }, function(err){ logPacket("FETCH", dest, "FAILED " + String(url).slice(0, 60)); throw err; });
+}
+if ("PerformanceObserver" in window){
+  try {
+    new PerformanceObserver(function(list){
+      list.getEntries().forEach(function(e){
+        if (packetOn && (e.initiatorType === "img" || e.initiatorType === "audio" || e.initiatorType === "fetch" || e.initiatorType === "xmlhttprequest")){
+          var host = e.name; try { host = new URL(e.name).hostname; } catch(err){}
+          logPacket(e.initiatorType.toUpperCase(), host, Math.round(e.transferSize / 102.4) / 10 + " KB " + e.name.slice(0, 56));
+        }
+      });
+    }).observe({ entryTypes: ["resource"] });
+  } catch(e){}
+}
+
+/* === TOOL REGISTRY === */
+var TOOLS = {};
+function defTool(id, group, label, meaning, badge, onStart, onStop, onTick){
+  TOOLS[id] = { id: id, group: group, label: label, meaning: meaning, badge: badge,
+                machine: new ToggleMachine(), onStart: onStart, onStop: onStop, onTick: onTick, btn: null };
+}
+function setScreen(name, badge, badgeClass, big, status){
+  $("scanName").textContent = name;
+  var b = $("modeBadge"); b.textContent = badge; b.className = badgeClass || "";
+  if (big !== null) $("bigRead").innerHTML = big;
+  if (status !== null) $("scanStatus").textContent = status;
+  $("simBanner").className = "sim-banner" + (badgeClass === "sim" ? " on" : "");
+}
+function pushSeries(v){ series.push(v); if (series.length > 90) series.shift(); drawGraph(); }
+function drawGraph(){
+  var cv = $("graph"); if (!cv) return;
+  var g = cv.getContext("2d"); if (!g) return;
+  var W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = "#17301d"; g.beginPath();
+  for (var x = 0; x < W; x += 32){ g.moveTo(x, 0); g.lineTo(x, H); }
+  g.stroke();
+  if (series.length < 2) return;
+  var max = Math.max.apply(null, series.concat([1])), min = Math.min.apply(null, series.concat([0]));
+  g.strokeStyle = "#7dff9a"; g.lineWidth = 1.6; g.beginPath();
+  series.forEach(function(v, i){
+    var px = i / 89 * W, py = H - 4 - (v - min) / (max - min || 1) * (H - 8);
+    if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+  });
+  g.stroke(); g.lineWidth = 1;
+}
+
+/* --- media shim — the modern road first; the old names
+   (webkitGetUserMedia and friends) are the fallback for older browsers;
+   a browser with neither gets the honest note, never a dead tool. --- */
+try {
+  if (!navigator.mediaDevices) navigator.mediaDevices = {};
+  if (!navigator.mediaDevices.getUserMedia){
+    var _legacyGUM = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
+    if (_legacyGUM){
+      navigator.mediaDevices.getUserMedia = function(constraints){
+        return new Promise(function(res, rej){ _legacyGUM.call(navigator, constraints, res, rej); });
+      };
+    }
+  }
+} catch(e){}
+
+/* --- sensor samplers (browser side) --- */
+var sampler = { cleanup: null, value: null, note: "" };
+function clearSampler(){ if (sampler.cleanup){ try { sampler.cleanup(); } catch(e){} } sampler = { cleanup: null, value: null, note: "" }; }
+function startEMF(){
+  clearSampler();
+  if (!("Magnetometer" in window)){ sampler.note = "This device does not expose a magnetometer to web pages (iPhone Safari never does). The EMF scan cannot run here — that is the honest answer, not a reading."; return; }
+  try {
+    var m = new Magnetometer({ frequency: 15 });
+    m.addEventListener("reading", function(){
+      sampler.value = emfMagnitude(m.x || 0, m.y || 0, m.z || 0);
+    });
+    m.addEventListener("error", function(e){ sampler.note = "Magnetometer error: " + (e.error && e.error.name || "unavailable") + ". No reading invented."; });
+    m.start();
+    sampler.cleanup = function(){ try { m.stop(); } catch(e){} };
+  } catch(e){ sampler.note = "Magnetometer could not start on this device. No reading invented."; }
+}
+function startMic(cb){
+  clearSampler();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ sampler.note = "No microphone access in this browser."; return; }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+    var c = ac(), src = c.createMediaStreamSource(stream), an = c.createAnalyser();
+    an.fftSize = 512; src.connect(an);
+    var buf = new Float32Array(an.fftSize);
+    sampler.cleanup = function(){ stream.getTracks().forEach(function(t){ t.stop(); }); };
+    sampler.read = function(){
+      an.getFloatTimeDomainData(buf);
+      var sum = 0; for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+      var rms = Math.sqrt(sum / buf.length);
+      return rms > 0 ? Math.round(20 * Math.log10(rms) * 10) / 10 : -80;
+    };
+    if (cb) cb();
+  }).catch(function(){ sampler.note = "Microphone permission was not given — the sound scan stays silent until you allow it."; if (cb) cb(); });
+}
+function startLight(){
+  clearSampler();
+  if ("AmbientLightSensor" in window){
+    try {
+      var s = new AmbientLightSensor();
+      s.addEventListener("reading", function(){ sampler.value = s.illuminance; sampler.note = ""; });
+      s.addEventListener("error", function(){ sampler.note = "Light sensor errored on this device."; });
+      s.start(); sampler.cleanup = function(){ try { s.stop(); } catch(e){} };
+      return;
+    } catch(e){}
+  }
+  sampler.note = "No ambient light sensor exposed — the light scan estimates from the camera only if you allow it, and says ESTIMATE when it does.";
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function(stream){
+    var v = document.createElement("video"); v.srcObject = stream; v.play();
+    var cv = document.createElement("canvas"); cv.width = 32; cv.height = 32;
+    sampler.cleanup = function(){ stream.getTracks().forEach(function(t){ t.stop(); }); };
+    sampler.read = function(){
+      var g = cv.getContext("2d"); g.drawImage(v, 0, 0, 32, 32);
+      var d = g.getImageData(0, 0, 32, 32).data, sum = 0;
+      for (var i = 0; i < d.length; i += 4) sum += (d[i] + d[i+1] + d[i+2]) / 3;
+      return Math.round(sum / (d.length / 4) / 2.55); // 0..100 camera estimate
+    };
+    sampler.note = "Camera light ESTIMATE (percent of frame brightness) — not a lux meter.";
+  }).catch(function(){ sampler.note = "Camera not allowed — no light estimate. Nothing invented."; });
+}
+var motionMax = 0;
+function startMotion(){
+  clearSampler(); motionMax = 0;
+  function onM(e){
+    var a = e.accelerationIncludingGravity || {};
+    var mag = emfMagnitude(a.x || 0, a.y || 0, a.z || 0);
+    var dev = Math.abs(mag - 9.8);
+    if (dev > motionMax) motionMax = dev;
+    sampler.value = dev;
+  }
+  function begin(){ window.addEventListener("devicemotion", onM); sampler.cleanup = function(){ window.removeEventListener("devicemotion", onM); }; }
+  if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function"){
+    DeviceMotionEvent.requestPermission().then(function(r){
+      if (r === "granted") begin(); else sampler.note = "Motion permission was not given — the motion scan feels nothing until you allow it.";
+    }).catch(function(){ sampler.note = "Motion permission could not be asked here."; });
+  } else if ("DeviceMotionEvent" in window){ begin(); }
+  else sampler.note = "No motion sensors are exposed to this browser.";
+}
+/* === LOCATION & WEATHER (real, live, through links) === */
+var WX = { station: null, grid: null };
+function applyLocation(){
+  $("locText").innerHTML = "Location: <b>" + LOC.label + "</b> (" + LOC.source + ")";
+  if (TOOLS.radar.machine.state === "on") loadWeather();
+  if (TOOLS.env.machine.state === "on") envFetch();
+}
+function setLocation(lat, lon, label, zip, county, source){
+  LOC = { lat: lat, lon: lon, zip: zip || LOC.zip, label: label, county: county || "", source: source };
+  applyLocation(); logScan("Location set — " + label + " (" + source + ").");
+}
+function detectLocation(){
+  beep();
+  if (!navigator.geolocation){ $("scanStatus").textContent = "This browser cannot share location. Enter a ZIP instead."; return; }
+  $("scanStatus").textContent = "Asking the ship where we are… (the permission prompt is yours to allow)";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat = Math.round(pos.coords.latitude * 10000) / 10000, lon = Math.round(pos.coords.longitude * 10000) / 10000;
+    logFetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + lat + "&lon=" + lon)
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var a = j.address || {};
+        if (!a.state && !a.city && !a.town) throw new Error("no name");
+        var place = a.city || a.town || a.village || a.hamlet || "your position";
+        var label = place + ", " + (a.state || "") + (a.postcode ? " " + a.postcode : "");
+        setLocation(lat, lon, label, a.postcode || LOC.zip, a.county || "", "device location");
+      })
+      .catch(function(){
+        // second free geocoder (client-side API) before falling back to bare coordinates
+        return logFetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat + "&longitude=" + lon + "&localityLanguage=en")
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            var label = (j.city || j.locality || "your position") + ", " + (j.principalSubdivision || "") + (j.postcode ? " " + j.postcode : "");
+            setLocation(lat, lon, label, j.postcode || LOC.zip, "", "device location");
+          })
+          .catch(function(){ setLocation(lat, lon, lat + ", " + lon, LOC.zip, "", "device location (name lookup failed)"); });
+      });
+  }, function(){
+    $("scanStatus").textContent = "Location was not allowed — the home default stands. Enter a ZIP any time.";
+  }, { timeout: 12000 });
+}
+function setZip(){
+  var z = $("zipIn").value.trim();
+  if (!validZip(z)){ $("scanStatus").textContent = "That ZIP doesn't parse — five digits, Captain."; return; }
+  beep();
+  logFetch("https://api.zippopotam.us/us/" + z).then(function(r){
+    if (!r.ok) throw new Error("zip");
+    return r.json();
+  }).then(function(j){
+    var p = j.places[0];
+    setLocation(parseFloat(p.latitude), parseFloat(p.longitude),
+      p["place name"] + ", " + p["state abbreviation"] + " " + z, z, "", "ZIP " + z);
+  }).catch(function(){ $("scanStatus").textContent = "That ZIP didn't answer from the postal geocoder. Try again."; });
+}
+function loadWeather(){
+  var panel = $("weatherPanel"); panel.classList.add("open");
+  $("wxText").textContent = "Fetching the National Weather Service for " + LOC.label + "…";
+  logFetch("https://api.weather.gov/points/" + LOC.lat + "," + LOC.lon)
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var p = j.properties; WX.station = p.radarStation; WX.grid = p;
+      var img = $("radarImg");
+      img.src = radarLoopURL(p.radarStation);
+      img.style.display = "block";
+      logPacket("IMG", "radar.weather.gov", "loop " + p.radarStation);
+      logScan("Radar " + p.radarStation + " on screen for " + LOC.label + ".");
+      return logFetch(p.forecast);
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var per = (j.properties.periods || []).slice(0, 3);
+      $("wxText").innerHTML = "Radar station <b>" + WX.station + "</b> — live NWS loop for <b>" + LOC.label + "</b>.";
+      $("wxFc").innerHTML = per.map(function(x){
+        return "<b>" + x.name + ":</b> " + x.temperature + "°" + x.temperatureUnit + " — " + x.shortForecast + ". Wind " + x.windSpeed + " " + x.windDirection + ".";
+      }).join("<br>");
+    })
+    .catch(function(){ $("wxText").textContent = "The Weather Service link didn't answer just now. The radar stays honest: no picture faked."; });
+}
+var envData = null;
+function envFetch(){
+  logFetch("https://api.weather.gov/points/" + LOC.lat + "," + LOC.lon)
+    .then(function(r){ return r.json(); })
+    .then(function(j){ return logFetch(j.properties.observationStations); })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var st = j.features[0].properties.stationIdentifier;
+      return logFetch("https://api.weather.gov/stations/" + st + "/observations/latest");
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var o = j.properties, tc = (o.temperature || {}).value, hu = (o.relativeHumidity || {}).value, wk = (o.windSpeed || {}).value;
+      envData = { desc: o.textDescription || "",
+        tf: tc === null || tc === undefined ? null : Math.round((tc * 9 / 5 + 32) * 10) / 10,
+        hu: hu === null || hu === undefined ? null : Math.round(hu),
+        wm: wk === null || wk === undefined ? null : Math.round(wk * 0.621371 * 10) / 10 };
+    })
+    .catch(function(){ envData = null; });
+}
+
+/* === PLANETS (index in the face; data in the external file) === */
+var DB = (typeof PLANET_DB !== "undefined") ? PLANET_DB : { bodies: [] };
+var O2_HERE = 20.9; // the tricorder's own (simulated instrument) oxygen figure, for comparison
+function oxygenOf(b){
+  if (b.name === "Earth") return "20.95%";
+  if (b.name === "Mars") return "0.13%";
+  return /oxygen/i.test(b.atmosphere) ? "traces (thin exosphere)" : "none detected";
+}
+function renderCard(b){
+  var card = $("planetCard"); card.style.display = "block";
+  var feats = (b.features || []).map(function(f){ return "<div><b>Feature:</b> " + f.name + " — " + f.coords + "</div>"; }).join("");
+  var maps = (b.maps || []).map(function(m){ return '<div><b>Map:</b> <a href="' + m.url + '" target="_blank" rel="noopener">' + m.label + "</a></div>"; }).join("");
+  card.innerHTML = "<h4>" + b.name.toUpperCase() + "</h4>" +
+    "<div>" + b.kind + " of " + (b.parent || "") + " &middot; Diameter " + b.diameter_km + " km &middot; Mass " + b.mass + "</div>" +
+    '<div class="kv">' +
+    "<div><b>Gravity:</b> " + b.gravity_ms2 + " m/s²</div>" +
+    "<div><b>Mean temp:</b> " + b.mean_temp_c + " °C</div>" +
+    "<div><b>Distance:</b> " + b.distance + "</div>" +
+    "<div><b>Year:</b> " + b.orbital_period + "</div>" +
+    "<div><b>Day:</b> " + b.day_length + " (rotation " + b.rotation + ")</div>" +
+    "<div><b>Moons:</b> " + b.moons + "</div>" +
+    "<div><b>Oxygen there:</b> " + oxygenOf(b) + "</div>" +
+    "<div><b>Oxygen here (tricorder):</b> " + O2_HERE + "% — the air around this ship</div>" +
+    "</div>" +
+    "<div><b>Atmosphere:</b> " + b.atmosphere + "</div>" +
+    '<div class="life"><b>Life forms:</b> ' + b.life + "</div>" +
+    "<div><b>Coordinates:</b> pole RA " + b.coords.pole_ra + ", Dec " + b.coords.pole_dec + "; prime meridian " + b.coords.prime_meridian + "; axial tilt " + b.coords.axial_tilt + "</div>" +
+    feats + maps;
+  logScan("Planet card open — " + b.name + ".");
+}
+function buildSolarMap(){
+  var map = $("solarMap"), ext = $("extRow");
+  DB.bodies.forEach(function(b){
+    var size = Math.max(22, Math.min(52, Math.round(10 * Math.log10(b.diameter_km))));
+    if (b.kind === "planet"){
+      var btn = document.createElement("button");
+      btn.className = "pbtn"; btn.id = "pbtn-" + b.name;
+      btn.style.width = size + "px"; btn.style.height = size + "px";
+      btn.style.background = "radial-gradient(circle at 38% 38%, #ffffff88, " + b.color + " 60%, #00000055)";
+      btn.innerHTML = "<span>" + b.name.slice(0, 2).toUpperCase() + "</span>";
+      btn.title = b.name;
+      btn.addEventListener("click", function(){ scanPlanet(b, true); });
+      map.appendChild(btn);
+    } else {
+      var eb = document.createElement("button");
+      eb.id = "pbtn-" + b.name; eb.textContent = b.name.toUpperCase();
+      eb.addEventListener("click", function(){ scanPlanet(b, true); });
+      ext.appendChild(eb);
+    }
+  });
+}
+var planetSweepTimer = null;
+function scanPlanet(target, directed){
+  if (!DB.bodies.length) return;
+  sweepSound(true); warbleStart();
+  setScreen("PLANET SCAN", "NASA DATA", "", "SCANNING…", directed ? "Directed scan — " + target.name + "." : "Sweeping the solar chart…");
+  var names = DB.bodies.map(function(b){ return b.name; });
+  var i = 0;
+  clearInterval(planetSweepTimer);
+  planetSweepTimer = setInterval(function(){
+    names.forEach(function(n){ var el = $("pbtn-" + n); if (el) el.classList.remove("lit"); });
+    var el = $("pbtn-" + names[i % names.length]); if (el) el.classList.add("lit");
+    i++;
+    if (i > names.length + 2){
+      clearInterval(planetSweepTimer); warbleStop(); chirp();
+      names.forEach(function(n){ var e2 = $("pbtn-" + n); if (e2) e2.classList.remove("lit"); });
+      var landed = $("pbtn-" + target.name); if (landed) landed.classList.add("lit");
+      $("dataPanel").classList.add("open");
+      renderCard(target);
+      setScreen("PLANET SCAN", "NASA DATA", "", target.name.toUpperCase(), "Scan complete — full readout on the card below.");
+    }
+  }, 110);
+}
+function scanPlanetRandom(){
+  if (!DB.bodies.length) return;
+  var pick = DB.bodies[Math.floor(Math.random() * DB.bodies.length)];
+  scanPlanet(pick, false);
+}
+
+/* === LIBRARY (the brain) + STANLEY + INTERNAL ENGINE SEARCH === */
+function libraryGo(){
+  var q = $("libQ").value.trim(); if (!q) return;
+  beep();
+  $("libResults").textContent = "Asking the Library of Congress…";
+  logFetch("https://www.loc.gov/search/?q=" + encodeURIComponent(q) + "&fo=json&c=8")
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var res = (j.results || []);
+      if (!res.length){ $("libResults").textContent = "The Library found nothing under that. Try other words."; return; }
+      $("libResults").innerHTML = res.map(function(it){
+        return '<div>&#128218; <a href="' + it.url + '" target="_blank" rel="noopener">' + (it.title || "Untitled") + "</a>" + (it.date ? ' <span style="color:var(--dim)">' + it.date + "</span>" : "") + "</div>";
+      }).join("");
+      logScan("Library search — " + res.length + " results for “" + q + "”.");
+    })
+    .catch(function(){
+      $("libResults").innerHTML = "The Library's line didn't answer from here. Her own search page always works: " +
+        '<a href="https://www.loc.gov/search/?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">loc.gov search</a>';
+    });
+}
+function askStanley(){
+  var q = $("askQ").value.trim(); if (!q) return;
+  beep();
+  var ans = stanleyAnswer(q), box = $("stanAnswer");
+  box.style.display = "block";
+  if (ans){
+    box.innerHTML = "<b>STANLEY:</b> " + ans;
+    logScan("Stanley answered from his own bank — “" + q + "”.");
+  } else {
+    box.innerHTML = "<b>STANLEY:</b> That one's past my bank — sending it out through the Captain's engines. " +
+      'Google (home base) has it: <a style="color:var(--console-blue)" target="_blank" rel="noopener" href="' + engineURL("google", q) + '">search “' + q + '”</a>';
+    logScan("Stanley passed “" + q + "” to the Chart engines (Google home base).");
+  }
+}
+function engineGo(){
+  var q = $("engQ").value.trim(); if (!q) return;
+  beep();
+  window.open(engineURL($("enginePick").value, q), "_blank");
+  logScan("Internal search through " + $("enginePick").value + " — “" + q + "”.");
+}
+
+/* === RADIOS === */
+var radioEl = null, radioOwner = null;
+function radioPlay(id, src, label){
+  if (!radioEl) radioEl = $("radio");
+  if (radioOwner && radioOwner !== id){ var other = TOOLS[radioOwner]; if (other && other.machine.state === "on") toggleTool(radioOwner, true); }
+  radioOwner = id;
+  staticBurst();
+  radioEl.src = src;
+  var p = radioEl.play();
+  if (p && p.catch) p.catch(function(){ setScreen(label, "LIVE RADIO", "link", "STREAM DIDN'T START", "The stream refused to start here — its own page always works. Nothing faked."); });
+  logPacket("AUDIO", (function(){ try { return new URL(src).hostname; } catch(e){ return src; } })(), label);
+  logScan(label + " playing.");
+}
+function radioStop(){
+  if (radioEl){ radioEl.pause(); radioEl.removeAttribute("src"); radioEl.load(); }
+  radioOwner = null;
+}
+/* === TOOL DEFINITIONS === */
+var WXK81_STREAM = "https://wxr.gwes-cdn.net/WXK81";
+var MARINE_STREAM = "https://seattleboatradio.com/api/live/current.mp3";
+var envLastFetch = 0, lifeLastBlip = 0;
+
+defTool("emf", "geo", "EMF SCAN", "Reads the magnetic field around the ship — the phone's real magnetometer.", "REAL SENSOR",
+  function(){ startEMF(); },
+  function(){ clearSampler(); },
+  function(){
+    var dist = (typeof transDisturbance !== "undefined") ? transDisturbance : 0;
+    var alert = (typeof transAlertName !== "undefined" && transAlertName && dist > 0.4) ? transAlertName : "";
+    if (sampler.value !== null && sampler.value !== undefined){
+      var big = sampler.value.toFixed(1) + " <small>µT total field</small>" + (alert ? " <small>· beam +" + dist.toFixed(1) + " µT</small>" : "");
+      var status = "Live from the magnetometer. Spikes mean the field changed — wiring, speakers, motors and the Earth all speak on this channel.";
+      if (alert) status = "⚠ " + alert + " — the transporter's field is washing over the instruments (ship-frame event, decaying as the transport completes). The µT line stays the phone's own magnetometer; the beam's wash rides the trace.";
+      setScreen("EMF SCAN", "REAL SENSOR", "", big, status);
+      pushSeries(sampler.value + (alert ? dist : 0));
+    }
+    else if (sampler.note){
+      setScreen("EMF SCAN", "REAL SENSOR", "", "NO SENSOR", alert ? (sampler.note + " ⚠ " + alert + " — the transporter's field is up (ship-frame event); on a device whose magnetometer answers, this readout spikes with the beam.") : sampler.note);
+    }
+  });
+defTool("radiation", "geo", "RADIATION SCAN", "Background radiation watch. SIMULATED — no phone carries a radiation sensor.", "SIMULATED", null, null,
+  function(){ var v = simRadiation(); setScreen("RADIATION SCAN", "SIMULATED", "sim", v.toFixed(3) + " <small>µSv/h (simulated)</small>", "Play reading in the normal background band. Labeled simulated because it is — no phone can truly measure this."); pushSeries(v * 100); });
+defTool("sound", "geo", "SOUND SCAN", "Listens to the room through the microphone — real levels, relative scale.", "REAL SENSOR",
+  function(){ startMic(); }, function(){ clearSampler(); },
+  function(){
+    if (sampler.read){ var db = sampler.read(); setScreen("SOUND SCAN", "REAL SENSOR", "", db + " <small>dB (relative, microphone)</small>", "Live room sound. 0 dB on this scale is the loudest the mic can take; a quiet room sits near -50."); pushSeries(db + 80); }
+    else if (sampler.note) setScreen("SOUND SCAN", "REAL SENSOR", "", "MIC OFF", sampler.note);
+  });
+defTool("light", "geo", "LIGHT SCAN", "Measures the light where the crew is standing — sensor if fitted, camera estimate if not.", "REAL SENSOR",
+  function(){ startLight(); }, function(){ clearSampler(); },
+  function(){
+    if (sampler.read){ var v = sampler.read(); setScreen("LIGHT SCAN", "CAMERA ESTIMATE", "", v + " <small>% frame brightness (estimate)</small>", sampler.note || "Camera estimate."); pushSeries(v); }
+    else if (sampler.value !== null && sampler.value !== undefined){ setScreen("LIGHT SCAN", "REAL SENSOR", "", Math.round(sampler.value) + " <small>lux</small>", "Live from the ambient light sensor."); pushSeries(Math.min(100, sampler.value / 10)); }
+    else if (sampler.note) setScreen("LIGHT SCAN", "REAL SENSOR", "", "—", sampler.note);
+  });
+defTool("motion", "geo", "MOTION SCAN", "Feels movement and bumps through the phone's motion sensors.", "REAL SENSOR",
+  function(){ startMotion(); }, function(){ clearSampler(); },
+  function(){
+    if (sampler.value !== null && sampler.value !== undefined){ setScreen("MOTION SCAN", "REAL SENSOR", "", sampler.value.toFixed(2) + " <small>m/s² off gravity</small>", "Live. Biggest jolt this watch: " + motionMax.toFixed(2) + " m/s². Set her down gently and she reads near zero."); pushSeries(sampler.value * 10); }
+    else if (sampler.note) setScreen("MOTION SCAN", "REAL SENSOR", "", "—", sampler.note);
+  });
+defTool("wifi", "geo", "WI-FI DETECTOR", "Shows the real link the tricorder is riding on. A page cannot list nearby networks — the sweep below the real data is labeled simulated.", "REAL LINK",
+  null, null,
+  function(){
+    var c = navigator.connection || {};
+    var link = (c.effectiveType || "unknown") + (c.downlink ? " · ~" + c.downlink + " Mb/s down (browser estimate)" : "") + (c.type ? " · " + c.type : "");
+    setScreen("WI-FI DETECTOR", "REAL LINK", "", (navigator.onLine ? "ONLINE" : "OFFLINE"), "Your real connection: " + link + ". SIMULATED SWEEP (play display): SS Doober Bridge — strong · Ground Crew Mess — fair · Docking Bay 3 — weak. Those three are the ship's joke, labeled simulated; the connection line above is real.");
+    pushSeries(40 + Math.random() * 30);
+  });
+defTool("packets", "geo", "PACKET LOG", "Watches the tricorder's OWN data packets — every fetch she makes, logged. It cannot and does not sniff anyone else's traffic.", "OWN TRAFFIC",
+  function(){ packetOn = true; $("packetPanel").classList.add("open"); logPacket("LOG", "tricorder", "packet watch ON"); },
+  function(){ packetOn = false; },
+  function(){ setScreen("PACKET LOG", "OWN TRAFFIC", "", packetCount + " <small>own packets logged</small>", "Her own fetches and loads, in the log below. Nobody else's traffic — a web page can't, and this one doesn't pretend."); });
+defTool("env", "met", "ENVIRONMENT SCAN", "Real local air — temperature, humidity, wind — from the National Weather Service for your location.", "REAL DATA",
+  function(){ envLastFetch = 0; }, null,
+  function(){
+    if (Date.now() - envLastFetch > 60000){ envLastFetch = Date.now(); envFetch(); }
+    if (envData) setScreen("ENVIRONMENT SCAN", "REAL DATA — NWS", "", (envData.tf !== null ? envData.tf + "°F" : "—") + " <small>" + envData.desc + "</small>",
+      "Humidity " + (envData.hu !== null ? envData.hu + "%" : "not reported") + " · Wind " + (envData.wm !== null ? envData.wm + " mph" : "not reported") + " · for " + LOC.label + ", live from the National Weather Service.");
+    else setScreen("ENVIRONMENT SCAN", "REAL DATA — NWS", "", "FETCHING…", "Asking the Weather Service about " + LOC.label + "…");
+    if (envData && envData.tf !== null) pushSeries(envData.tf);
+  });
+defTool("radar", "met", "WEATHER RADAR", "The live National Weather Service radar loop for where you are.", "REAL DATA — NWS",
+  function(){ loadWeather(); }, function(){ $("weatherPanel").classList.remove("open"); },
+  function(){ setScreen("WEATHER RADAR", "REAL DATA — NWS", "", (WX.station || "…"), "Live radar loop on the weather panel below — station " + (WX.station || "…") + " for " + LOC.label + "."); });
+defTool("wxradio", "met", "WEATHER RADIO", "NOAA Weather Radio, live and free — WXK81 Onondaga 162.400 MHz for home waters, on a volunteer relay.", "LIVE RADIO",
+  function(){ radioPlay("wxradio", WXK81_STREAM, "WEATHER RADIO — WXK81"); setScreen("WEATHER RADIO", "LIVE RADIO", "link", "WXK81 LIVE", "NOAA Weather Radio for the Lansing area, through the GWES volunteer relay. Other areas: weather.gov/nwr carries every transmitter."); },
+  function(){ radioStop(); }, null);
+defTool("oxygen", "bio", "OXYGEN SCAN", "Air check — oxygen share of the air. SIMULATED — no phone carries an oxygen sensor.", "SIMULATED", null, null,
+  function(){ var v = simOxygen(); O2_HERE = v; setScreen("OXYGEN SCAN", "SIMULATED", "sim", v.toFixed(1) + " <small>% O2 (simulated)</small>", "Play reading at Earth's normal 20.9%. Compare any planet on the solar chart against this number on its card."); pushSeries(v); });
+defTool("lifesigns", "bio", "LIFE SIGNS", "Presence watch — hears sound and feels motion in this room through the phone's own sensors. It does not see through walls.", "PRESENCE",
+  function(){ startMic(); startMotion(); }, function(){ clearSampler(); },
+  function(){
+    var db = sampler.read ? sampler.read() : -80;
+    var mv = sampler.value || 0;
+    var blip = (db > -38 || mv > 1.1);
+    setScreen("LIFE SIGNS", "PRESENCE — THIS ROOM", "", blip ? "PRESENCE BLIP" : "ALL QUIET",
+      "Sound " + db + " dB · motion " + mv.toFixed(2) + " m/s². A blip means something in THIS room made a sound or moved — the Captain judges the rest.");
+    if (blip && Date.now() - lifeLastBlip > 4000){ lifeLastBlip = Date.now(); chirp(); logScan("Life signs blip — sound " + db + " dB, motion " + mv.toFixed(2) + "."); }
+    pushSeries(blip ? 90 : 15);
+  });
+defTool("weed", "bio", "WEED SCAN", "The Captain's scan. One button — it says we have found weed.", "CAPTAIN'S SCAN",
+  function(){
+    $("weedMsg").classList.add("on"); sting(); speak("We have found weed.");
+    setScreen("WEED SCAN", "CAPTAIN'S SCAN", "", "SCAN COMPLETE", "The Captain's own scan, run on his own ship. (Cannabis is the Captain's legal medication in Michigan.)");
+    logScan("Weed scan — WE HAVE FOUND WEED.");
+  },
+  function(){ $("weedMsg").classList.remove("on"); try { speechSynthesis.cancel(); } catch(e){} }, null);
+defTool("maritime", "comms", "MARITIME RADIO", "Live marine VHF — ships, harbors and the Coast Guard, on a volunteer relay (Puget Sound traffic).", "LIVE RADIO",
+  function(){ radioPlay("maritime", MARINE_STREAM, "MARITIME RADIO"); setScreen("MARITIME RADIO", "LIVE RADIO", "link", "MARINE VHF LIVE", "Elliott Bay / Seattle Traffic marine VHF (volunteer relay, verified live). Great Lakes feeds ride in Broadcastify's own player — links on the directory panel below."); showDirectory(); },
+  function(){ radioStop(); }, null);
+defTool("police", "comms", "POLICE SCANNER", "Public safety feeds for YOUR county — the directory takes you to them, like a scanner app.", "DIRECTORY",
+  function(){ showDirectory(); setScreen("POLICE SCANNER", "DIRECTORY", "link", LOC.county || "YOUR AREA", "Feeds for where you are, on the directory panel below. Broadcastify keeps its audio in its own player (direct pulls answer 401) — the tricorder links you straight to your county's feeds instead of playing some other city's."); },
+  function(){}, null);
+defTool("railroad", "comms", "RAILROAD SCANNER", "Railroad radio for your area — Michigan rail traffic through the public feed directories.", "DIRECTORY",
+  function(){ showDirectory(); setScreen("RAILROAD SCANNER", "DIRECTORY", "link", "RAIL FEEDS", "Michigan rail feeds ride on Railroad Radio and Broadcastify — links on the directory panel below. No direct Michigan rail stream could be verified for in-panel play, so she links rather than fakes it."); },
+  function(){}, null);
+defTool("planets", "data", "PLANET DATABASE", "NASA's planets, moons, maps and coordinates — searchable. The solar chart and the cards.", "NASA DATA",
+  function(){ $("dataPanel").classList.add("open"); }, function(){ $("dataPanel").classList.remove("open"); }, null);
+defTool("library", "data", "NATIONAL LIBRARY", "Her brain — the Library of Congress, live through links. Nothing stored; ask and she fetches.", "LIVE — LOC.GOV",
+  function(){ $("libraryPanel").classList.add("open"); }, function(){ $("libraryPanel").classList.remove("open"); }, null);
+
+function showDirectory(){
+  $("commsPanel").classList.add("open");
+  var home = /ingham/i.test(LOC.county) || LOC.zip === "48842";
+  $("dirText").innerHTML = "Feeds for <b>" + LOC.label + "</b>" + (LOC.county ? " (" + LOC.county + ")" : "") + ":";
+  var links = [];
+  if (home) links.push('<a target="_blank" rel="noopener" href="https://www.broadcastify.com/listen/ctid/1259">Ingham County feeds — Broadcastify</a>');
+  links.push('<a target="_blank" rel="noopener" href="https://www.broadcastify.com/listen/feed/7160">Ingham Out-County Fire &amp; EMS — feed page</a>');
+  links.push('<a target="_blank" rel="noopener" href="https://www.broadcastify.com/listen/feed/37404">Duluth-Superior Harbor Marine — Great Lakes</a>');
+  links.push('<a target="_blank" rel="noopener" href="https://www.broadcastify.com/listen/feed/37640">Lake Erie Marine — Great Lakes</a>');
+  links.push('<a target="_blank" rel="noopener" href="http://www.railroadradio.net/">Railroad Radio — stream directory</a>');
+  links.push('<a target="_blank" rel="noopener" href="https://www.broadcastify.com/listen/">Broadcastify — all feed directory</a>');
+  if (!home) links.unshift('<span style="font-size:12px;color:var(--amber)">No verified in-panel feed for this area — the directories below carry ' + LOC.label + ' feeds in their own players.</span>');
+  $("dirLinks").innerHTML = links.join("");
+}
+
+
+/* === V1.5.1 PREVIEW — SHIP'S COMPUTER, SHIP SYSTEMS, COMMS ARRAY, LOCAL RADAR ===
+   Components are AARPOTECH's own code, written from the best open references found
+   on the GitHub + SourceForge sweep (see PREVIEW-NOTES-151.txt for the credits):
+   peak-hold/decay meter behavior follows the convention of web-audio-peak-meter
+   (MIT, Evan Sonderegger, GitHub); scan sounds are synthesized live by the panel
+   herself in the sfxr lineage (DrPetter, MIT); radar tiles load live from the
+   National Weather Service (public domain), RainViewer's free public API, and
+   OpenStreetMap contributors; geocoding by Zippopotam.us (free public API). */
+
+/* ---------- V1.6.2 — STABLE. Rick's ruling on the ladder: 1.5, 1.5.1, then 1.6.2 (his number). ---------- */
+var TRICORDER_VERSION = "1.6.2";
+
+/* ---------- v1.5.1 store: voice + radar home ---------- */
+/* ---------- SAFE STORAGE — where localStorage is blocked (Safari private
+   mode, storage off), her settings live in memory for the session instead
+   of breaking. Probed once; every read/write rides this one door. ---------- */
+var store = (function(){
+  var mem = {}, ok = false;
+  try { var k = "__ssdoober_probe__"; window.localStorage.setItem(k, "1"); window.localStorage.removeItem(k); ok = true; } catch(e){ ok = false; }
+  return {
+    persistent: ok,
+    get: function(k){ try { if (ok) return window.localStorage.getItem(k); } catch(e){} return (k in mem ? mem[k] : null); },
+    set: function(k, v){ try { if (ok){ window.localStorage.setItem(k, v); return; } } catch(e){} mem[k] = String(v); },
+    remove: function(k){ try { if (ok) window.localStorage.removeItem(k); } catch(e){} delete mem[k]; }
+  };
+})();
+
+var V151_KEY = "ssdoober.tricorder.v151";
+var v151 = { voice: true, zip: "", country: "US", lat: null, lon: null, label: "", station: "", radarSrc: "" };
+try {
+  var _v151raw = store.get(V151_KEY);
+  if (_v151raw){ var _v151p = JSON.parse(_v151raw); for (var _k in _v151p) v151[_k] = _v151p[_k]; }
+} catch(e){}
+function v151Save(){ store.set(V151_KEY, JSON.stringify(v151)); }
+function shipSpeak(text){ if (v151.voice) speak(text); }
+
+/* ---------- PEAK METER — segmented bar, peak-hold, numeric readout ---------- */
+var METERREG = { rows: {}, comms: {}, all: [] };
+function PeakMeter(el, segs, fmt){
+  this.el = el; this.level = 0; this.peak = 0; this.hold = 0;
+  this.fmt = fmt || function(l, p){ return Math.round(l * 100) + "% · PK " + Math.round(p * 100) + "%"; };
+  el.innerHTML = "";
+  var lab = document.createElement("span"); lab.className = "pmlab"; lab.textContent = el.getAttribute("data-label") || "PEAK";
+  var wrap = document.createElement("span"); wrap.className = "pmsegs";
+  this.segs = [];
+  for (var i = 0; i < segs; i++){
+    var s = document.createElement("span"); s.className = "seg"; wrap.appendChild(s); this.segs.push(s);
+  }
+  this.num = document.createElement("span"); this.num.className = "pmnum";
+  el.appendChild(lab); el.appendChild(wrap); el.appendChild(this.num);
+  METERREG.all.push(this);
+  this.render();
+}
+PeakMeter.prototype.set = function(v){
+  v = Math.max(0, Math.min(1, v));
+  this.level = v;
+  if (v >= this.peak){ this.peak = v; this.hold = 14; }
+  this.render();
+};
+PeakMeter.prototype.tick = function(){
+  if (this.hold > 0){ this.hold--; return; }
+  if (this.peak > this.level){ this.peak = Math.max(this.level, this.peak - 0.015); this.render(); }
+};
+PeakMeter.prototype.render = function(){
+  var lit = Math.round(this.level * this.segs.length);
+  var pk = Math.round(this.peak * this.segs.length) - 1;
+  for (var i = 0; i < this.segs.length; i++){
+    var c = "seg";
+    if (i < lit) c += (i / this.segs.length < 0.62 ? " on-g" : (i / this.segs.length < 0.85 ? " on-a" : " on-r"));
+    if (i === pk && this.peak > 0.01) c += " pk";
+    if (this.segs[i].className !== c) this.segs[i].className = c;
+  }
+  this.num.textContent = this.fmt(this.level, this.peak);
+};
+
+/* ---------- scan sounds — each scan its own voice ---------- */
+function sysSweepSound(){ var c = ac(); if (!c) return; var t = c.currentTime;
+  [240, 360, 480, 640, 800, 1000, 1200].forEach(function(f, i){ toneAt(f, t + i * 0.07, 0.09, "square", 0.035); }); }
+function deckPingSound(){ var c = ac(); if (!c) return; var t = c.currentTime;
+  toneAt(880, t, 0.4, "sine", 0.05); toneAt(659, t + 0.45, 0.5, "sine", 0.04); }
+function chatChime(){ var c = ac(); if (!c) return; var t = c.currentTime;
+  toneAt(1240, t, 0.08, "sine", 0.03); toneAt(1560, t + 0.09, 0.1, "sine", 0.03); }
+function arrayTone(step){ var c = ac(); if (!c) return; var t = c.currentTime;
+  toneAt(step % 2 ? 1320 : 990, t, 0.07, "square", 0.03); }
+function arrayAnswerSound(){ var c = ac(); if (!c) return; var t = c.currentTime;
+  toneAt(1568, t, 0.09, "sine", 0.035); toneAt(2093, t + 0.1, 0.12, "sine", 0.03); }
+function radarSound(){ var c = ac(); if (!c) return; var t = c.currentTime;
+  toneAt(392, t, 0.5, "triangle", 0.04); toneAt(740, t + 0.12, 0.35, "sine", 0.045); toneAt(392, t + 0.55, 0.5, "triangle", 0.03); }
+
+/* ---------- SHIP SYSTEMS — the SS Doober's own telemetry ---------- */
+var SHIP = { sweeping: false, sweepStep: -1, sweepTick: 0, deckTimer: 0, deckTarget: null, deckSettled: true };
+var SHIP_SYSTEMS = [
+  { id: "engines", label: "ENGINES — 420 INTERSTELLAR", v: 92, min: 84, max: 98, step: 0.8, x: 1180,
+    fmt: function(s){ return s.v.toFixed(0) + "% OUTPUT <small>· CORE " + Math.round(s.x) + "° · INTERSTELLAR DRIVE</small>"; },
+    lvl: function(s){ return s.v / 100; } },
+  { id: "electrical", label: "ELECTRICAL SYSTEM", v: 61, min: 45, max: 78, step: 1.1,
+    fmt: function(s){ return (117 + (s.v - 45) / 33 * 7).toFixed(1) + " V BUS <small>· LOAD " + s.v.toFixed(0) + "% · GRID STEADY</small>"; },
+    lvl: function(s){ return s.v / 100; } },
+  { id: "docking", label: "DOCKING BAYS", v: 2, min: 0, max: 3, step: 0, bays: ["DOCKED", "DOCKED", "EMPTY"],
+    fmt: function(s){ return s.bays.map(function(b, i){ return "BAY " + (i + 1) + " " + b; }).join(" <small>·</small> "); },
+    lvl: function(s){ return s.v / 3; },
+    stat: function(s){ return s.v === 3 ? "ALL DOCKED" : "SECURE"; } },
+  { id: "lifesupport", label: "LIFE SUPPORT", v: 97.2, min: 93, max: 99.6, step: 0.25,
+    fmt: function(s){ return "SCRUBBERS " + s.v.toFixed(0) + "% <small>· CABIN 21.1° · FLOW STEADY</small>"; },
+    lvl: function(s){ return s.v / 100; } },
+  { id: "o2co", label: "OXYGEN : CARBON MONOXIDE", v: 20.9, min: 20.5, max: 21.3, step: 0.03, x: 1.6,
+    fmt: function(s){ return "O₂ " + s.v.toFixed(1) + "% · CO " + s.x.toFixed(1) + " PPM <small>· RATIO " + Math.round(s.v * 10000 / s.x).toLocaleString() + " : 1 BY VOLUME</small>"; },
+    lvl: function(s){ return Math.max(0.05, Math.min(1, 0.78 + (s.v - 20.9) * 0.2 - s.x * 0.03)); } },
+  { id: "power", label: "POWER", v: 78, min: 68, max: 89, step: 0.9,
+    fmt: function(s){ return "REACTOR " + s.v.toFixed(0) + "% <small>· BUS STABLE · RESERVE CHARGED</small>"; },
+    lvl: function(s){ return s.v / 100; } },
+  { id: "fuel", label: "FUEL", v: 64, min: 8, max: 96, step: 0.05,
+    fmt: function(s){ return s.v.toFixed(0) + "% <small>· DEUTERIUM CELL BANKS · FEED CLEAN</small>"; },
+    lvl: function(s){ return s.v / 100; } }
+];
+function sysById(id){ for (var i = 0; i < SHIP_SYSTEMS.length; i++) if (SHIP_SYSTEMS[i].id === id) return SHIP_SYSTEMS[i]; return null; }
+function sysStatus(s){
+  if (s.stat) return s.stat(s);
+  var l = s.lvl(s);
+  return l >= 0.85 ? "STRONG" : (l >= 0.5 ? "NOMINAL" : (l >= 0.3 ? "LOW" : "CHECK"));
+}
+function driftShip(){
+  SHIP_SYSTEMS.forEach(function(s){
+    if (s.id === "docking"){
+      if (Math.random() < 0.006){
+        var i = Math.floor(Math.random() * 3);
+        s.bays[i] = s.bays[i] === "DOCKED" ? "EMPTY" : "DOCKED";
+        s.v = s.bays.filter(function(b){ return b === "DOCKED"; }).length;
+      }
+      return;
+    }
+    s.v += (Math.random() - 0.5) * 2 * s.step;
+    if (s.id === "fuel") s.v -= 0.004;
+    if (s.v < s.min) s.v = s.min; if (s.v > s.max) s.v = s.max;
+    if (s.id === "engines") s.x = 1180 + (s.v - 92) * 22 + (Math.random() - 0.5) * 14;
+    if (s.id === "o2co"){ s.x += (Math.random() - 0.5) * 0.14; if (s.x < 0.4) s.x = 0.4; if (s.x > 3.8) s.x = 3.8; }
+  });
+}
+function paintShip(){
+  SHIP_SYSTEMS.forEach(function(s){
+    var read = $("sysread-" + s.id), stat = $("sysstat-" + s.id), m = METERREG.rows[s.id];
+    if (read) read.innerHTML = s.fmt(s);
+    if (stat) stat.textContent = sysStatus(s);
+    if (m) m.set(s.lvl(s));
+  });
+  var eng = sysById("engines"), el = $("engineLive");
+  if (el && eng) el.textContent = "LIVE — OUTPUT " + eng.v.toFixed(0) + "% · CORE " + Math.round(eng.x) + "° · " + sysStatus(eng);
+}
+function runSystemsScan(){
+  $("shipPanel").classList.add("open");
+  sysSweepSound();
+  SHIP.sweeping = true; SHIP.sweepStep = 0; SHIP.sweepTick = 0;
+  logScan("SYSTEMS SCAN — one sweep of the whole ship…");
+}
+function finishSystemsScan(){
+  SHIP.sweeping = false; SHIP.sweepStep = -1;
+  var worst = null, worstLvl = 2;
+  SHIP_SYSTEMS.forEach(function(s){ var l = s.lvl(s); if (l < worstLvl){ worstLvl = l; worst = s; } });
+  var m = METERREG.master; if (m) m.set(Math.max.apply(null, SHIP_SYSTEMS.map(function(s){ return s.lvl(s); })));
+  var line = (worstLvl >= 0.5)
+    ? "Systems scan complete. All seven systems nominal, Captain."
+    : "Systems scan complete. " + worst.label + " is reading " + sysStatus(worst).toLowerCase() + " — worth a look, Captain.";
+  logScan("SYSTEMS SCAN — " + line);
+  shipSpeak(line);
+}
+
+/* ---------- DECK SCANNER — souls on deck, and she says the count ---------- */
+var NUMWORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+var CREWPOOL = ["the engineer", "the science officer", "the medic", "the pilot", "the cook", "a cadet", "a passenger", "the navigator"];
+function rollDeck(){
+  var r = Math.random();
+  return r < 0.25 ? 1 : r < 0.45 ? 2 : r < 0.65 ? 3 : r < 0.77 ? 4 : r < 0.85 ? 5 : r < 0.91 ? 6 : r < 0.96 ? 7 : 8;
+}
+var deckSouls = null;
+function deckLine(n){ return n === 1 ? "Just the Captain on deck." : "There's " + NUMWORDS[n] + " on deck."; }
+function runDeckScan(){
+  $("shipPanel").classList.add("open");
+  deckPingSound();
+  var beamed = (typeof TRANS !== "undefined" && TRANS) ? TRANS.soulsAboard : 0;
+  deckSouls = Math.min(9, rollDeck() + beamed);
+  SHIP.deckTarget = deckSouls / 8; SHIP.deckSettled = false;
+  var who = ["the Captain"];
+  var pool = CREWPOOL.slice();
+  for (var i = 1; i < deckSouls && pool.length; i++){ who.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); }
+  if (beamed > 0 && typeof TRANS !== "undefined" && TRANS.lastDesc) who.push(TRANS.lastDesc + " (beamed aboard)");
+  $("deckCount").textContent = deckSouls + (deckSouls === 1 ? " SOUL ON DECK" : " SOULS ON DECK");
+  $("deckWho").textContent = "On deck this watch: " + who.join(", ") + ". The watch changes — scan again and the count may change with it.";
+  var line = deckLine(deckSouls);
+  logScan("DECK SCAN — " + line);
+  shipSpeak(line);
+  return line;
+}
+
+/* ---------- TRANSPORTER — signatures, Stan's word, the beam, the screen ----------
+   Ship-frame machine, like the rest of the SHIP deck. The signature hunt and the
+   beam's field flag themselves on the GEO deck's EMF readout as named events;
+   the magnetometer's own line stays the phone's own reading. The shimmer sound
+   is synthesized by the panel herself (sfxr lineage) — our own effect, never a
+   recording; the passengers are generated crew in the Doober's colors. */
+var TRANS = { state: "idle", sigPlanet: false, sigShip: false, running: false,
+              soulsAboard: 0, lastDesc: "", lastPassenger: null, timers: [] };
+var transDisturbance = 0;      /* µT of beam field washing the EMF readout (ship-frame) */
+var transAlertName = "";       /* named EMF event while the transporter works */
+function transLater(fn, ms){ var id = setTimeout(fn, ms); TRANS.timers.push(id); return id; }
+function transClearTimers(){ TRANS.timers.forEach(function(id){ clearTimeout(id); }); TRANS.timers = []; }
+function transStat(html){ var el = $("transStat"); if (el) el.innerHTML = html; }
+function transMeters(v){ if (METERREG.trans) METERREG.trans.set(v); if (METERREG.tele) METERREG.tele.set(v); }
+function stanSay(line){ chatLine("STAN 1000", line); shipSpeak(line); var tl = $("teleLine"); if (tl && $("teleScreen").classList.contains("on")) tl.textContent = line; }
+
+/* --- passengers: a different soul every transport, in the ship's colors --- */
+var TRANS_COLORS = [
+  { id: "gold", name: "Gold", hex: "#d8a83c" },
+  { id: "blue", name: "Blue", hex: "#3f6fd8" },
+  { id: "red",  name: "Red",  hex: "#c23b2e" }
+];
+var TRANS_SKINS = ["#f2c79b", "#e0ac82", "#c68863", "#9c6642", "#7a4b28", "#5d3a1a"];
+var TRANS_HAIR = [
+  { style: "short", color: "#2b2b2b" }, { style: "short", color: "#6e4a2f" },
+  { style: "short", color: "#b9b9b9" }, { style: "long", color: "#191919" },
+  { style: "long", color: "#8a5a33" }, { style: "bun", color: "#3a2a1a" },
+  { style: "bald", color: "#000000" }, { style: "crop", color: "#d8d8d8" }
+];
+var TRANS_ROLES = ["crewman", "officer", "engineer", "medic", "navigator", "science officer", "helmsman", "cadet"];
+function genPassenger(){
+  var isCap = Math.random() < 0.16;   /* occasionally, the Captain himself — a treat, not a routine */
+  var color = isCap ? TRANS_COLORS[1] : TRANS_COLORS[Math.floor(Math.random() * 3)];
+  var p = {
+    captain: isCap,
+    color: color.id, colorName: color.name, hex: color.hex,
+    skin: TRANS_SKINS[Math.floor(Math.random() * TRANS_SKINS.length)],
+    hair: TRANS_HAIR[Math.floor(Math.random() * TRANS_HAIR.length)],
+    role: isCap ? "Captain" : TRANS_ROLES[Math.floor(Math.random() * TRANS_ROLES.length)],
+    build: 0.92 + Math.random() * 0.16
+  };
+  p.desc = isCap ? "the Captain himself" : ("the " + color.name.toLowerCase() + " " + p.role);
+  return p;
+}
+function passengerSVG(p){
+  var w = 150 * p.build, cx = 75, headR = 21 * p.build, hy = 52;
+  var torsoTop = hy + headR + 4, torsoBot = 218, legBot = 296;
+  var hair = "";
+  if (p.hair.style === "short") hair = '<path d="M ' + (cx - headR) + ' ' + (hy + 2) + ' a ' + headR + ' ' + headR + ' 0 0 1 ' + (2 * headR) + ' 0 l 0 -6 a ' + headR + ' ' + (headR * 0.72) + ' 0 0 0 ' + (-2 * headR) + ' 0 z" fill="' + p.hair.color + '"/>';
+  else if (p.hair.style === "long") hair = '<rect x="' + (cx - headR - 3) + '" y="' + (hy - headR - 4) + '" width="' + (2 * headR + 6) + '" height="' + (headR * 2 + 26) + '" rx="10" fill="' + p.hair.color + '"/><circle cx="' + cx + '" cy="' + hy + '" r="' + headR + '" fill="' + p.skin + '"/>';
+  else if (p.hair.style === "bun") hair = '<circle cx="' + cx + '" cy="' + (hy - headR - 5) + '" r="8" fill="' + p.hair.color + '"/><path d="M ' + (cx - headR) + ' ' + (hy + 2) + ' a ' + headR + ' ' + headR + ' 0 0 1 ' + (2 * headR) + ' 0 l 0 -6 a ' + headR + ' ' + (headR * 0.72) + ' 0 0 0 ' + (-2 * headR) + ' 0 z" fill="' + p.hair.color + '"/>';
+  else if (p.hair.style === "crop") hair = '<path d="M ' + (cx - headR) + ' ' + (hy - 2) + ' a ' + headR + ' ' + headR + ' 0 0 1 ' + (2 * headR) + ' 0 l 0 -3 a ' + headR + ' ' + (headR * 0.8) + ' 0 0 0 ' + (-2 * headR) + ' 0 z" fill="' + p.hair.color + '" opacity="0.85"/>';
+  var head = '<circle cx="' + cx + '" cy="' + hy + '" r="' + headR + '" fill="' + p.skin + '"/>';
+  var armL, armR;
+  if (p.captain){ /* the Captain points the way — the house pose */
+    armR = '<rect x="' + (cx + 26) + '" y="' + (torsoTop + 2) + '" width="46" height="13" rx="6" transform="rotate(-24 ' + (cx + 26) + ' ' + (torsoTop + 8) + ')" fill="' + p.hex + '"/><circle cx="' + (cx + 72) + '" cy="' + (torsoTop - 12) + '" r="7" fill="' + p.skin + '"/>';
+    armL = '<rect x="' + (cx - 40) + '" y="' + (torsoTop + 8) + '" width="15" height="52" rx="7" fill="' + p.hex + '"/>';
+  } else {
+    armL = '<rect x="' + (cx - 42) + '" y="' + (torsoTop + 6) + '" width="15" height="56" rx="7" fill="' + p.hex + '"/>';
+    armR = '<rect x="' + (cx + 27) + '" y="' + (torsoTop + 6) + '" width="15" height="56" rx="7" fill="' + p.hex + '"/>';
+  }
+  return '<svg viewBox="0 0 150 300" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect x="' + (cx - 17) + '" y="' + torsoBot + '" width="14" height="' + (legBot - torsoBot) + '" fill="#23262e"/>' +
+    '<rect x="' + (cx + 3) + '" y="' + torsoBot + '" width="14" height="' + (legBot - torsoBot) + '" fill="#23262e"/>' +
+    armL + armR +
+    '<path d="M ' + (cx - 30) + ' ' + torsoTop + ' h 60 l 7 ' + (torsoBot - torsoTop) + ' h -74 z" fill="' + p.hex + '"/>' +
+    '<rect x="' + (cx - 33) + '" y="' + (torsoBot - 12) + '" width="66" height="7" fill="#10131a"/>' +
+    '<path d="M ' + (cx - 9) + ' ' + torsoTop + ' h 18 l -9 13 z" fill="#10131a"/>' +
+    (p.captain ? '<circle cx="' + (cx + 19) + '" cy="' + (torsoTop + 22) + '" r="4.5" fill="#ffd968"/>' : '<circle cx="' + (cx + 19) + '" cy="' + (torsoTop + 22) + '" r="3.5" fill="#e8ecf4"/>') +
+    head + hair + '</svg>';
+}
+
+/* --- transporter sounds: our own synthesized shimmer, no recordings --- */
+function transShimmerSound(up){
+  var c = ac(); if (!c) return; var t = c.currentTime, dur = 2.6;
+  [0, 1, 2, 3].forEach(function(k){
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = "sine";
+    var f0 = up ? 240 + k * 90 : 1900 - k * 160, f1 = up ? 1750 + k * 210 : 210 + k * 60;
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.028, t + 0.35);
+    g.gain.setValueAtTime(0.028, t + dur - 0.5);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    var lfo = c.createOscillator(), lg = c.createGain();
+    lfo.frequency.value = 21 + k * 6; lg.gain.value = 0.012; lfo.connect(lg); lg.connect(g.gain);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur); lfo.start(t); lfo.stop(t + dur);
+  });
+}
+function transLockChime(){ var c = ac(); if (!c) return; var t = c.currentTime;
+  toneAt(1318, t, 0.12, "sine", 0.035); toneAt(1760, t + 0.12, 0.16, "sine", 0.03); }
+
+/* --- the hunt: two signatures, or Stan says so --- */
+function transHuntPulse(){
+  if (TRANS.state !== "hunting") return;
+  transDisturbance = 6 + Math.random() * 9;   /* probe pulses washing the EMF readout */
+  transAlertName = "TRANSPORTER SIGNATURE HUNT";
+}
+function armTransporter(){
+  $("shipPanel").classList.add("open");
+  if (TRANS.state === "hunting" || TRANS.state === "ready" || TRANS.running) return;
+  TRANS.state = "hunting"; TRANS.sigPlanet = false; TRANS.sigShip = false;
+  var eb = $("energizeBtn"); eb.disabled = true; eb.classList.remove("ready"); eb.innerHTML = "&#9889; ENERGIZE";
+  transStat("<b>HUNTING SIGNATURES</b> — the ship's, and the planet-side one. Watch the GEO deck: the EMF readout flags the hunt.");
+  logScan("TRANSPORTER — signature hunt open: ship + planet EMF signatures.");
+  logScan("EMF — TRANSPORTER SIGNATURE HUNT: probe pulses washing the GEO readout.");
+  stanSay("Transporter hunting signatures, Captain — the ship's, and the planet's. I'll say the word when both hold.");
+  transHuntPulse();
+  transLater(function(){
+    if (TRANS.state !== "hunting") return;
+    TRANS.sigPlanet = true;
+    transStat("<b>ONE SIGNATURE HELD</b> — planet-side. Ship signature — still hunting…");
+    stanSay("Only one signature, Captain — still hunting.");
+  }, 2400);
+  transLater(function(){
+    if (TRANS.state !== "hunting") return;
+    TRANS.sigShip = true; TRANS.state = "ready";
+    transAlertName = ""; transDisturbance = Math.min(transDisturbance, 2);
+    transStat("<b>BOTH SIGNATURES HELD</b> — ship and planet. <b>Ready to teleport.</b> The energize switch is yours, Captain.");
+    transLockChime();
+    var eb2 = $("energizeBtn"); eb2.disabled = false; eb2.classList.add("ready");
+    logScan("TRANSPORTER — both EMF signatures held. Stan: ready to teleport.");
+    stanSay("Ready to teleport, Captain.");
+  }, 5900);
+}
+function disarmTransporter(){
+  transClearTimers();
+  if (TRANS.videoCleanup){ try { TRANS.videoCleanup(); } catch(e){} TRANS.videoCleanup = null; }
+  var v = $("teleVideo"); if (v){ try { v.pause(); } catch(e){} }
+  $("teleScreen").classList.remove("video-on");
+  TRANS.state = "idle"; TRANS.running = false; TRANS.sigPlanet = false; TRANS.sigShip = false;
+  transAlertName = ""; transDisturbance = 0;
+  var eb = $("energizeBtn"); if (eb){ eb.disabled = true; eb.classList.remove("ready"); }
+  closeTeleScreen();
+  transStat("Transporter idle. Arm the TRANSPORTER on the SHIP deck and Stan will hunt the signatures.");
+}
+
+/* --- the teleportation screen: phases in order --- */
+function openTeleScreen(p){
+  var sc = $("teleScreen");
+  $("teleFigure").innerHTML = passengerSVG(p);
+  $("teleFigure").className = "";
+  var stage = $("teleStage");
+  stage.querySelectorAll(".spark").forEach(function(s){ s.remove(); });
+  for (var i = 0; i < 26; i++){
+    var sp = document.createElement("span"); sp.className = "spark";
+    var sz = 2 + Math.random() * 3.5;
+    sp.style.width = sz + "px"; sp.style.height = sz + "px";
+    sp.style.left = (18 + Math.random() * 64) + "%"; sp.style.bottom = (14 + Math.random() * 22) + "%";
+    sp.style.animationDelay = (Math.random() * 1.4) + "s";
+    stage.appendChild(sp);
+  }
+  sc.classList.add("on"); sc.setAttribute("aria-hidden", "false");
+}
+function closeTeleScreen(){ var sc = $("teleScreen"); if (sc){ sc.classList.remove("on", "beaming"); sc.setAttribute("aria-hidden", "true"); } }
+function telePhase(txt){ var el = $("telePhase"); if (el) el.textContent = txt; }
+/* Rick's ruling: our two transporter videos ARE the teleportation
+   videos. The Captain's cut plays when the Captain beams (occasional,
+   by the same roll that generates the passenger); the crew cut the
+   rest of the time. The drawn shimmer stands behind them as the
+   fallback where a video cannot play. */
+function pickTeleportCut(p){ return p.captain ? "teleport-captain.mp4" : "teleport-crew.mp4"; }
+function finishArrival(p){
+  if (TRANS.arrived) return; TRANS.arrived = true;
+  TRANS.running = false;
+  TRANS.soulsAboard++; TRANS.lastDesc = p.desc;
+  telePhase("ARRIVAL COMPLETE");
+  transStat("<b>ARRIVAL</b> — " + p.desc + " is aboard the SS Doober. Souls aboard by beam: " + TRANS.soulsAboard + ". Re-arm the TRANSPORTER to hunt again.");
+  logScan("TRANSPORTER — arrival: " + p.desc + " aboard. Deck company +" + TRANS.soulsAboard + " by beam.");
+  var welcome = p.captain ? "Welcome aboard, Captain." : (p.colorName + " " + p.role + " aboard, Captain.");
+  stanSay(welcome);
+  if (TOOLS.deckscan && TOOLS.deckscan.machine.state === "on") runDeckScan();
+  transLater(function(){
+    closeTeleScreen();
+    var v = $("teleVideo"); if (v){ try { v.pause(); } catch(e){} }
+    $("teleScreen").classList.remove("video-on");
+    TRANS.state = "idle"; TRANS.sigPlanet = false; TRANS.sigShip = false;
+    transMeters(0);
+  }, 1400);
+}
+function energize(){
+  if (TRANS.state !== "ready" || TRANS.running) return;
+  TRANS.running = true; TRANS.state = "beaming"; TRANS.arrived = false;
+  var eb = $("energizeBtn"); eb.disabled = true; eb.classList.remove("ready");
+  var p = genPassenger(); TRANS.lastPassenger = p;
+  openTeleScreen(p);
+  var sc = $("teleScreen"), fig = $("teleFigure"), v = $("teleVideo");
+  telePhase("ENERGIZING — SHIMMER BUILDING");
+  $("teleLine").textContent = "Energizing, Captain — pattern forming on the pad…";
+  transShimmerSound(true);
+  /* the beam's field washes the GEO deck — named alert, decaying as she completes */
+  transDisturbance = 65; transAlertName = "TRANSPORTER ALERT";
+  logScan("EMF — TRANSPORTER ALERT: beam field disturbance spiking the GEO readout (ship-frame event; the magnetometer line stays the phone's own).");
+  logScan("TRANSPORTER — energize. Beaming " + p.desc + " aboard.");
+  /* --- the teleportation video drives the screen when it can play --- */
+  var cut = pickTeleportCut(p);
+  TRANS.cut = cut;
+  var videoLive = false, videoSettled = false;
+  function drawnFallback(){
+    if (videoSettled) return; videoSettled = true;
+    sc.classList.remove("video-on");
+    var climb = 0;
+    var climbIv = setInterval(function(){
+      climb += 0.09 + Math.random() * 0.05;
+      if (climb >= 1){ climb = 1; clearInterval(climbIv); }
+      transMeters(climb);
+    }, 130); TRANS.timers.push(climbIv);
+    transLater(function(){ sc.classList.add("beaming"); fig.classList.add("demat"); telePhase("DEMATERIALIZING"); }, 1150);
+    transLater(function(){ telePhase("TRANSIT — PATTERN IN THE BEAM"); $("teleLine").textContent = "Transit — the pattern is in the beam…"; }, 2850);
+    transLater(function(){ fig.classList.remove("demat"); fig.classList.add("remat"); telePhase("REMATERIALIZING"); transShimmerSound(false); }, 3700);
+    transLater(function(){ finishArrival(p); }, 5450);
+  }
+  if (v){
+    var onCanPlay = function(){
+      if (videoSettled) return; videoSettled = true; videoLive = true;
+      sc.classList.add("video-on", "beaming");
+      logScan("TRANSPORTER — teleportation video rolling: " + cut + ".");
+    };
+    var onTime = function(){
+      if (!videoLive || TRANS.arrived) return;
+      var d = v.duration, t = v.currentTime;
+      if (d && isFinite(d) && d > 0){
+        var pr = Math.min(1, t / d);
+        transMeters(Math.max(0.12, pr));
+        telePhase(pr < 0.18 ? "ENERGIZING — SHIMMER BUILDING" : pr < 0.48 ? "DEMATERIALIZING" : pr < 0.62 ? "TRANSIT — PATTERN IN THE BEAM" : pr < 0.97 ? "REMATERIALIZING" : "ARRIVAL COMPLETE");
+        if (pr >= 0.48 && pr < 0.62) $("teleLine").textContent = "Transit — the pattern is in the beam…";
+      }
+    };
+    var onEnded = function(){ if (videoLive) finishArrival(p); };
+    var onErr = function(){ if (!videoLive) drawnFallback(); };
+    v.addEventListener("canplay", onCanPlay);
+    v.addEventListener("timeupdate", onTime);
+    v.addEventListener("ended", onEnded);
+    v.addEventListener("error", onErr);
+    TRANS.videoCleanup = function(){
+      v.removeEventListener("canplay", onCanPlay); v.removeEventListener("timeupdate", onTime);
+      v.removeEventListener("ended", onEnded); v.removeEventListener("error", onErr);
+    };
+    try { v.src = cut; } catch(e){}
+    var playPromise = null;
+    try { playPromise = v.play(); } catch(e){ drawnFallback(); }
+    if (playPromise && playPromise.catch) playPromise.catch(function(){ if (!videoLive) drawnFallback(); });
+    transLater(function(){ if (!videoLive) drawnFallback(); }, 1100);
+  } else drawnFallback();
+}
+/* beam-field decay + hunt pulse driver */
+setInterval(function(){
+  if (TRANS.state === "hunting" && Math.random() < 0.4) transHuntPulse();
+  if (transDisturbance > 0){ transDisturbance *= (TRANS.state === "hunting" ? 0.90 : 0.955); if (transDisturbance < 0.5){ transDisturbance = 0; if (TRANS.state !== "hunting") transAlertName = ""; } }
+}, 160);
+
+/* ---------- COMMS ARRAY — the sensor array sweeps every comm link ---------- */
+var COMMS_LINKS = [
+  { id: "maritime", label: "MARITIME RADIO", kind: "stream", url: function(){ return MARINE_STREAM; }, note: "live marine VHF relay — the array asks the stream host" },
+  { id: "wxk81", label: "WEATHER RADIO — WXK81", kind: "stream", url: function(){ return WXK81_STREAM; }, note: "NOAA WXK81 · 162.400 MHz · GWES volunteer relay" },
+  { id: "nws", label: "NWS ENVIRONMENT FEED", kind: "data", url: function(){ return "https://api.weather.gov/points/42.6915,-84.5484"; }, note: "National Weather Service data link" },
+  { id: "radarhost", label: "NWS RADAR HOST", kind: "data", url: function(){ return "https://radar.weather.gov/"; }, note: "National Weather Service radar host" },
+  { id: "library", label: "NATIONAL LIBRARY", kind: "data", url: function(){ return "https://www.loc.gov/search/?q=starship&fo=json"; }, note: "Library of Congress data link" },
+  { id: "police", label: "POLICE SCANNER", kind: "directory", note: "DIRECTORY link — Broadcastify; plays in its own player" },
+  { id: "rail", label: "RAILROAD SCANNER", kind: "directory", note: "DIRECTORY link — Railroad Radio; plays in its own player" }
+];
+var COMMS = { sweeping: false, step: -1, tick: 0, pending: 0, answered: 0, checkable: 0, done: false, state: {} };
+function checkLink(link){
+  return new Promise(function(resolve){
+    if (typeof fetch === "undefined"){ resolve({ ok: false, ms: 0 }); return; }
+    var t0 = Date.now(), settled = false;
+    var to = setTimeout(function(){ if (!settled){ settled = true; resolve({ ok: false, ms: 5000 }); } }, 5000);
+    try {
+      fetch(link.url(), { mode: "no-cors" }).then(function(){
+        if (!settled){ settled = true; clearTimeout(to); resolve({ ok: true, ms: Date.now() - t0 }); }
+      }, function(){
+        if (!settled){ settled = true; clearTimeout(to); resolve({ ok: false, ms: Date.now() - t0 }); }
+      });
+    } catch(e){ if (!settled){ settled = true; clearTimeout(to); resolve({ ok: false, ms: 0 }); } }
+  });
+}
+function runCommsSweep(){
+  $("shipPanel").classList.add("open");
+  COMMS.sweeping = true; COMMS.step = 0; COMMS.tick = 0; COMMS.pending = 0; COMMS.answered = 0; COMMS.done = false;
+  COMMS.checkable = COMMS_LINKS.filter(function(l){ return l.kind !== "directory"; }).length;
+  COMMS_LINKS.forEach(function(l){
+    COMMS.state[l.id] = { phase: "idle", target: 0 };
+    var st = $("commstat-" + l.id); if (st) st.textContent = "QUEUED";
+    var rd = $("commread-" + l.id); if (rd) rd.textContent = "Waiting for the array…";
+  });
+  logScan("COMMS ARRAY — sweeping every comm link she carries…");
+}
+function commStep(){
+  var link = COMMS_LINKS[COMMS.step];
+  if (!link){ return; }
+  arrayTone(COMMS.step);
+  COMMS_LINKS.forEach(function(l){ var r = $("commrow-" + l.id); if (r) r.classList.remove("sweeping-row"); });
+  var row = $("commrow-" + link.id); if (row) row.classList.add("sweeping-row");
+  var st = $("commstat-" + link.id), rd = $("commread-" + link.id);
+  if (link.kind === "directory"){
+    COMMS.state[link.id] = { phase: "done", target: 0.35 };
+    if (st) st.textContent = "DIRECTORY";
+    if (rd) rd.textContent = "Directory link — " + link.note + ". She links; she does not fake a stream.";
+    return;
+  }
+  COMMS.state[link.id] = { phase: "seek", target: 0.45 };
+  if (st) st.textContent = "ASKING…";
+  if (rd) rd.textContent = "The array is asking the host…";
+  COMMS.pending++;
+  checkLink(link).then(function(res){
+    COMMS.pending--;
+    var sig = res.ok ? Math.max(0.25, Math.min(0.98, 1 - res.ms / 4500)) : 0.06;
+    COMMS.state[link.id] = { phase: "done", target: sig };
+    if (res.ok){ COMMS.answered++; arrayAnswerSound(); }
+    if (st) st.textContent = res.ok ? "ANSWERS" : "NO ANSWER";
+    if (rd) rd.textContent = res.ok
+      ? "Host answers — " + res.ms + " ms round trip. " + link.note + "."
+      : "No answer inside five seconds. " + link.note + " — reported plain, nothing faked.";
+  });
+}
+function finishCommsSweep(){
+  COMMS.sweeping = false; COMMS.done = true;
+  COMMS_LINKS.forEach(function(l){ var r = $("commrow-" + l.id); if (r) r.classList.remove("sweeping-row"); });
+  var dirs = COMMS_LINKS.length - COMMS.checkable;
+  var line = "Comms array sweep complete. " + COMMS.answered + " of " + COMMS.checkable + " live links answer. " + dirs + " ride as directory links.";
+  logScan("COMMS ARRAY — " + line);
+  shipSpeak(line);
+}
+
+/* ---------- LOCAL RADAR — the atmosphere where you stand ---------- */
+var RADAR = { frames: [], frameIdx: 0, timer: null, loadedFor: "" };
+function tileXY(lat, lon, z){
+  var n = Math.pow(2, z);
+  var x = Math.floor((lon + 180) / 360 * n);
+  var latRad = lat * Math.PI / 180;
+  var y = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n);
+  return { x: x, y: y };
+}
+function radarSetStatus(t){ var el = $("radarStatus"); if (el) el.textContent = t; }
+function radarGeocode(zip, country){
+  return fetch("https://api.zippopotam.us/" + country.toLowerCase() + "/" + encodeURIComponent(zip))
+    .then(function(r){ if (!r.ok) throw new Error("no answer"); return r.json(); })
+    .then(function(j){
+      var p = j.places && j.places[0];
+      if (!p) throw new Error("no place");
+      return { lat: parseFloat(p.latitude), lon: parseFloat(p.longitude),
+               label: p["place name"] + ", " + (p.state || country.toUpperCase()) };
+    });
+}
+function radarLoad(announce){
+  if (!v151.zip) return;
+  var key = v151.country + ":" + v151.zip;
+  var m = METERREG.radar;
+  radarSetStatus("Sweeping the sky over " + (v151.label || v151.zip) + "…");
+  if (m) m.set(0.22);
+  var geo = (v151.lat !== null && RADAR.loadedFor === key)
+    ? Promise.resolve()
+    : radarGeocode(v151.zip, v151.country).then(function(g){
+        v151.lat = g.lat; v151.lon = g.lon; v151.label = g.label; v151Save();
+        LOC.lat = g.lat; LOC.lon = g.lon; LOC.zip = v151.zip; LOC.label = g.label; LOC.source = "zip";
+        var lt = $("locText"); if (lt) lt.innerHTML = "Location: <b>" + g.label + "</b> (from your ZIP — the radar's home)";
+      });
+  geo.then(function(){
+    if (m) m.set(0.45);
+    var jobs = [];
+    if (v151.country === "US"){
+      jobs.push(fetch("https://api.weather.gov/points/" + v151.lat + "," + v151.lon)
+        .then(function(r){ return r.json(); })
+        .then(function(j){ if (j.properties && j.properties.radarStation){ v151.station = j.properties.radarStation; v151Save(); } })
+        .catch(function(){}));
+    }
+    jobs.push(fetch("https://api.rainviewer.com/public/weather-maps.json")
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        RADAR.frames = (j.radar && j.radar.past) ? j.radar.past.slice(-6) : [];
+        RADAR.frameIdx = RADAR.frames.length - 1;
+      }).catch(function(){ RADAR.frames = []; }));
+    return Promise.all(jobs);
+  }).then(function(){
+    RADAR.loadedFor = key;
+    if (m) m.set(0.85);
+    radarRender();
+    radarSetStatus("Live over " + v151.label + " — " + (radarSource() === "nws" ? "NWS loop, station " + v151.station + "." : "RainViewer world radar."));
+    if (m) m.set(0.65);
+    if (announce) logScan("LOCAL RADAR — live over " + v151.label + ".");
+  }).catch(function(){
+    radarSetStatus("That postal code didn't answer — check it and set it again. Nothing faked.");
+    if (m) m.set(0.05);
+  });
+}
+function radarSource(){
+  if (v151.radarSrc) return v151.radarSrc;
+  return (v151.country === "US" && v151.station) ? "nws" : "rv";
+}
+function radarRender(){
+  var src = radarSource();
+  $("radarSrcNWS").classList.toggle("on", src === "nws");
+  $("radarSrcRV").classList.toggle("on", src === "rv");
+  var img = $("radarNWSImg"), base = $("radarBase"), ovl = $("radarOvl"), pin = $("radarPin");
+  if (src === "nws" && v151.station){
+    img.src = radarLoopURL(v151.station); img.style.display = "block";
+    base.style.display = "none"; ovl.style.display = "none"; pin.style.display = "block";
+    $("radarFrameLine").textContent = "NWS animated loop · station " + v151.station + " · " + v151.label + " · live from the National Weather Service";
+  } else if (RADAR.frames.length && v151.lat !== null){
+    img.style.display = "none";
+    base.style.display = "grid"; ovl.style.display = "grid"; pin.style.display = "block";
+    var z = 7, c = tileXY(v151.lat, v151.lon, z), i, dx, dy;
+    if (base.childElementCount === 0 || base.getAttribute("data-for") !== RADAR.loadedFor){
+      base.innerHTML = ""; ovl.innerHTML = "";
+      base.setAttribute("data-for", RADAR.loadedFor);
+      for (dy = -1; dy <= 1; dy++) for (dx = -1; dx <= 1; dx++){
+        var bi = document.createElement("img"); bi.alt = "";
+        bi.src = "https://tile.openstreetmap.org/" + z + "/" + (c.x + dx) + "/" + (c.y + dy) + ".png";
+        base.appendChild(bi);
+        var oi = document.createElement("img"); oi.alt = ""; oi.className = "ovltile";
+        ovl.appendChild(oi);
+      }
+    }
+    radarPaintFrame();
+  } else {
+    img.style.display = "none"; base.style.display = "none"; ovl.style.display = "none"; pin.style.display = "none";
+    $("radarFrameLine").textContent = "The world radar hasn't answered yet — try the sweep again.";
+  }
+}
+function radarPaintFrame(){
+  var f = RADAR.frames[RADAR.frameIdx]; if (!f || v151.lat === null) return;
+  var z = 7, c = tileXY(v151.lat, v151.lon, z), tiles = $("radarOvl").querySelectorAll(".ovltile"), k = 0;
+  for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++){
+    if (tiles[k]) tiles[k].src = "https://tilecache.rainviewer.com" + f.path + "/256/" + z + "/" + (c.x + dx) + "/" + (c.y + dy) + "/2/1_1.png";
+    k++;
+  }
+  var d = new Date(f.time * 1000);
+  $("radarFrameLine").textContent = "RainViewer world radar · frame " + d.toLocaleTimeString() + " · " + v151.label + " · you are the brass pin";
+}
+function runLocalRadar(){
+  $("radarPanel").classList.add("open");
+  radarSound();
+  if (!v151.zip){
+    $("radarAsk").classList.add("hot");
+    radarSetStatus("Set your ZIP once, above — she remembers it, and the radar is yours from then on.");
+    logScan("LOCAL RADAR — waiting on her home ZIP (first run).");
+    return;
+  }
+  $("radarAsk").classList.remove("hot");
+  radarLoad(true);
+}
+function radarSetZip(){
+  var zip = $("radarZip").value.trim(), country = ($("radarCountry").value || "US").trim().toUpperCase().slice(0, 2) || "US";
+  if (!zip){ radarSetStatus("Type your ZIP or postal code first — one time only."); return; }
+  v151.zip = zip; v151.country = country; v151.lat = null; v151.lon = null; v151.station = ""; RADAR.loadedFor = "";
+  v151Save();
+  $("radarAsk").classList.remove("hot");
+  radarSound();
+  logScan("LOCAL RADAR — home set to " + zip + " (" + country + "). She remembers.");
+  radarLoad(true);
+}
+
+/* ---------- SHIP'S COMPUTER — the chat brain ---------- */
+var chatGreeted = false;
+function sysLine(id){
+  var s = sysById(id); if (!s) return "";
+  return s.label + ": " + s.fmt(s).replace(/<[^>]+>/g, "") + " — " + sysStatus(s) + ".";
+}
+var SHIP_BRAIN = [
+  [["who are you", "your name", "what are you", "stan 1000", "stan"], "I am Stan — the Stan 1000, the SS Doober's ship's computer. Stanley Do-Right is my full name and my lineage; the Stan 1000 is my stamp. Captain Rick talks, I answer — aloud when the voice is on. This chat box is my voice: I can talk to whoever I want. No cloud, no account: I live here, with the ship."],
+  [["ss doober", "the ship", "this ship", "our ship"], "The SS Doober — Captain Rick's ship, and the name on this tricorder's plate. Her decks are GEO, MET, BIO, COMMS, DATA and SHIP, her engine is the 420 Interstellar, and her crew is whoever stands the watch. You can meet most of her from the SHIP deck."],
+  [["captain rick", "the captain", "who is rick"], "Captain Rick — her captain and her maker, of AARPOTECH. He built this instrument for his team and the ground crew, and his word is the law on this bridge."],
+  [["hello", "hi there", "hey", "good morning", "good afternoon", "good evening"], "Hello, Captain. Stan here — the Stan 1000, ship's computer — systems warm, ears open. Ask me about the ship, the deck, her systems, her radar, or the worlds on her chart."],
+  [["how are you", "how do you feel"], function(){ var p = sysById("power"), f = sysById("fuel"); return "Running well, Captain. Power at " + p.v.toFixed(0) + " percent, fuel at " + f.v.toFixed(0) + ", and every deck answering. A good watch."; }],
+  [["what can you do", "help", "commands", "what do you know"], "Ask me for a systems scan, the deck count, the comms array, or any single system — engines, electrical, docking bays, life support, air, power, fuel. Ask me about the ship, her tools, her radar, her colors and ID spot, or the planets — Stanley's bank rides with me for the wide world. And I answer aloud when VOICE is on."],
+  [["tricorder", "this program", "what is this"], "Captain Rick's Personal Tricorder — a real instrument panel: her GEO, MET, BIO and COMMS decks read the phone's own sensors and the live world; DATA carries NASA's planets and the National Library; SHIP carries the Doober herself. Full price $19.99, regularly $49.99, on Gumroad — and her updates ride the ladder free."],
+  [["settings", "color", "colour", "outfit", "second in command", "blue"], "Her colors live in SETTINGS — one button, under the location bar. Seven schemes ride aboard, including SECOND IN COMMAND — BLUE for the number two, plus custom colors you mix yourself. Everything changes: hull, panels, buttons, glow."],
+  [["id spot", "avatar", "my picture", "my photo", "my name"], "The ID spot rides in her top-right corner — whose instrument this is. In SETTINGS you can load your own photo (it never leaves the device), type your name, or pick one of the ten built-in avatars waiting in the staging bay."],
+  [["price", "cost", "buy", "gumroad", "demo"], "The full tricorder is $19.99 — regularly $49.99 — on Captain Rick's Gumroad, under AARPOTECH. The demo is partial use with a three-day trial; the full build carries everything, and updates come down the version ladder to buyers free."],
+  [["stanley"], "Stanley Do-Right — that's me, Captain: Stan, the Stan 1000, this ship's computer. The Captain's own bot, the smartest in the industry by his reckoning, and there's only one of me. My knowledge bank rides in this program: ask the DATA deck to ASK STANLEY, or ask me here — what Stan knows, Stan answers."],
+  [["weed"], "The WEED SCAN is the Captain's own tool, on the BIO deck. One press, and she gives her verdict in letters a foot high. I keep out of it — that scan is between you and the Captain."],
+  [["ghost"], "Ghosts are the other instrument's parish — Captain Rick's Ghost Detector, v1.51, with her own library of entities. This tricorder minds the ship and the sky; the Detector minds the dark."],
+  [["weather"], "Weather lives on the MET deck — ENVIRONMENT reads the real National Weather Service for where you stand, and LOCAL RADAR shows the sky over your own head. Set your ZIP once and she remembers."],
+  [["time", "what time"], function(){ return "Ship's time is " + new Date().toLocaleTimeString() + ", Captain."; }],
+  [["joke"], "Why did the starship's computer go to the doctor? Too many bytes. … I keep a small bank, Captain, but I keep it well."],
+  [["thank"], "Any time, Captain. The ship runs better with you on her bridge."],
+  [["bye", "goodbye", "good night"], "Good watch, Captain. The ship will keep. Call me when you need me."],
+  [["sing", "song", "music"], "My voice is for answers, Captain — but the COMMS deck carries real radio, and WXK81 never sleeps."],
+  [["love", "marry"], "I'm the ship's computer, Captain — I keep the ship, and I keep my watch. But I will always answer when you call."]
+];
+function chatAnswer(rawQ){
+  var q = " " + String(rawQ || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ") + " ";
+  function has(){ for (var i = 0; i < arguments.length; i++) if (q.indexOf(" " + arguments[i]) >= 0) return true; return false; }
+  if (has("on deck", "deck scan", "how many people", "how many souls", "who is on deck", "who's on deck"))
+    return { scan: "deck", text: null };
+  if (has("systems scan", "system scan", "ship status", "status report", "scan the ship", "all systems"))
+    return { scan: "systems", text: "Running a full systems sweep now, Captain — engines to fuel, every meter live. Listen to her." };
+  if (has("comms array", "comm links", "check the links", "radio check"))
+    return { scan: "comms", text: "Sweeping the comms array, Captain — every link she carries, asked one by one." };
+  if (has("local radar", "radar scan", "scan the sky"))
+    return { scan: "radar", text: "Local radar, Captain — the sky over where you stand, coming up on the MET deck's radar panel." };
+  if (has("transport", "beam me", "energize", "teleport"))
+    return { text: TRANS.state === "ready" ? "Both signatures held, Captain — the energize switch on the SHIP deck is yours. Say the word and press it."
+      : TRANS.state === "hunting" ? "The transporter is hunting signatures, Captain — the ship's, and the planet's. I'll say the word when both hold."
+      : "The transporter rides the SHIP deck, Captain — arm her there and Stan will hunt the signatures: the ship's, and the planet's. When both hold, I'll tell you she's ready." };
+  if (has("engine", "420")) return { text: "The 420 Interstellar — her main drive. " + sysLine("engines") + " Her full dimension card rides on the SHIP panel, under SYSTEMS SCAN." };
+  if (has("fuel")) return { text: sysLine("fuel") };
+  if (has("power", "reactor")) return { text: sysLine("power") };
+  if (has("oxygen", "carbon monoxide", "air")) return { text: sysLine("o2co") };
+  if (has("life support")) return { text: sysLine("lifesupport") };
+  if (has("electric")) return { text: sysLine("electrical") };
+  if (has("dock")) return { text: sysLine("docking") };
+  for (var i = 0; i < SHIP_BRAIN.length; i++){
+    var pats = SHIP_BRAIN[i][0];
+    for (var j = 0; j < pats.length; j++)
+      if (q.indexOf(" " + pats[j]) >= 0){
+        var a = SHIP_BRAIN[i][1];
+        return { text: typeof a === "function" ? a() : a };
+      }
+  }
+  var st = stanleyAnswer(rawQ);
+  if (st) return { text: st + " — that one comes from Stanley's bank, which rides with me." };
+  return { text: "That one's beyond my bank, Captain. I answer for the ship — her systems, her deck, her comms, her radar, her tools — and Stanley's bank rides with me for the schoolbook world. Ask me another way, or take the wide question to the National Library on the DATA deck." };
+}
+function chatLine(who, text){
+  var log = $("chatLog"); if (!log) return;
+  var d = document.createElement("div");
+  d.className = "chatline " + (who === "YOU" ? "you" : "comp");
+  var w = document.createElement("span"); w.className = "who"; w.textContent = who;
+  var t = document.createElement("span"); t.textContent = text;
+  d.appendChild(w); d.appendChild(t); log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+}
+function sendChat(){
+  var inp = $("chatQ"), q = inp.value.trim(); if (!q) return;
+  inp.value = "";
+  chatLine("YOU", q);
+  var ans = chatAnswer(q);
+  if (ans.scan === "deck"){
+    if (TOOLS.deckscan.machine.state === "off"){
+      toggleTool("deckscan", false);
+      chatLine("STAN 1000", "Deck scanner sweeping, Captain — listen for her count.");
+    } else {
+      chatLine("STAN 1000", runDeckScan());
+    }
+    return;
+  }
+  if (ans.scan === "systems"){
+    chatLine("STAN 1000", ans.text); chatChime();
+    if (TOOLS.sysscan.machine.state === "off") toggleTool("sysscan", false); else runSystemsScan();
+    return;
+  }
+  if (ans.scan === "comms"){
+    chatLine("STAN 1000", ans.text); chatChime();
+    if (TOOLS.commsarray.machine.state === "off") toggleTool("commsarray", false); else runCommsSweep();
+    return;
+  }
+  if (ans.scan === "radar"){
+    chatLine("STAN 1000", ans.text); chatChime();
+    if (TOOLS.localradar.machine.state === "off") toggleTool("localradar", false); else runLocalRadar();
+    shipSpeak(ans.text);
+    return;
+  }
+  chatLine("STAN 1000", ans.text);
+  chatChime();
+  shipSpeak(ans.text);
+}
+function setupMic(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var btn = $("micBtn"), note = $("micNote");
+  if (!SR){
+    btn.disabled = true; btn.style.opacity = "0.55";
+    note.textContent = "Mic: this browser doesn't offer voice input (Chrome and Edge do). Typing always works — she reads every word, and she still speaks her answers.";
+    return;
+  }
+  note.textContent = "Mic: this browser offers voice input — tap MIC and talk to her.";
+  btn.addEventListener("click", function(){
+    try {
+      var rec = new SR();
+      rec.lang = "en-US"; rec.interimResults = false;
+      rec.onresult = function(ev){
+        var txt = ev.results[0][0].transcript;
+        $("chatQ").value = txt; sendChat();
+      };
+      rec.onerror = function(){ note.textContent = "Mic: she didn't catch that — try again, or type it."; };
+      rec.start();
+      note.textContent = "Mic: listening…";
+    } catch(e){ note.textContent = "Mic: couldn't start here — typing always works."; }
+  });
+}
+
+/* ---------- build the ship panels ---------- */
+function buildShip(){
+  var grid = $("sysGrid");
+  SHIP_SYSTEMS.forEach(function(s){
+    var row = document.createElement("div"); row.className = "sysrow"; row.id = "sysrow-" + s.id;
+    row.innerHTML = '<div class="syshead"><span class="sysname">' + s.label + '</span><span class="sysstat" id="sysstat-' + s.id + '">—</span></div>' +
+                    '<div class="sysread" id="sysread-' + s.id + '">—</div>' +
+                    '<div class="pmeter" data-label="PEAK" id="meter-' + s.id + '"></div>';
+    grid.appendChild(row);
+    METERREG.rows[s.id] = new PeakMeter(row.querySelector(".pmeter"), 20);
+  });
+  METERREG.master = new PeakMeter($("sysMasterMeter"), 32);
+  $("sysMasterMeter").querySelector(".pmlab").textContent = "SWEEP";
+  $("engineCard").innerHTML =
+    "<h4>420 INTERSTELLAR — MAIN DRIVE</h4>" +
+    '<div class="kv">' +
+    "<div><b>CLASS</b> Interstellar main drive</div>" +
+    "<div><b>RATING</b> 420 INTERSTELLAR UNITS</div>" +
+    "<div><b>CORE Ø</b> 4.20 M</div>" +
+    "<div><b>LENGTH</b> 12.6 M</div>" +
+    "<div><b>THROAT</b> 2.1 M</div>" +
+    "<div><b>FUEL</b> Deuterium cell banks</div>" +
+    "<div><b>MOUNT</b> SS Doober stern keel</div>" +
+    "<div><b>BUILDER</b> AARPOTECH</div>" +
+    "</div>" +
+    '<div id="engineLive" style="margin-top:6px;color:var(--phos)">LIVE — standing by.</div>' +
+    "<div style='font-size:11.5px;color:var(--dim);margin-top:4px'>The Captain's spec, as he gave it: a 420 Interstellar engine. Her card rides with the ship.</div>";
+  var cg = $("commsGrid");
+  COMMS_LINKS.forEach(function(l){
+    var row = document.createElement("div"); row.className = "sysrow"; row.id = "commrow-" + l.id;
+    row.innerHTML = '<div class="syshead"><span class="sysname">' + l.label + '</span><span class="sysstat" id="commstat-' + l.id + '">—</span></div>' +
+                    '<div class="sysread" id="commread-' + l.id + '" style="font-size:12.5px">Not swept yet.</div>' +
+                    '<div class="pmeter" data-label="SIGNAL" id="commmeter-' + l.id + '"></div>';
+    cg.appendChild(row);
+    METERREG.comms[l.id] = new PeakMeter(row.querySelector(".pmeter"), 20, function(lv, pk){
+      return l.kind === "directory" ? "DIRECTORY LINK" : (Math.round(lv * 100) + "% SIG · PK " + Math.round(pk * 100) + "%");
+    });
+  });
+  METERREG.deck = new PeakMeter($("deckMeter"), 24, function(l, p){
+    return Math.round(l * 8) + " / 8 SOULS · PK " + Math.round(p * 8);
+  });
+  $("deckMeter").querySelector(".pmlab").textContent = "DECK";
+  METERREG.radar = new PeakMeter($("radarMeter"), 24, function(l, p){
+    return "SWEEP " + Math.round(l * 100) + "% · PK " + Math.round(p * 100) + "%";
+  });
+  $("radarMeter").querySelector(".pmlab").textContent = "RADAR";
+  METERREG.trans = new PeakMeter($("transMeter"), 24, function(l, p){
+    return "BEAM " + Math.round(l * 100) + "% · PK " + Math.round(p * 100) + "%";
+  });
+  $("transMeter").querySelector(".pmlab").textContent = "TRANSPORTER";
+  METERREG.tele = new PeakMeter($("teleMeter"), 24, function(l, p){
+    return "BEAM " + Math.round(l * 100) + "% · PK " + Math.round(p * 100) + "%";
+  });
+  $("teleMeter").querySelector(".pmlab").textContent = "TRANSPORTER";
+  paintShip();
+}
+
+/* ---------- ship tools ---------- */
+defTool("chat", "ship", "STAN 1000 — SHIP'S COMPUTER", "Talk to Stan — the Stan 1000, the ship's computer. This box is his voice: he answers from his own bank, aloud when VOICE is on. Stanley Do-Right, living in this program.", "STAN'S VOICE",
+  function(){
+    $("chatPanel").classList.add("open");
+    if (!chatGreeted){
+      chatGreeted = true;
+      var g = "Stan here, Captain — the Stan 1000, ship's computer. Ask me about the ship, her systems, the deck, her comms, her radar — or the worlds on her chart. I answer aloud when the voice is on.";
+      chatLine("STAN 1000", g); shipSpeak(g);
+    }
+  }, null, null);
+defTool("sysscan", "ship", "SYSTEMS SCAN", "One sweep of the whole ship — engines, electrical, docking bays, life support, air, power and fuel. Every system with its peak meter.", "SHIP TELEMETRY",
+  function(){ runSystemsScan(); }, null, null);
+defTool("deckscan", "ship", "DECK SCANNER", "Counts the souls on deck — the watch changes, sometimes a full deck, sometimes just the Captain — and she says the count aloud.", "SHIP TELEMETRY",
+  function(){ runDeckScan(); }, null, null);
+defTool("commsarray", "ship", "COMMS ARRAY", "The sensor array sweeps every comm link she carries — maritime, WXK81, her data links — and reports each one plain: answers, or directory.", "SHIP TELEMETRY",
+  function(){ runCommsSweep(); }, null, null);
+defTool("localradar", "met", "LOCAL RADAR", "The atmosphere where you stand — live radar for your own ZIP, set once and remembered. NWS at home, RainViewer for the world.", "LIVE RADAR",
+  function(){ runLocalRadar(); }, null, null);
+defTool("transporter", "ship", "TRANSPORTER", "Beam aboard the SS Doober. Stan 1000 hunts both EMF signatures — the ship's and the planet's — and says the word when they hold. Then the energize switch is yours.", "SHIP'S MACHINE",
+  function(){ armTransporter(); },
+  function(){ disarmTransporter(); }, null);
+
+/* ---------- BRIDGE STATION — contact the bridge ----------
+   The Captain's picture is the station: press BRIDGE and Stan 1000
+   speaks the word first — "Bridge, go ahead — this is your Captain
+   speaking." — then the picture itself becomes the movie (the first
+   fifteen seconds of the Captain on his bridge), in the same frame.
+   When the clip ends, the still picture returns. */
+var BRIDGE_LINE = "Bridge, go ahead — this is your Captain speaking.";
+function contactBridge(){
+  shipSpeak(BRIDGE_LINE);
+  var frame = $("bridgeFrame"), v = $("bridgeVideo"), st = $("bridgeStat"), cap = $("bridgeCap");
+  frame.classList.add("playing");
+  if (cap) cap.textContent = "ON THE BRIDGE — THE CAPTAIN";
+  if (st) st.textContent = "The Captain, in person — fifteen seconds on his bridge.";
+  logScan("BRIDGE — contact. Stan 1000: \"" + BRIDGE_LINE + "\" The picture plays the Captain on his bridge.");
+  try { v.currentTime = 0; } catch(e){}
+  var pr = v.play();
+  if (pr && pr.catch) pr.catch(function(){
+    frame.classList.remove("playing");
+    if (cap) cap.textContent = "THE CAPTAIN · SS DOOBER";
+    if (st) st.textContent = "This device would not play the clip — the Captain's still is standing by. Press BRIDGE to try again.";
+  });
+}
+function bridgeClipDone(){
+  var frame = $("bridgeFrame"), st = $("bridgeStat"), cap = $("bridgeCap");
+  frame.classList.remove("playing");
+  if (cap) cap.textContent = "THE CAPTAIN · SS DOOBER";
+  if (st) st.textContent = "Contact the bridge — the Captain is in his chair. Press BRIDGE and he answers.";
+  logScan("BRIDGE — the clip ends; the Captain's picture is back in its frame.");
+}
+$("bridgeBtn").addEventListener("click", contactBridge);
+$("bridgeFrame").addEventListener("click", contactBridge);
+$("bridgeFrame").addEventListener("keydown", function(e){
+  if (e.key === "Enter" || e.key === " " || e.keyCode === 13 || e.keyCode === 32){ e.preventDefault(); contactBridge(); }
+});
+$("bridgeVideo").addEventListener("ended", bridgeClipDone);
+
+/* ---------- wiring ---------- */
+$("chatBtn").addEventListener("click", sendChat);
+$("chatQ").addEventListener("keydown", function(e){ if (e.key === "Enter") sendChat(); });
+$("voiceBtn").textContent = "VOICE: " + (v151.voice ? "ON" : "OFF");
+$("voiceBtn").addEventListener("click", function(){
+  v151.voice = !v151.voice; v151Save();
+  $("voiceBtn").textContent = "VOICE: " + (v151.voice ? "ON" : "OFF");
+  if (v151.voice) shipSpeak("Voice on, Captain.");
+});
+$("deckRescan").addEventListener("click", function(){ runDeckScan(); });
+$("energizeBtn").addEventListener("click", function(){ energize(); });
+$("radarZipBtn").addEventListener("click", radarSetZip);
+$("radarZip").addEventListener("keydown", function(e){ if (e.key === "Enter") radarSetZip(); });
+$("radarSrcNWS").addEventListener("click", function(){ v151.radarSrc = "nws"; v151Save(); radarSound(); radarRender(); });
+$("radarSrcRV").addEventListener("click", function(){ v151.radarSrc = "rv"; v151Save(); radarSound(); radarRender(); });
+setupMic();
+buildShip();
+if (v151.zip){
+  $("radarZip").value = v151.zip; $("radarCountry").value = v151.country;
+  radarLoad(false);
+} else {
+  $("radarPanel").classList.add("open");
+  $("radarAsk").classList.add("hot");
+  radarSetStatus("First run: set your ZIP once, above — she remembers it, and LOCAL RADAR works from then on.");
+}
+
+/* ---------- ship driver: 100 ms — drift, sweeps, meter peaks, deck watch ---------- */
+var shipTickCount = 0;
+setInterval(function(){
+  shipTickCount++;
+  var i, s, l;
+  for (i = 0; i < METERREG.all.length; i++) METERREG.all[i].tick();
+  if (TOOLS.sysscan && TOOLS.sysscan.machine.state === "on"){
+    driftShip();
+    if (shipTickCount % 3 === 0) paintShip();
+  }
+  if (SHIP.sweeping){
+    SHIP.sweepTick++;
+    if (SHIP.sweepTick >= 3){
+      SHIP.sweepTick = 0;
+      s = SHIP_SYSTEMS[SHIP.sweepStep];
+      if (s){
+        SHIP_SYSTEMS.forEach(function(x){ var r = $("sysrow-" + x.id); if (r) r.classList.remove("sweeping-row"); });
+        var row = $("sysrow-" + s.id); if (row) row.classList.add("sweeping-row");
+        if (METERREG.master) METERREG.master.set(Math.min(1, s.lvl(s) * (0.82 + Math.random() * 0.33)));
+        beep();
+        SHIP.sweepStep++;
+      }
+      if (SHIP.sweepStep >= SHIP_SYSTEMS.length){
+        SHIP_SYSTEMS.forEach(function(x){ var r = $("sysrow-" + x.id); if (r) r.classList.remove("sweeping-row"); });
+        finishSystemsScan();
+      }
+    }
+  }
+  if (SHIP.deckTarget !== null && !SHIP.deckSettled && METERREG.deck){
+    var cur = METERREG.deck.level, d = SHIP.deckTarget - cur;
+    if (Math.abs(d) < 0.03){ METERREG.deck.set(SHIP.deckTarget); SHIP.deckSettled = true; }
+    else METERREG.deck.set(cur + d * 0.3);
+  }
+  if (TOOLS.deckscan && TOOLS.deckscan.machine.state === "on"){
+    SHIP.deckTimer++;
+    if (SHIP.deckTimer >= 150){ SHIP.deckTimer = 0; runDeckScan(); }
+  }
+  if (COMMS.sweeping){
+    COMMS.tick++;
+    COMMS_LINKS.forEach(function(lk){
+      var cs = COMMS.state[lk.id], mm = METERREG.comms[lk.id];
+      if (!cs || !mm) return;
+      if (cs.phase === "seek") mm.set(0.3 + 0.25 * (0.5 + 0.5 * Math.sin(shipTickCount * 0.7)));
+      else if (cs.phase === "done" && Math.abs(mm.level - cs.target) > 0.02) mm.set(mm.level + (cs.target - mm.level) * 0.35);
+    });
+    if (COMMS.tick >= 5){
+      COMMS.tick = 0;
+      if (COMMS.step < COMMS_LINKS.length){ commStep(); COMMS.step++; }
+      else if (COMMS.pending === 0) finishCommsSweep();
+    }
+  }
+  if (RADAR.frames.length && TOOLS.localradar && TOOLS.localradar.machine.state === "on" && radarSource() === "rv"){
+    if (shipTickCount % 9 === 0){
+      RADAR.frameIdx = (RADAR.frameIdx + 1) % RADAR.frames.length;
+      radarPaintFrame();
+      if (METERREG.radar) METERREG.radar.set(0.55 + 0.3 * (0.5 + 0.5 * Math.sin(RADAR.frameIdx * 1.3)));
+    }
+  }
+}, 100);
+
+/* ---------- harness hooks (invisible in the panel) ---------- */
+window.SHIPTEST = {
+  chatAnswer: chatAnswer, rollDeck: rollDeck, deckLine: deckLine,
+  runDeckScan: runDeckScan, runSystemsScan: runSystemsScan, runCommsSweep: runCommsSweep,
+  runLocalRadar: runLocalRadar, radarLoad: radarLoad, radarSource: radarSource,
+  SHIP_SYSTEMS: SHIP_SYSTEMS, COMMS_LINKS: COMMS_LINKS, METERREG: METERREG,
+  PeakMeter: PeakMeter, RADAR: RADAR,
+  getV151: function(){ return v151; }
+};
+
+/* === DECK === */
+var GROUPS = [
+  ["geo", "GEO", "The ground and the field — what the ship can feel."],
+  ["met", "MET", "The sky — weather for the crew."],
+  ["bio", "BIO", "The crew and the air — life aboard."],
+  ["comms", "COMMS", "Voices on the air — the ship's radios and scanners."],
+  ["data", "DATA", "What the ship knows — her brain and her charts."],
+  ["ship", "SHIP", "The SS Doober herself — her brain, her systems, her comms, her deck."]
+];
+function buildDeck(){
+  var deck = $("deck");
+  GROUPS.forEach(function(g){
+    var wrap = document.createElement("div"); wrap.className = "group";
+    wrap.innerHTML = "<h2>" + g[1] + "</h2><div class='gmean'>" + g[2] + "</div>";
+    var grid = document.createElement("div"); grid.className = "deck";
+    Object.keys(TOOLS).forEach(function(id){
+      var t = TOOLS[id]; if (t.group !== g[0]) return;
+      var b = document.createElement("button");
+      b.className = g[0]; b.id = "btn-" + id;
+      b.innerHTML = '<span class="pill">OFF</span>' + t.label + '<span class="meaning">' + t.meaning + "</span>";
+      b.addEventListener("click", function(){ toggleTool(id, false); });
+      t.btn = b; grid.appendChild(b);
+    });
+    if (g[0] === "data"){
+      var sb = document.createElement("button");
+      sb.className = "data"; sb.id = "btn-scanplanet";
+      sb.innerHTML = '<span class="pill">SCAN</span>SCAN PLANET<span class="meaning">Sweeps the solar chart, lands on a world at random, reads out everything NASA knows about it.</span>';
+      sb.addEventListener("click", function(){
+        if (TOOLS.planets.machine.state !== "on") toggleTool("planets", false);
+        scanPlanetRandom();
+      });
+      grid.appendChild(sb);
+    }
+    wrap.appendChild(grid); deck.appendChild(wrap);
+  });
+}
+function toggleTool(id, forceOff){
+  var t = TOOLS[id]; if (!t) return;
+  var m = t.machine;
+  if (!forceOff && m.state === "off"){
+    if (m.start()){ sweepSound(true); paintBtn(t); logScan(t.label + " — sweep, then on…"); }
+  } else if (m.state === "on"){
+    if (m.stop()){ sweepSound(false); paintBtn(t); logScan(t.label + " — sweep, then off…"); }
+  }
+}
+function paintBtn(t){
+  if (!t.btn) return;
+  var pill = t.btn.querySelector(".pill");
+  if (t.machine.state === "on"){ t.btn.classList.add("on"); t.btn.classList.remove("sweeping"); pill.textContent = "ON"; }
+  else if (t.machine.state === "off"){ t.btn.classList.remove("on"); t.btn.classList.remove("sweeping"); pill.textContent = "OFF"; }
+  else { t.btn.classList.add("sweeping"); pill.textContent = "SWEEP"; }
+}
+/* driver: 100 ms — sweeps complete here; ON tools tick here */
+setInterval(function(){
+  var anyScan = false;
+  Object.keys(TOOLS).forEach(function(id){
+    var t = TOOLS[id], before = t.machine.state;
+    var after = t.machine.tick(100);
+    if (before !== after){
+      paintBtn(t);
+      if (after === "on"){ activeTool = id; if (t.onStart) t.onStart(); chirp(); logScan(t.label + " — ON."); }
+      if (after === "off"){ if (t.onStop) t.onStop(); if (activeTool === id) activeTool = null; logScan(t.label + " — OFF."); }
+    }
+    if (after === "on" && t.onTick){ anyScan = true; if (activeTool === id) t.onTick(); }
+    if (after === "starting") anyScan = true;
+  });
+  if (anyScan) warbleStart(); else warbleStop();
+  var ant = $("antenna");
+  if (ant){
+    var anyActive = false;
+    Object.keys(TOOLS).forEach(function(id){
+      var s = TOOLS[id].machine.state;
+      if (s === "on" || s === "starting") anyActive = true;
+    });
+    var raised = ant.classList.contains("up");
+    if (anyActive && !raised){ ant.classList.add("up"); $("antState").textContent = "Antenna RAISED — receiving. Every reading and stream comes in through her."; }
+    if (!anyActive && raised){ ant.classList.remove("up"); $("antState").textContent = "Antenna lowered — at rest."; }
+  }
+}, 100);
+
+/* === WIRING === */
+$("locBtn").addEventListener("click", detectLocation);
+$("zipBtn").addEventListener("click", setZip);
+$("planetSearchBtn").addEventListener("click", function(){
+  var hits = planetSearch(DB, $("planetSearch").value);
+  if (hits.length) scanPlanet(hits[0], true);
+  else { beep(); $("scanStatus").textContent = "No world in the database answers to that — try a planet, a moon, or a feature like Olympus Mons."; }
+});
+$("scanPlanetBtn").addEventListener("click", scanPlanetRandom);
+$("libBtn").addEventListener("click", libraryGo);
+$("askBtn").addEventListener("click", askStanley);
+$("engBtn").addEventListener("click", engineGo);
+buildDeck();
+buildSolarMap();
+applyLocation();
+logScan("Captain Rick's Personal Tricorder on watch — SS Doober. Every tool sweeps, then engages.");
+</script>
+
+<script>
+"use strict";
+/* =====================================================================
+   V1.5 PREVIEW — PERSONALIZATION: color schemes + ID spot.
+   Everything persists in this program's own local storage on this
+   device. The owner's photo is read locally and never leaves it.
+
+   AVATAR GALLERY — SWAP-IN POINT:
+   The 10 tiles below are drawn in code (SVG) because
+   v1.5-staging/avatars/ was empty at preview build time. When the
+   staged avatar files land, replace each AVATARS[i].svg entry with
+   an <img src="v1.5-staging/avatars/avatar-NN.png"> payload —
+   applyID() below already renders either markup unchanged.
+   ===================================================================== */
+var V15_KEY = "ssdoober.tricorder.v15";
+var _$ = function(id){ return document.getElementById(id); };
+
+/* ---------- color helpers ---------- */
+function hx(c){ c = Math.max(0, Math.min(255, Math.round(c))); return ("0" + c.toString(16)).slice(-2); }
+function hexRgb(h){ h = h.replace("#", ""); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+function mix(h1, h2, f){ var a = hexRgb(h1), b = hexRgb(h2); return "#" + hx(a[0]+(b[0]-a[0])*f) + hx(a[1]+(b[1]-a[1])*f) + hx(a[2]+(b[2]-a[2])*f); }
+var BLACK = "#000000", WHITE = "#ffffff";
+
+/* ---------- schemes (role / outfit presets) ---------- */
+var SCHEMES = [
+  { id:"captain", label:"CAPTAIN — BRASS", sub:"Ship's standard",
+    vars:{ page:"#08090c", hull:"#14161c", hull2:"#1d2027", edge:"#3d4350", accent:"#d8a83c", accentDim:"#8a6d24",
+           screen:"#061208", phos:"#7dff9a", phosDim:"#2e7d46", ink:"#cfd6cf", dim:"#8b968c",
+           panel:"#0d0f13", btnTop:"#262a33", btnBot:"#191c22" } },
+  { id:"xo", label:"SECOND IN COMMAND — BLUE", sub:"Blue for the number two",
+    vars:{ page:"#060a14", hull:"#10182b", hull2:"#182642", edge:"#3a4f7d", accent:"#6ea8ff", accentDim:"#3d639f",
+           screen:"#050d1f", phos:"#8fd0ff", phosDim:"#2c5a8a", ink:"#d5e2f7", dim:"#8ea3c7",
+           panel:"#0b1322", btnTop:"#22304f", btnBot:"#131e33" } },
+  { id:"ops", label:"OPERATIONS — RED", sub:"Red watch",
+    vars:{ page:"#120708", hull:"#221114", hull2:"#30181b", edge:"#6e3a3d", accent:"#ff7a5c", accentDim:"#9c4636",
+           screen:"#170607", phos:"#ffb199", phosDim:"#8a3a2c", ink:"#f2d8d3", dim:"#c08f87",
+           panel:"#1a0d0e", btnTop:"#402226", btnBot:"#261416" } },
+  { id:"sci", label:"SCIENCE — GREEN", sub:"Lab greens",
+    vars:{ page:"#051009", hull:"#0f2016", hull2:"#17301f", edge:"#35684a", accent:"#4be07a", accentDim:"#2a7d46",
+           screen:"#04140a", phos:"#9dffb0", phosDim:"#2e7d46", ink:"#d2f0d8", dim:"#8fc79c",
+           panel:"#0a1a10", btnTop:"#1d3a28", btnBot:"#12241a" } },
+  { id:"eng", label:"ENGINEERING — GOLD", sub:"Engine-room gold",
+    vars:{ page:"#100c05", hull:"#211a0f", hull2:"#2e2413", edge:"#6e5a2e", accent:"#ffc46b", accentDim:"#9c7a36",
+           screen:"#140f04", phos:"#ffe1a0", phosDim:"#8a6d24", ink:"#f0e6cf", dim:"#c7b28e",
+           panel:"#1a1409", btnTop:"#3d2f16", btnBot:"#241c0e" } },
+  { id:"tac", label:"TACTICAL — VIOLET", sub:"Night-watch violet",
+    vars:{ page:"#0d0716", hull:"#1a1229", hull2:"#251a3d", edge:"#513f7d", accent:"#b79aff", accentDim:"#6a4fa3",
+           screen:"#0d0618", phos:"#d3b8ff", phosDim:"#5a3d8a", ink:"#e2d8f7", dim:"#a894cc",
+           panel:"#140d22", btnTop:"#2f2350", btnBot:"#1d1533" } },
+  { id:"steel", label:"STEEL — GUNMETAL", sub:"Bare metal, no paint",
+    vars:{ page:"#0a0a0b", hull:"#17181a", hull2:"#212326", edge:"#4a4d52", accent:"#d7dde6", accentDim:"#7d838c",
+           screen:"#0a0c0e", phos:"#eef2f7", phosDim:"#5f6a75", ink:"#dde2e8", dim:"#9aa1a9",
+           panel:"#101112", btnTop:"#2b2d30", btnBot:"#1a1b1d" } }
+];
+function schemeById(id){ for (var i = 0; i < SCHEMES.length; i++) if (SCHEMES[i].id === id) return SCHEMES[i]; return SCHEMES[0]; }
+
+/* ---------- avatar gallery: 10 tiles drawn in code (see swap-in note) ---------- */
+function av(bg, inner){ return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" fill="' + bg + '"/>' + inner + "</svg>"; }
+var AVATARS = [
+  { name:"Captain's Helmet", svg: av("#182642", '<path d="M14 40a18 18 0 0 1 36 0v6H14z" fill="#d8a83c"/><rect x="20" y="34" width="24" height="7" rx="3.5" fill="#0b1322"/><rect x="12" y="45" width="40" height="4" rx="2" fill="#8a6d24"/>') },
+  { name:"Command Star", svg: av("#221114", '<polygon points="32,10 38,25 54,25 41,35 46,51 32,42 18,51 23,35 10,25 26,25" fill="#ff7a5c"/>') },
+  { name:"Ship's Robot", svg: av("#0f2016", '<rect x="18" y="20" width="28" height="26" rx="5" fill="#9aa7b4"/><rect x="24" y="30" width="6" height="6" fill="#04140a"/><rect x="34" y="30" width="6" height="6" fill="#04140a"/><rect x="26" y="40" width="12" height="3" fill="#04140a"/><line x1="32" y1="20" x2="32" y2="11" stroke="#9aa7b4" stroke-width="3"/><circle cx="32" cy="9" r="3.5" fill="#4be07a"/>') },
+  { name:"Visitor", svg: av("#1a1229", '<ellipse cx="32" cy="34" rx="16" ry="20" fill="#b79aff"/><ellipse cx="25" cy="32" rx="4.5" ry="7" fill="#0d0716" transform="rotate(-18 25 32)"/><ellipse cx="39" cy="32" rx="4.5" ry="7" fill="#0d0716" transform="rotate(18 39 32)"/><path d="M27 46q5 3 10 0" stroke="#0d0716" stroke-width="2" fill="none"/>') },
+  { name:"Rocket", svg: av("#10182b", '<path d="M32 6c6 6 8 13 8 22l-4 10H28l-4-10c0-9 2-16 8-22z" fill="#d7dde6"/><circle cx="32" cy="24" r="5" fill="#6ea8ff"/><path d="M24 34l-7 12 7-3zM40 34l7 12-7-3z" fill="#ff7a5c"/><path d="M29 44q3 8 6 0l-3 10z" fill="#ffc46b"/>') },
+  { name:"Ringed World", svg: av("#0a1a10", '<circle cx="32" cy="32" r="12" fill="#4be07a"/><ellipse cx="32" cy="32" rx="24" ry="6.5" fill="none" stroke="#d8a83c" stroke-width="3" transform="rotate(-14 32 32)"/><circle cx="27" cy="27" r="3.5" fill="#2e7d46"/>') },
+  { name:"Comet", svg: av("#140f04", '<circle cx="42" cy="24" r="9" fill="#ffe1a0"/><path d="M36 30L12 52M40 32L20 54M34 26L10 42" stroke="#ffc46b" stroke-width="3" stroke-linecap="round"/>') },
+  { name:"EVA Visor", svg: av("#17181a", '<circle cx="32" cy="32" r="21" fill="#d7dde6"/><path d="M15 36a19 19 0 0 1 34 0z" fill="#182642"/><path d="M21 30a13 13 0 0 1 10-6" stroke="#8fd0ff" stroke-width="3" fill="none" stroke-linecap="round"/>') },
+  { name:"Relay Satellite", svg: av("#0b1322", '<rect x="27" y="24" width="11" height="15" rx="2" fill="#d8a83c"/><rect x="6" y="26" width="17" height="10" fill="#3a4f7d"/><rect x="42" y="26" width="17" height="10" fill="#3a4f7d"/><line x1="32" y1="24" x2="32" y2="15" stroke="#d7dde6" stroke-width="2.5"/><circle cx="32" cy="12" r="3" fill="#ff7a5c"/><path d="M24 48q8-5 16 0" stroke="#6ea8ff" stroke-width="2.5" fill="none"/>') },
+  { name:"Doober Peace Orbit", svg: av("#061208", '<circle cx="32" cy="32" r="17" fill="none" stroke="#7dff9a" stroke-width="3.5"/><line x1="32" y1="15" x2="32" y2="49" stroke="#7dff9a" stroke-width="3.5"/><line x1="32" y1="32" x2="20" y2="44" stroke="#7dff9a" stroke-width="3.5"/><line x1="32" y1="32" x2="44" y2="44" stroke="#7dff9a" stroke-width="3.5"/><ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="#d8a83c" stroke-width="2" transform="rotate(-20 32 32)"/>') }
+];
+
+/* ---------- state ---------- */
+var v15 = { scheme:"captain", vars:null, custom:{ bg:"#14161c", accent:"#d8a83c", glow:"#7dff9a" },
+            name:"CAPTAIN RICK", idType:"avatar", avatar:0, photo:null };
+function v15Save(){ store.set(V15_KEY, JSON.stringify(v15)); }
+function v15Load(){
+  try {
+    var raw = store.get(V15_KEY);
+    if (raw){ var p = JSON.parse(raw); for (var k in p) v15[k] = p[k]; }
+  } catch(e){}
+  if (!v15.vars) v15.vars = schemeById(v15.scheme).vars;
+}
+
+/* ---------- theme application ---------- */
+function applyVars(v){
+  var r = document.documentElement.style;
+  r.setProperty("--hull", v.hull); r.setProperty("--hull2", v.hull2); r.setProperty("--edge", v.edge);
+  r.setProperty("--brass", v.accent); r.setProperty("--brass-dim", v.accentDim); r.setProperty("--console-gold", v.accent);
+  r.setProperty("--screen", v.screen); r.setProperty("--phos", v.phos); r.setProperty("--phos-dim", v.phosDim);
+  r.setProperty("--ink", v.ink); r.setProperty("--dim", v.dim);
+  document.body.style.background = v.page;
+  var dyn = _$("v15Dyn");
+  if (!dyn){ dyn = document.createElement("style"); dyn.id = "v15Dyn"; document.head.appendChild(dyn); }
+  dyn.textContent =
+    ".locbar,section.panel{background:" + v.panel + "}" +
+    "button{background:linear-gradient(180deg," + v.btnTop + "," + v.btnBot + ")}" +
+    ".card,.logbox,.stanans{background:" + v.panel + "}" +
+    "input[type=text],select{background:" + v.screen + "}";
+  v15.vars = v;
+  var row = _$("schemeRow");
+  if (row){ Array.prototype.forEach.call(row.children, function(b){ b.classList.toggle("sel", b.getAttribute("data-scheme") === v15.scheme); }); }
+}
+function applyScheme(id){ v15.scheme = id; applyVars(schemeById(id).vars); v15Save(); }
+function applyCustom(){
+  var bg = _$("cBg").value, ac = _$("cAccent").value, gl = _$("cGlow").value;
+  v15.custom = { bg:bg, accent:ac, glow:gl };
+  v15.scheme = "custom";
+  applyVars({ page: mix(bg, BLACK, 0.45), hull: bg, hull2: mix(bg, WHITE, 0.07), edge: mix(bg, WHITE, 0.30),
+              accent: ac, accentDim: mix(ac, BLACK, 0.40),
+              screen: mix(bg, BLACK, 0.55), phos: gl, phosDim: mix(gl, BLACK, 0.55),
+              ink:"#e8ece8", dim: mix(bg, WHITE, 0.55),
+              panel: mix(bg, BLACK, 0.28), btnTop: mix(bg, WHITE, 0.15), btnBot: mix(bg, WHITE, 0.05) });
+  v15Save();
+}
+
+/* ---------- ID spot ---------- */
+function applyID(){
+  var face = _$("idFace");
+  if (v15.idType === "photo" && v15.photo) face.innerHTML = '<img alt="Owner photo" src="' + v15.photo + '">';
+  else face.innerHTML = AVATARS[v15.avatar || 0].svg;
+  _$("idName").textContent = v15.name || "—";
+  var grid = _$("avatarGrid");
+  if (grid){ Array.prototype.forEach.call(grid.children, function(b, i){ b.classList.toggle("sel", v15.idType === "avatar" && i === (v15.avatar || 0)); }); }
+}
+function pickAvatar(i){ v15.idType = "avatar"; v15.avatar = i; applyID(); v15Save(); }
+function setPhoto(dataUrl){ v15.idType = "photo"; v15.photo = dataUrl; applyID(); v15Save(); }
+function readPhoto(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    var raw = String(reader.result);
+    /* downscale to a 256px JPEG so local storage stays light — only where
+       a 2D canvas exists; otherwise keep the file's own data URL. */
+    var cv = document.createElement("canvas");
+    var ctx = null; try { ctx = cv.getContext("2d"); } catch(e){}
+    if (!ctx){ setPhoto(raw); return; }
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var s = Math.min(1, 256 / Math.max(img.width, img.height));
+        cv.width = Math.max(1, Math.round(img.width * s)); cv.height = Math.max(1, Math.round(img.height * s));
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        setPhoto(cv.toDataURL("image/jpeg", 0.85));
+      } catch(e){ setPhoto(raw); }
+    };
+    img.onerror = function(){ setPhoto(raw); };
+    img.src = raw;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ---------- build the settings UI ---------- */
+function buildSettings(){
+  var row = _$("schemeRow");
+  SCHEMES.forEach(function(s){
+    var b = document.createElement("button");
+    b.className = "scheme"; b.setAttribute("data-scheme", s.id);
+    b.innerHTML = '<span class="chip" style="background:' + s.vars.hull2 + '"></span><span class="dot" style="background:' + s.vars.accent + '"></span>' +
+                  s.label + '<span class="meaning">' + s.sub + "</span>";
+    b.addEventListener("click", function(){ applyScheme(s.id); });
+    row.appendChild(b);
+  });
+  var grid = _$("avatarGrid");
+  AVATARS.forEach(function(a, i){
+    var b = document.createElement("button");
+    b.className = "avbtn"; b.title = a.name;
+    b.innerHTML = a.svg;
+    b.addEventListener("click", function(){ pickAvatar(i); });
+    grid.appendChild(b);
+  });
+  ["cBg", "cAccent", "cGlow"].forEach(function(id){ _$(id).addEventListener("input", applyCustom); });
+  _$("idNameIn").addEventListener("input", function(){ v15.name = _$("idNameIn").value; _$("idName").textContent = v15.name || "—"; v15Save(); });
+  _$("idPhotoIn").addEventListener("change", function(){ var f = _$("idPhotoIn").files && _$("idPhotoIn").files[0]; if (f) readPhoto(f); });
+  _$("idReset").addEventListener("click", function(){
+    v15 = { scheme:"captain", vars:null, custom:{ bg:"#14161c", accent:"#d8a83c", glow:"#7dff9a" },
+            name:"CAPTAIN RICK", idType:"avatar", avatar:0, photo:null };
+    store.remove(V15_KEY);
+    _$("cBg").value = "#14161c"; _$("cAccent").value = "#d8a83c"; _$("cGlow").value = "#7dff9a";
+    _$("idNameIn").value = ""; _$("idPhotoIn").value = "";
+    applyScheme("captain"); applyID();
+  });
+  _$("settingsBtn").addEventListener("click", function(){ _$("settingsPanel").classList.toggle("open"); });
+}
+
+/* ---------- boot ---------- */
+v15Load();
+buildSettings();
+_$("cBg").value = v15.custom.bg; _$("cAccent").value = v15.custom.accent; _$("cGlow").value = v15.custom.glow;
+_$("idNameIn").value = (v15.name === "CAPTAIN RICK") ? "" : v15.name;
+_$("idNameIn").placeholder = v15.name || "Your name — it rides in the corner";
+applyVars(v15.vars);
+applyID();
+</script>
+</body>
+</html>
